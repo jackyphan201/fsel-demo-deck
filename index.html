@@ -1,0 +1,852 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FSEL Product Demo</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<meta name="description" content="Demo nền tảng học ngoại ngữ FSEL: LMS học viên và LMS Admin cho nhà trường.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f1424; --stage:#161c2f; --panel:#1e2640; --panel-2:#252f4d; --line:#2e3a5e;
+  --text:#eef1fa; --muted:#a4acc7; --dim:#6f7899;
+  --brand:#6172f3; --brand-2:#444ce7; --brand-soft:rgba(97,114,243,.16);
+  --gold:#fdb022; --gold-soft:rgba(253,176,34,.14);
+  --green:#32d583; --red:#f97066; --red-soft:rgba(249,112,102,.12); --green-soft:rgba(50,213,131,.12);
+  --radius:18px;
+  --font:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--font);overflow:hidden}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#deck{width:1600px;height:900px;position:relative;transform-origin:center center;flex:none}
+.slide{position:absolute;inset:0;background:var(--stage);border-radius:6px;overflow:hidden;
+  padding:56px 72px 64px;display:none;flex-direction:column}
+.slide.active{display:flex;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.slide::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(900px 500px at 100% 0%,rgba(97,114,243,.13),transparent 60%),
+             radial-gradient(700px 400px at 0% 100%,rgba(253,176,34,.05),transparent 60%)}
+.slide>*{position:relative}
+.slide>aside.notes{display:none}
+.cover .logo img{height:64px;display:block}
+.foot .flogo{height:22px;vertical-align:middle;margin-right:10px;opacity:.85}
+.sticker{position:absolute;z-index:2;pointer-events:none;filter:drop-shadow(0 14px 24px rgba(0,0,0,.45));animation:bob 4s ease-in-out infinite}
+.sticker.tr{top:22px;right:60px;width:130px;transform:rotate(6deg)}
+.sticker.big{right:80px;top:170px;width:320px}
+.sticker.cov{right:90px;top:70px;width:250px}
+.sticker.end{right:110px;bottom:70px;width:230px}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -10px}}
+@media (prefers-reduced-motion:reduce){.sticker{animation:none}}
+.foot{position:absolute;left:72px;right:340px;bottom:22px;display:flex;justify-content:space-between;
+  font-size:15px;color:var(--dim);letter-spacing:.02em}
+.foot b{color:var(--muted);font-weight:600}
+
+/* type */
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:17px;font-weight:600;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--brand)}
+.kicker .num{background:var(--brand-soft);color:#b7c0ff;border-radius:8px;padding:3px 10px;letter-spacing:.04em}
+h1{font-size:84px;line-height:1.05;font-weight:800;letter-spacing:-.02em}
+h2{font-size:46px;line-height:1.15;font-weight:700;letter-spacing:-.01em;margin-top:10px}
+h3{font-size:24px;font-weight:700}
+.lead{font-size:24px;line-height:1.5;color:var(--muted)}
+.lead strong{color:var(--text)}
+.gold{color:var(--gold)} .blue{color:#9aa6ff}
+
+/* demo layout */
+.body{flex:1;display:grid;grid-template-columns:430px minmax(0,1fr);gap:44px;margin-top:28px;min-height:0}
+.col-text{display:flex;flex-direction:column;gap:18px;min-height:0}
+.col-text .lead{font-size:21px}
+.vs{display:flex;flex-direction:column;gap:12px}
+.vs .box{border-radius:14px;padding:16px 18px;border:1px solid var(--line)}
+.vs .old{background:var(--red-soft);border-color:rgba(249,112,102,.25)}
+.vs .new{background:var(--brand-soft);border-color:rgba(97,114,243,.35)}
+.vs h4{font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.vs .old h4{color:var(--red)} .vs .new h4{color:#b7c0ff}
+ul.pts{list-style:none;display:flex;flex-direction:column;gap:7px}
+ul.pts li{font-size:18px;line-height:1.4;padding-left:22px;position:relative;color:#dfe3f2}
+ul.pts li::before{content:"";position:absolute;left:4px;top:.6em;width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.55}
+.old ul.pts li::before{background:var(--red);opacity:1}
+.new ul.pts li::before{background:var(--brand);opacity:1}
+.tagrow{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font-size:15px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--panel-2);color:#cdd3ea;border:1px solid var(--line)}
+.tag.g{background:var(--gold-soft);color:var(--gold);border-color:rgba(253,176,34,.3)}
+
+.col-media{display:flex;flex-direction:column;gap:14px;min-height:0;min-width:0}
+.shot{flex:1;min-height:0;background:#0b0f1c;border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;align-items:center;justify-content:center;cursor:zoom-in;position:relative;
+  box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+.shot img{max-width:100%;max-height:100%;display:block;object-fit:contain}
+.shot .zoom{position:absolute;right:12px;top:12px;font-size:13px;color:var(--muted);background:rgba(15,20,36,.8);
+  padding:4px 10px;border-radius:8px;opacity:0;transition:.2s}
+.shot:hover .zoom{opacity:1}
+.cap{font-size:17px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.cap b{color:var(--text);font-weight:600}
+.thumbs{display:flex;gap:10px;overflow:hidden}
+.thumbs button{flex:0 1 118px;min-width:56px;height:58px;border-radius:10px;overflow:hidden;border:2px solid transparent;
+  background:#0b0f1c;cursor:pointer;opacity:.55;transition:.15s;padding:0}
+.thumbs button img{width:100%;height:100%;object-fit:cover;display:block}
+.thumbs button.on{border-color:var(--brand);opacity:1}
+.thumbs button:hover{opacity:1}
+.placeholder{flex:1;border:2px dashed var(--line);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;
+  color:var(--dim);font-size:20px;text-align:center;padding:30px}
+
+/* cover */
+.cover{justify-content:center}
+.cover .logo{display:flex;align-items:center;gap:16px;font-size:30px;font-weight:800;letter-spacing:.02em}
+.cover .logo .mark{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  display:grid;place-items:center;font-size:30px}
+.cover h1{margin-top:44px;max-width:1100px}
+.cover .lead{margin-top:26px;max-width:900px;font-size:28px}
+.cover .meta{margin-top:56px;display:flex;gap:40px;font-size:19px;color:var(--muted)}
+.cover .meta b{display:block;color:var(--text);font-size:22px;margin-top:4px}
+.cover .bigshot{position:absolute;right:-120px;bottom:-40px;width:760px;border-radius:20px;border:1px solid var(--line);
+  transform:rotate(-6deg);opacity:.5;box-shadow:0 40px 80px rgba(0,0,0,.6)}
+
+/* section divider */
+.divider{justify-content:center;align-items:flex-start}
+.divider .big{font-size:220px;font-weight:800;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(97,114,243,.55)}
+.divider h2{font-size:72px;margin-top:10px}
+.divider .lead{margin-top:20px;max-width:1000px}
+.flow{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px;max-width:1300px}
+.flow span{font-size:18px;padding:10px 16px;border-radius:12px;background:var(--panel);border:1px solid var(--line);color:#cdd3ea}
+.flow span::after{content:"→";margin-left:12px;color:var(--dim)}
+.flow span:last-child::after{content:""}
+
+/* cards / stats */
+.grid{display:grid;gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.card h3{margin-bottom:10px}
+.card p{font-size:19px;line-height:1.5;color:var(--muted)}
+.stat .n{font-size:58px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.stat .l{font-size:18px;color:var(--muted);margin-top:10px;line-height:1.4}
+.stat .s{font-size:14px;color:var(--dim);margin-top:8px}
+.badge-row{display:flex;flex-wrap:wrap;gap:12px}
+.badge{display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:14px;background:var(--panel-2);border:1px solid var(--line);font-size:18px;font-weight:600}
+.badge i{font-style:normal;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--brand-soft);font-size:16px}
+
+/* timeline */
+.tl{position:relative;margin-top:44px;display:grid;grid-template-columns:repeat(5,1fr);gap:22px}
+.tl::before{content:"";position:absolute;left:0;right:0;top:15px;height:2px;background:linear-gradient(90deg,var(--brand),var(--gold))}
+.tl .it{position:relative;padding-top:44px}
+.tl .it::before{content:"";position:absolute;top:6px;left:0;width:20px;height:20px;border-radius:50%;background:var(--stage);border:3px solid var(--brand)}
+.tl .it.hl::before{border-color:var(--gold);background:var(--gold)}
+.tl .d{font-size:16px;font-weight:700;color:#b7c0ff;letter-spacing:.04em}
+.tl .it.hl .d{color:var(--gold)}
+.tl .t{font-size:19px;line-height:1.45;margin-top:8px;color:#dfe3f2}
+
+/* funnel */
+.funnel{display:flex;flex-direction:column;gap:14px}
+.fbar{display:grid;grid-template-columns:150px 1fr 110px;align-items:center;gap:14px;font-size:18px}
+.fbar .track{height:44px;background:var(--panel-2);border-radius:10px;overflow:hidden}
+.fbar .fill{height:100%;background:linear-gradient(90deg,var(--brand-2),var(--brand));border-radius:10px;display:flex;align-items:center;padding-left:14px;font-weight:700;font-size:17px;white-space:nowrap}
+.fbar .pct{color:var(--muted);text-align:right}
+
+/* chrome */
+#bar{position:fixed;left:0;top:0;height:3px;background:linear-gradient(90deg,var(--brand),var(--gold));transition:width .3s;z-index:20}
+#hud{position:fixed;right:18px;bottom:14px;display:flex;gap:8px;align-items:center;z-index:20;opacity:.35;transition:.2s}
+#hud:hover{opacity:1}
+#hud button{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;height:34px;min-width:34px;padding:0 10px;font:600 14px var(--font);cursor:pointer}
+#hud .count{font-size:14px;color:var(--muted);padding:0 6px;font-variant-numeric:tabular-nums}
+#notes{position:fixed;left:50%;bottom:58px;transform:translateX(-50%);width:min(1100px,94vw);max-height:42vh;overflow:auto;
+  background:rgba(22,28,47,.97);border:1px solid var(--line);border-radius:16px;padding:22px 26px;z-index:30;display:none;
+  box-shadow:0 30px 60px rgba(0,0,0,.6)}
+#notes.on{display:block}
+#notes h5{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+#notes .txt{font-size:18px;line-height:1.65;color:#dfe3f2}
+#notes .txt p+p{margin-top:10px}
+#notes .txt em{color:#9aa6ff;font-style:normal}
+#lightbox{position:fixed;inset:0;background:rgba(5,8,16,.94);display:none;align-items:center;justify-content:center;z-index:40;cursor:zoom-out;padding:3vh 3vw}
+#lightbox.on{display:flex}
+#lightbox img{max-width:100%;max-height:100%;border-radius:10px}
+#overview{position:fixed;inset:0;background:rgba(10,14,26,.97);z-index:35;display:none;overflow:auto;padding:40px 5vw}
+#overview.on{display:block}
+#overview h5{font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+#overview ol{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+#overview li button{width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--text);font:500 16px var(--font);cursor:pointer;display:flex;gap:12px}
+#overview li button span{color:var(--dim);font-variant-numeric:tabular-nums;min-width:24px}
+#overview li button.cur{border-color:var(--brand)}
+#help{position:fixed;left:18px;bottom:14px;font-size:13px;color:var(--dim);z-index:20;opacity:.5}
+@media (max-width:700px){#help{display:none}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div id="viewport"><div id="deck">
+
+<!-- 1. COVER -->
+<section class="slide cover" data-title="Mở đầu">
+  <img class="sticker cov" src="assets/stickers/cute.png" alt="Techie chào">
+    <div class="logo"><img src="assets/fsel-logo-white.svg" alt="FSEL"></div>
+  <h1>Trung tâm Anh ngữ 5 sao<br><span class="blue">trong túi của bạn</span></h1>
+  <p class="lead">Demo nền tảng học ngoại ngữ tích hợp AI: từ kiểm tra đầu vào, học tập cá nhân hoá đến dashboard quản lý cho nhà trường.</p>
+  <div class="meta">
+    <div>Trình bày<b>Phan Huy Thành Long</b></div>
+    <div>Vai trò<b>Phát triển sản phẩm, FSEL</b></div>
+  </div>
+  <aside class="notes">
+    <p>Xin kính chào các thầy cô / quý đối tác.</p>
+    <p>Hôm nay em xin giới thiệu FSEL: một trung tâm Anh ngữ bỏ túi tích hợp AI, với lộ trình toàn diện 6 kỹ năng Nghe, Nói, Đọc, Viết, Từ vựng, Ngữ pháp.</p>
+    <p><em>Phím tắt:</em> ← → chuyển slide · ↑ ↓ đổi ảnh trong slide · N ghi chú · O mục lục · F toàn màn hình.</p>
+  </aside>
+</section>
+
+<!-- 2. PRESENTER -->
+<section class="slide" data-title="Người trình bày">
+  <span class="kicker"><span class="num">01</span>Câu chuyện</span>
+  <h2>Từ một cơ hội bị gác lại<br>đến một sản phẩm cho hàng triệu người học</h2>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);margin-top:48px">
+    <div class="card"><h3 class="blue">Gen Z, đam mê sáng tạo</h3><p>Tốt nghiệp phổ thông tại một trường quốc tế ở Nhật Bản, nhận học bổng một số đại học hàng đầu tại Mỹ. Gác lại du học vì Covid.</p></div>
+    <div class="card"><h3 class="blue">Atlantic Group</h3><p>Trợ lý Giám đốc tại trung tâm Anh ngữ 5 sao Atlantic Five-Star, nơi chuẩn chất lượng đào tạo được hình thành.</p></div>
+    <div class="card"><h3 class="gold">Đồng sáng lập FSEL</h3><p>Cảm hứng từ tầm nhìn của Chủ tịch Ngọc Lan: đưa chất lượng đào tạo ngoại ngữ 5 sao đến mọi miền đất nước.</p></div>
+  </div>
+  <p class="lead" style="margin-top:48px">Chúng em rất mong nhận được góp ý chân thành từ thầy cô và quý đối tác để tiếp tục cải tiến sản phẩm.</p>
+  <aside class="notes">
+    <p>Em là Phan Huy Thành Long, một Gen Z đam mê sáng tạo, hiện phụ trách mảng phát triển sản phẩm tại FSEL.</p>
+    <p>Sau khi hoàn thành bậc phổ thông tại một trường quốc tế ở Nhật Bản và nhận học bổng từ một số trường đại học hàng đầu tại Mỹ, em buộc phải gác lại du học vì Covid. Chính biến cố này mở ra cánh cửa mới khi em gia nhập Atlantic Group, làm trợ lý Giám đốc tại trung tâm Anh ngữ 5 sao Atlantic Five-Star.</p>
+    <p>Cảm hứng từ tầm nhìn của Chủ tịch Ngọc Lan, mong muốn đưa chất lượng đào tạo ngoại ngữ 5 sao đến mọi miền đất nước, kết hợp với đam mê công nghệ, em trở thành đồng sáng lập nền tảng FSEL.</p>
+  </aside>
+</section>
+
+<!-- 3. WHAT IS FSEL -->
+<section class="slide" data-title="FSEL là gì">
+  <span class="kicker"><span class="num">02</span>Định vị sản phẩm</span>
+  <h2>An English Center In Your Pocket</h2>
+  <p class="lead" style="margin-top:14px;max-width:1200px">Đưa chương trình đào tạo của trung tâm Anh ngữ 5 sao lên nền tảng số, dùng giáo trình bản quyền Cambridge, <strong>chỉ từ 10.000đ/ngày</strong>.</p>
+  <div class="grid" style="grid-template-columns:1.1fr 1fr;margin-top:36px;gap:28px">
+    <div class="card">
+      <h3>Mỗi bài học là một chu trình 3 bước</h3>
+      <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px">
+        <div class="card" style="background:var(--panel-2);padding:20px"><div class="stat"><div class="n blue" style="font-size:40px">1</div><div class="l"><b style="color:var(--text)">Video tương tác</b><br>Học lý thuyết, làm bài ngay trong video</div></div></div>
+        <div class="card" style="background:var(--panel-2);padding:20px"><div class="stat"><div class="n blue" style="font-size:40px">2</div><div class="l"><b style="color:var(--text)">Diễn đàn lớp học</b><br>Viết và Nói, AI chấm chữa tức thì</div></div></div>
+        <div class="card" style="background:var(--panel-2);padding:20px"><div class="stat"><div class="n blue" style="font-size:40px">3</div><div class="l"><b style="color:var(--text)">Bài tập về nhà</b><br>Ôn luyện, củng cố kiến thức</div></div></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>6 kỹ năng, 4 ngôn ngữ</h3>
+      <div class="tagrow" style="margin-top:16px">
+        <span class="tag">Nghe</span><span class="tag">Nói</span><span class="tag">Đọc</span><span class="tag">Viết</span><span class="tag">Từ vựng</span><span class="tag">Ngữ pháp</span>
+      </div>
+      <div class="tagrow" style="margin-top:12px">
+        <span class="tag g">Tiếng Anh</span><span class="tag g">Tiếng Nhật</span><span class="tag g">Tiếng Trung</span><span class="tag g">Tiếng Việt</span>
+      </div>
+      <p style="margin-top:18px">Lộ trình tiếng Anh: <b style="color:var(--text)">Academic (A1–C1)</b>, <b style="color:var(--text)">English Foundation (A1–B1)</b>, <b style="color:var(--text)">IELTS (5.0–7.0+)</b>. Động lực học bằng FSEL Coin và Marketplace đổi quà.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>FSEL là nền tảng học ngoại ngữ tích hợp AI, thay thế mô hình học tại trung tâm truyền thống với chi phí chỉ khoảng 10.000đ/ngày.</p>
+    <p>Học sinh học qua tiến trình 3 phần: video bài giảng tương tác, diễn đàn học tập có AI chấm chữa, và bài tập về nhà. Giáo trình bản quyền từ NXB Đại học Cambridge.</p>
+  </aside>
+</section>
+
+<!-- 4. TIMELINE -->
+<section class="slide" data-title="Hành trình phát triển">
+  <span class="kicker"><span class="num">03</span>Không phải sản phẩm một sớm một chiều</span>
+  <h2>Từ 2020 đến nay: nghiên cứu, kiểm định, rồi mở rộng</h2>
+  <div class="tl">
+    <div class="it"><div class="d">2020</div><div class="t">Atlantic Group chuyển đổi số mô hình trung tâm Anh ngữ 5 sao, bắt đầu phát triển FSEL</div></div>
+    <div class="it"><div class="d">T1–T7/2024</div><div class="t">Học kỳ thực nghiệm tại 13 trường THCS, THPT &amp; Đại học ở Hà Nội</div></div>
+    <div class="it"><div class="d">4/2024</div><div class="t">Giải thưởng <b>Sao Khuê 2024</b>, hạng mục Đổi mới sáng tạo</div></div>
+    <div class="it hl"><div class="d">7/2024</div><div class="t">Ban Quản lý Đề án Ngoại ngữ Quốc gia (Bộ GDĐT) đánh giá FSEL đáp ứng chất lượng</div></div>
+    <div class="it"><div class="d">2024</div><div class="t">Hợp tác Gcomm (Úc) nghiên cứu hành vi &amp; trải nghiệm người dùng</div></div>
+  </div>
+  <div class="tl" style="margin-top:34px">
+    <div class="it"><div class="d">11/2024</div><div class="t">FSEL chính thức ra mắt, đưa tiếng Anh “5 sao” đến mọi vùng miền</div></div>
+    <div class="it hl"><div class="d">2025</div><div class="t">Tháng tự học cùng Sở GDĐT: Thái Nguyên, Hà Nội, Hải Dương, Nghệ An</div></div>
+    <div class="it"><div class="d">2/2026</div><div class="t">Chứng nhận an toàn thông tin <b>ISO/IEC 27001:2022</b></div></div>
+    <div class="it"><div class="d">4/2026</div><div class="t">Ghi nhớ hợp tác với Cục Nhà giáo &amp; CBQLGD, Bộ GDĐT</div></div>
+    <div class="it hl"><div class="d">7/2026</div><div class="t">Tháng tự học tiếng Anh toàn quốc dành cho giáo viên</div></div>
+  </div>
+  <aside class="notes">
+    <p>FSEL bắt đầu phát triển từ năm 2020, với mục tiêu xây dựng nền tảng học ngoại ngữ toàn diện, dùng AI để cá nhân hoá trải nghiệm học tập.</p>
+    <p>Từ tháng 1 đến tháng 7/2024, FSEL tổ chức học kỳ thực nghiệm tại 13 trường. Tháng 7/2024, Ban Quản lý Đề án Ngoại ngữ Quốc gia của Bộ GDĐT đánh giá FSEL là nền tảng đáp ứng chất lượng để học sinh đạt mục tiêu tương đương học tại trung tâm.</p>
+    <p>Năm 2025, FSEL đồng hành cùng các Sở GDĐT tổ chức “Tháng tự học”. Năm 2026, FSEL đạt ISO/IEC 27001 và cùng Bộ GDĐT phát động Tháng tự học tiếng Anh toàn quốc cho giáo viên.</p>
+  </aside>
+</section>
+
+<!-- 5. PROOF -->
+<section class="slide" data-title="Con số và bằng chứng">
+  <span class="kicker"><span class="num">04</span>Kết quả đã kiểm chứng</span>
+  <h2>Chất lượng 5 sao, ở quy mô đại chúng</h2>
+  <div class="grid" style="grid-template-columns:repeat(4,1fr);margin-top:36px">
+    <div class="card stat"><div class="n gold">1,06 tr</div><div class="l">tài khoản đăng ký học trên hệ thống</div><div class="s">Tính đến 7/2025</div></div>
+    <div class="card stat"><div class="n">100%</div><div class="l">học viên học kỳ thực nghiệm đạt mục tiêu Cambridge B1 Preliminary</div><div class="s">80% vượt 1 trình độ · 20% vượt 2 trình độ</div></div>
+    <div class="card stat"><div class="n">90%</div><div class="l">học viên tăng band IELTS so với bài đánh giá đầu vào</div><div class="s">Học kỳ thực nghiệm T2–T7/2024</div></div>
+    <div class="card stat"><div class="n blue">Top 1</div><div class="l">ứng dụng lĩnh vực Giáo dục trên App Store</div><div class="s">Số liệu 5/2025</div></div>
+  </div>
+  <div class="grid" style="grid-template-columns:repeat(2,1fr);margin-top:20px">
+    <div class="card stat"><div class="n">626.905</div><div class="l">học sinh &amp; giáo viên Hà Nội đăng ký Tháng tự học ngoại ngữ (68,29% toàn thành phố)</div><div class="s">Phối hợp Sở GDĐT Hà Nội, T2–T3/2025</div></div>
+    <div class="card stat"><div class="n">731.129</div><div class="l">tài khoản đăng ký Tháng tự học tiếng Anh toàn quốc dành cho giáo viên</div><div class="s">Đồng hành cùng Bộ GDĐT, T7–T8/2026</div></div>
+  </div>
+  <div class="badge-row" style="margin-top:24px">
+    <span class="badge"><i>📘</i>Giáo trình bản quyền NXB ĐH Cambridge</span>
+    <span class="badge"><i>🎓</i>Trung tâm khảo thí ủy quyền Cambridge</span>
+    <span class="badge"><i>🔒</i>ISO/IEC 27001:2022</span>
+    <span class="badge"><i>🏆</i>Sao Khuê 2024</span>
+    <span class="badge"><i>🧪</i>Doanh nghiệp KH&amp;CN</span>
+  </div>
+  <aside class="notes">
+    <p>Kết quả học kỳ thực nghiệm 2024: 100% học viên đạt mục tiêu đầu ra kỳ thi Cambridge B1 Preliminary, trong đó 80% vượt 1 trình độ và 20% vượt 2 trình độ. Với IELTS, 90% học viên tăng band so với bài đánh giá đầu vào.</p>
+    <p>Về quy mô: hơn 1,06 triệu tài khoản đăng ký tính đến 7/2025. Riêng Tháng tự học Hà Nội có 626.905 học sinh và giáo viên đăng ký, tương đương 68,29% toàn thành phố.</p>
+    <p>Những cột mốc này cho thấy FSEL định vị là nền tảng học ngôn ngữ AI hướng tới chất lượng 5 sao, nhưng ở quy mô đại chúng.</p>
+  </aside>
+</section>
+
+<!-- DIVIDER A -->
+<section class="slide divider" data-title="Phần A · LMS học viên">
+  <img class="sticker big" src="assets/stickers/quyet-tam.png" alt="Techie: Yes sir!">
+  <div class="big">A</div>
+  <h2>LMS FSEL dành cho học viên</h2>
+  <p class="lead">Hành trình của một học viên mới, từ lúc đăng nhập đến khi đổi quà bằng xu học tập.</p>
+  <div class="flow">
+    <span>Đăng nhập</span><span>Kiểm tra đầu vào</span><span>Chọn trình độ</span><span>Home</span><span>Học</span><span>Video &amp; timecode</span><span>Diễn đàn</span><span>AI feedback</span><span>Bài tập về nhà</span><span>AI Practice Gym</span><span>Tiến trình</span><span>Marketplace</span>
+  </div>
+  <aside class="notes"><p>Sau phần giới thiệu, em xin phép bắt đầu demo sản phẩm FSEL. Mời mọi người cùng xem quá trình đăng nhập và làm bài kiểm tra xếp lớp.</p></aside>
+</section>
+
+<!-- A1 LOGIN -->
+<section class="slide" data-title="Đăng nhập và chọn ngôn ngữ">
+  <span class="kicker"><span class="num">A1</span>Bắt đầu</span>
+  <h2>Đăng nhập một chạm, chọn ngôn ngữ muốn học</h2>
+  <div class="body">
+    <div class="col-text">
+      <p class="lead">Học viên đăng nhập bằng tài khoản FSEL hoặc <strong>Google, Apple, Zalo, VnEdu</strong>, rồi chọn ngôn ngữ muốn học.</p>
+      <ul class="pts">
+        <li>Đánh giá năng lực ngoại ngữ miễn phí ngay từ trang đăng nhập</li>
+        <li>4 ngôn ngữ: Anh, Nhật, Trung, Việt</li>
+        <li>Học trên web, iOS và Android</li>
+      </ul>
+    </div>
+    <div class="col-media" data-shots="05-dang-nhap-lms.jpg::Màn đăng nhập||06a-chon-ngon-ngu.jpg::Chọn ngôn ngữ học"></div>
+  </div>
+  <aside class="notes"><p>Trải nghiệm đầu tiên của bất kỳ học viên nào: đăng nhập, chọn ngôn ngữ, và hệ thống dẫn thẳng vào bài kiểm tra xếp lớp.</p></aside>
+</section>
+
+<!-- A2 PT -->
+<section class="slide" data-title="Kiểm tra đầu vào thích ứng">
+  <span class="kicker"><span class="num">A2</span>Placement Test</span>
+  <h2>Kiểm tra đầu vào thích ứng, 30–45 phút</h2>
+  <div class="body">
+    <div class="col-text">
+      <div class="vs">
+        <div class="box old"><h4>Trung tâm truyền thống</h4><ul class="pts">
+          <li>Phải đến tận trung tâm để làm bài</li>
+          <li>Bài kiểm tra có thể mất tới 3 tiếng</li>
+          <li>Chấm thủ công, có khi chờ cả tuần</li>
+        </ul></div>
+        <div class="box new"><h4>FSEL</h4><ul class="pts">
+          <li>Làm ở bất cứ đâu, chấm tự động</li>
+          <li>Chuẩn CEFR, xây dựng từ tài liệu Cambridge</li>
+          <li>Làm tốt → bài rút ngắn; làm sai nhiều → thêm câu để đánh giá chính xác</li>
+        </ul></div>
+      </div>
+      <div class="tagrow"><span class="tag">Đọc</span><span class="tag">Nghe</span><span class="tag">Từ vựng</span><span class="tag">Ngữ pháp</span></div>
+    </div>
+    <div class="col-media" data-shots="06c-pt-bat-dau.jpg::Màn bắt đầu bài kiểm tra||06b-pt-onboarding-mascot.jpg::Robot Techie hướng dẫn||06d-pt-huong-dan-doc.jpg::Hướng dẫn từng kỹ năng, có giới hạn giờ||06e-pt-cau-hoi-doc.jpg::Đọc hiểu: nối ý||06f-pt-cau-hoi-nghe.jpg::Nghe: điền từ||06g-pt-cau-hoi-tu-vung.jpg::Từ vựng: chọn từ||06j-pt-noi-tu-phan-2.jpg::Từ vựng: nối định nghĩa||06k-pt-keo-tha-tu-vung.jpg::Từ vựng: kéo thả||06h-pt-cau-hoi-ngu-phap.jpg::Ngữ pháp: trắc nghiệm"></div>
+  </div>
+  <aside class="notes">
+    <p>Ở các trung tâm truyền thống, kiểm tra đầu vào khá bất tiện: học viên phải đến tận nơi, bài có thể mất tới 3 tiếng, không phải lúc nào cũng có giám thị, chấm thủ công nên dễ sai và có khi chờ cả tuần.</p>
+    <p>FSEL xây dựng bài kiểm tra xếp lớp thích ứng. Bài chia thành các module tương ứng với trình độ, theo chuẩn CEFR và tài liệu Cambridge. Nếu học viên làm đúng nhiều, hệ thống rút ngắn bài; nếu sai nhiều, hệ thống bổ sung câu hỏi để đánh giá chính xác hơn. Thông thường chỉ mất 30–45 phút.</p>
+    <p><em>Thao tác:</em> dùng ↑ ↓ để lật qua các dạng câu hỏi.</p>
+  </aside>
+</section>
+
+<!-- A3 PT RESULT -->
+<section class="slide" data-title="Kết quả kiểm tra">
+  <img class="sticker tr" src="assets/stickers/number1.png" alt="Techie: Oke bạn là nhất!">
+  <span class="kicker"><span class="num">A3</span>Kết quả tức thì</span>
+  <h2>Có kết quả ngay sau khi nộp, quy đổi theo CEFR</h2>
+  <div class="body">
+    <div class="col-text">
+      <p class="lead">Sau mỗi phần thi, học viên thấy <strong>điểm từng kỹ năng</strong>. Làm tốt phần 1, hệ thống mở phần 2 khó hơn để xác định đúng trình độ.</p>
+      <ul class="pts">
+        <li>Biểu đồ điểm theo Đọc, Nghe, Từ vựng, Ngữ pháp</li>
+        <li>Xem lại bài làm từng câu</li>
+        <li>Tổng kết trình độ CEFR, từ Pre A1 đến C1</li>
+      </ul>
+    </div>
+    <div class="col-media" data-shots="07b-pt-tong-ket-B1.jpg::Tổng kết: trình độ B1||06i-pt-ket-qua-phan-1.jpg::Kết quả phần thi 1||07a-pt-ket-qua-phan-2.jpg::Kết quả sau 2 phần thi"></div>
+  </div>
+  <aside class="notes">
+    <p>Cuối bài, học viên nhận được điểm đầu vào chuẩn hoá và trình độ theo CEFR. Không còn phải chờ giáo viên chấm.</p>
+  </aside>
+</section>
+
+<!-- A4 LEVEL -->
+<section class="slide" data-title="Chọn trình độ và khoá học">
+  <span class="kicker"><span class="num">A4</span>Lộ trình cá nhân</span>
+  <h2>Không chờ khai giảng, không chờ chuyển lớp</h2>
+  <div class="body">
+    <div class="col-text">
+      <div class="vs">
+        <div class="box old"><h4>Trung tâm truyền thống</h4><ul class="pts">
+          <li>Xếp lớp xong vẫn phải chờ lớp khai giảng, vài tuần đến cả tháng</li>
+          <li>Muốn lên hoặc xuống lớp lại phải chờ lớp mới</li>
+        </ul></div>
+        <div class="box new"><h4>FSEL</h4><ul class="pts">
+          <li>Hệ thống tự gợi ý khoá phù hợp, gắn nhãn “Đề xuất”</li>
+          <li>Học viên tự chọn học thấp hơn để ôn nền, hoặc cao hơn để thử thách</li>
+          <li>Bắt đầu học ngay lập tức</li>
+        </ul></div>
+      </div>
+    </div>
+    <div class="col-media" data-shots="07c-trinh-do-hien-tai.jpg::Trình độ hiện tại trên thang CEFR||07d-chon-khoa-hoc-de-xuat.jpg::Chọn khoá học được đề xuất"></div>
+  </div>
+  <aside class="notes">
+    <p>Ngay khi có kết quả, FSEL bắt đầu cá nhân hoá hành trình học. Ở trung tâm truyền thống, xếp lớp xong vẫn phải chờ khai giảng, có khi cả tháng; muốn chuyển lớp lại phải chờ tiếp.</p>
+    <p>Trên FSEL, hệ thống gợi ý khoá phù hợp, nhưng học viên hoàn toàn có thể chọn thấp hơn một cấp để ôn nền tảng, hoặc cao hơn để thử thách. Không cần chờ, không cần xin chuyển lớp.</p>
+  </aside>
+</section>
+
+<!-- A5 HOME -->
+<section class="slide" data-title="Trang chủ">
+  <span class="kicker"><span class="num">A5</span>Home</span>
+  <h2>Mỗi ngày học bắt đầu từ một màn hình</h2>
+  <div class="body">
+    <div class="col-text">
+      <ul class="pts">
+        <li>Tiến độ khoá học và bài học hiện tại, bấm là học tiếp</li>
+        <li>Thiết lập <b>mục tiêu học mỗi ngày</b>, nhận coin khi hoàn thành</li>
+        <li>Chuỗi học tập và hoạt động theo tuần, theo ngày</li>
+        <li><b>Bảng xếp hạng</b> theo trình độ, tạo thi đua nhẹ nhàng</li>
+      </ul>
+      <div class="tagrow"><span class="tag g">FSEL Coin</span><span class="tag">Streak</span><span class="tag">Leaderboard</span></div>
+    </div>
+    <div class="col-media" data-shots="08a-home.jpg::Trang chủ học viên||08b-home-bang-xep-hang.jpg::Bảng xếp hạng và hoạt động học tập"></div>
+  </div>
+  <aside class="notes">
+    <p>Đây là trang chủ, nơi học viên bắt đầu mỗi ngày học. Học viên xem nhanh tiến độ, thiết lập mục tiêu mỗi ngày, theo dõi thời gian học theo từng ngày trong tuần.</p>
+    <p>Hệ thống tích điểm FSEL Coin dựa trên việc học mỗi ngày. Phía dưới là bảng xếp hạng toàn hệ thống theo trình độ, tạo yếu tố thi đua.</p>
+  </aside>
+</section>
+
+<!-- A6 LEARN -->
+<section class="slide" data-title="Module Học">
+  <span class="kicker"><span class="num">A6</span>Học</span>
+  <h2>Khoá học bài bản như ở trung tâm</h2>
+  <div class="body">
+    <div class="col-text">
+      <p class="lead">Mỗi khoá được thiết kế dựa trên giáo trình uy tín. Ví dụ tài khoản demo đang học <strong>IELTS Mindset 1 (Target 5.0+)</strong>, theo bộ Cambridge Mindset for IELTS.</p>
+      <ul class="pts">
+        <li>Lộ trình chia theo Unit, hiển thị dạng bản đồ hành tinh</li>
+        <li>Mỗi Unit gồm nhiều bài học, bài kiểm tra và Mock Test định kỳ</li>
+        <li>Mỗi bài rèn đủ Nghe, Nói, Đọc, Viết, Từ vựng, Ngữ pháp</li>
+      </ul>
+    </div>
+    <div class="col-media" data-shots="09a-learn-ban-do-unit.jpg::Bản đồ Unit||09b-learn-tong-quan-khoa.jpg::Tổng quan khoá học"></div>
+  </div>
+  <aside class="notes">
+    <p>Muốn bắt đầu học, học viên chỉ cần bấm “Học” ở thanh menu bên trái. Giống trung tâm ngoại ngữ truyền thống, các khoá trên FSEL được thiết kế bài bản dựa trên giáo trình uy tín.</p>
+    <p>Tài khoản demo hôm nay đang học khoá IELTS Mindset 1, Target 5.0+. Mỗi Unit gồm nhiều bài học nhỏ, xen kẽ bài kiểm tra và Mock Test.</p>
+  </aside>
+</section>
+
+<!-- A7 VIDEO -->
+<section class="slide" data-title="Video tương tác và timecode">
+  <span class="kicker"><span class="num">A7</span>Bước 1 · Video bài giảng</span>
+  <h2>Video không chỉ để xem, mà để làm bài ngay trong video</h2>
+  <div class="body">
+    <div class="col-text">
+      <ul class="pts">
+        <li>Danh sách bài học bên trái: <b>Video → Diễn đàn → Bài tập về nhà</b></li>
+        <li>Thanh <b>timecode</b> đánh dấu từng câu hỏi theo mốc thời gian (00:58, 01:29…)</li>
+        <li>Đến mốc, video dừng và bật câu hỏi; làm xong video phát tiếp</li>
+        <li>Phần giải thích đáp án do AI tạo: vì sao đúng, vì sao sai</li>
+      </ul>
+      <div class="tagrow"><span class="tag">21 câu hỏi trong 1 video</span><span class="tag">Giải thích bằng AI</span></div>
+    </div>
+    <div class="col-media" data-shots="11-video-timecode.jpg::Video tương tác với thanh timecode||12a-cau-hoi-trong-video.jpg::Câu hỏi bật ra trong video"></div>
+  </div>
+  <aside class="notes">
+    <p>Mỗi bài học trên FSEL chia 3 phần: video bài giảng, diễn đàn lớp học và bài tập về nhà. Cấu trúc này mô phỏng trải nghiệm học trực tiếp tại trung tâm.</p>
+    <p>Video bài giảng là nội dung tương tác. Thanh timecode bên dưới đánh dấu các mốc có câu hỏi. Khi tới mốc, video dừng để học viên làm bài, sau đó học viên xem phản hồi và giải thích do AI tạo, không chỉ đưa đáp án đúng mà còn giải thích vì sao đúng, vì sao sai.</p>
+    <p>Cuối mỗi video luôn có một hoạt động áp dụng vào kỹ năng thực hành, thường là viết hoặc nói. Đó là phần tiếp theo: Diễn đàn lớp học.</p>
+    <p><em>Demo:</em> phát một đoạn, dừng ở câu hỏi đầu, cố tình chọn sai vài đáp án để cho thấy phản hồi.</p>
+  </aside>
+</section>
+
+<!-- A8 FORUM -->
+<section class="slide" data-title="Diễn đàn lớp học">
+  <span class="kicker"><span class="num">A8</span>Bước 2 · Diễn đàn lớp học</span>
+  <h2>Luyện Viết và Nói trong tình huống thực tế</h2>
+  <div class="body">
+    <div class="col-text">
+      <div class="vs">
+        <div class="box old"><h4>Lớp học truyền thống</h4><ul class="pts">
+          <li>Cả khoá chỉ được phản hồi cá nhân 2–3 lần</li>
+          <li>Phải chờ rất lâu mới có kết quả</li>
+        </ul></div>
+        <div class="box new"><h4>FSEL</h4><ul class="pts">
+          <li>Đề bài rõ ràng, tiêu chí chấm hiển thị ngay tại đề</li>
+          <li>Nộp bài là có AI chấm chữa tức thì</li>
+          <li>Mỗi bài hoàn thành được cộng <b class="gold">FSEL Coin</b></li>
+        </ul></div>
+      </div>
+    </div>
+    <div class="col-media" data-shots="13a-dien-dan-de-bai.jpg::Đề bài: Write one paragraph about your ideal school||13b-dien-dan-viet-bai.jpg::Học viên viết bài (118 từ)||13c-nhan-xu-fsel-coin.jpg::Nộp bài nhận +20 xu"></div>
+  </div>
+  <aside class="notes">
+    <p>Diễn đàn lớp học là nơi học viên áp dụng kiến thức vừa học vào thực hành, đặc biệt là Viết và Nói, hai kỹ năng người học Việt Nam thường yếu.</p>
+    <p>Ở lớp học truyền thống hay trường công lập, giáo viên rất khó phản hồi chi tiết cho từng bài. Cả khoá học viên thường chỉ được phản hồi cá nhân 2–3 lần, và phải chờ lâu.</p>
+    <p>Ví dụ: đề bài yêu cầu viết một đoạn ít nhất 100 từ về ngôi trường lý tưởng, nói về môn học, giáo viên, hoạt động, cơ sở vật chất, thời khoá biểu. Bài được chấm theo 4 tiêu chí hiển thị ngay tại đề. Nộp bài xong, học viên nhận ngay 20 xu.</p>
+  </aside>
+</section>
+
+<!-- A9 AI FEEDBACK -->
+<section class="slide" data-title="AI feedback">
+  <img class="sticker tr" src="assets/stickers/suy-nghi.png" alt="Techie suy nghĩ">
+  <span class="kicker"><span class="num">A9</span>AI chấm chữa</span>
+  <h2>Phản hồi như có giáo viên kèm riêng, chỉ sau vài giây</h2>
+  <div class="body">
+    <div class="col-text">
+      <ul class="pts">
+        <li>Tổng điểm và điểm <b>từng tiêu chí</b> (ví dụ 6/8)</li>
+        <li>Nhận xét tổng quát và gợi ý cải thiện</li>
+        <li>Trích <b>câu cụ thể</b> trong bài, đưa câu sửa và giải thích</li>
+        <li>Chuyển đổi nhận xét <b>Tiếng Anh / Tiếng Việt</b></li>
+      </ul>
+      <div class="box new" style="border-radius:14px;padding:16px 18px;border:1px solid rgba(97,114,243,.35);background:var(--brand-soft)">
+        <p style="font-size:17px;line-height:1.5;color:#dfe3f2">AI phát hiện lỗi chia động từ:<br><span style="color:var(--red)">students <b>has</b> time</span> → <span style="color:var(--green)">students <b>have</b> time</span></p>
+      </div>
+    </div>
+    <div class="col-media" data-shots="14a-ai-feedback-tong-diem.jpg::Tổng điểm 6/8 và chấm theo tiêu chí||14b-ai-feedback-loi-ngu-phap.jpg::Chỉ ra lỗi ngữ pháp cụ thể và cách sửa||14c-ai-feedback-tieng-viet.jpg::Nhận xét bằng tiếng Việt"></div>
+  </div>
+  <aside class="notes">
+    <p>Sau khi học viên nộp bài, hệ thống dùng AI để chấm điểm và phản hồi ngay lập tức. Phản hồi gồm nhận xét tổng quan, phân tích điểm mạnh, điểm yếu, và đề xuất cách cải thiện.</p>
+    <p>Ví dụ bài demo được 6/8. Ở tiêu chí ngữ pháp, AI chỉ ra đúng câu “students has time”, sửa thành “students have time” và giải thích quy tắc hoà hợp chủ ngữ và động từ. Học viên có thể đọc nhận xét bằng tiếng Việt.</p>
+    <p>Đây là một trong những tính năng bọn em tâm đắc nhất. Mỗi khoá có hàng chục bài Nói và Viết thực tế nên học viên được luyện thường xuyên.</p>
+  </aside>
+</section>
+
+<!-- A10 HOMEWORK -->
+<section class="slide" data-title="Bài tập về nhà">
+  <span class="kicker"><span class="num">A10</span>Bước 3 · Bài tập về nhà</span>
+  <h2>Củng cố đủ từ vựng, ngữ pháp, kỹ năng trước khi sang bài mới</h2>
+  <div class="body">
+    <div class="col-text">
+      <ul class="pts">
+        <li>Bám sát nội dung video: từ vựng, ngữ pháp, mẫu câu</li>
+        <li>Mỗi bài gắn nhãn kỹ năng và số câu hỏi</li>
+        <li>Mở khoá sau khi hoàn thành Diễn đàn, đảm bảo học theo đúng chu trình</li>
+      </ul>
+      <p class="lead">Học <strong>để biết</strong>, rồi luyện <strong>để dùng được</strong> trong tình huống thực tế.</p>
+    </div>
+    <div class="col-media" data-shots="15a-homework-danh-sach.jpg::Danh sách bài tập về nhà||15b-homework-cau-hoi.jpg::Review 1: Present perfect"></div>
+  </div>
+  <aside class="notes">
+    <p>Sau Diễn đàn, học viên chuyển sang Bài tập về nhà, phần cuối của mỗi bài học. Bài tập bám sát nội dung đã xuất hiện trong video, từ từ vựng, ngữ pháp đến mẫu câu quan trọng.</p>
+    <p>Nhờ lặp lại có hệ thống, học viên không chỉ học để biết mà còn nắm chắc và dùng được ngôn ngữ.</p>
+  </aside>
+</section>
+
+<!-- A11 AI GYM -->
+<section class="slide" data-title="AI Practice Gym">
+  <span class="kicker"><span class="num">A11</span>AI Practice Gym</span>
+  <h2>Luyện đúng điểm yếu của từng học viên</h2>
+  <div class="body">
+    <div class="col-text">
+      <div class="vs">
+        <div class="box old"><h4>Mô hình truyền thống</h4><ul class="pts">
+          <li>Gần như không thể hỗ trợ riêng từng học viên yếu một kỹ năng hay chủ đề</li>
+        </ul></div>
+        <div class="box new"><h4>FSEL · sau mỗi Unit</h4><ul class="pts">
+          <li>Xem điểm theo 6 kỹ năng</li>
+          <li>Chọn <b>2 kỹ năng</b> yếu nhất</li>
+          <li>Hệ thống liệt kê chủ đề cần luyện</li>
+          <li>AI tạo bài luyện mới, không lặp, giải thích được bằng tiếng Việt</li>
+        </ul></div>
+      </div>
+    </div>
+    <div class="col-media" data-shots="16b-ai-gym-chon-2-ky-nang.jpg::Chọn Từ vựng và Ngữ pháp||16a-ai-gym-chon-ky-nang.jpg::6 kỹ năng trong AI Practice Gym||16c-ai-gym-chu-de-tu-vung.jpg::Techie đề xuất 11 chủ đề từ vựng của Unit 3"></div>
+  </div>
+  <aside class="notes">
+    <p>Sau mỗi Unit, FSEL cung cấp AI Practice Gym. Vấn đề lớn của giáo viên là làm sao hỗ trợ học viên đang yếu ở một kỹ năng hay chủ đề cụ thể. Mô hình truyền thống gần như không làm được việc đó cho từng người.</p>
+    <p>Học viên xem điểm theo từng kỹ năng, chọn 2 kỹ năng yếu nhất. Hệ thống liệt kê các chủ đề nhỏ, và AI tạo bài luyện cá nhân hoá hoàn toàn mới.</p>
+    <p><em>Demo:</em> chọn Từ vựng và Ngữ pháp. Nếu trả lời sai, học viên có thể yêu cầu giải thích từ hoặc câu bằng tiếng Việt.</p>
+  </aside>
+</section>
+
+<!-- A12 PROGRESS -->
+<section class="slide" data-title="Tiến trình và luyện đề">
+  <span class="kicker"><span class="num">A12</span>Tiến trình</span>
+  <h2>Học viên tự theo dõi tiến bộ của mình</h2>
+  <div class="body">
+    <div class="col-text">
+      <ul class="pts">
+        <li>Tiến độ toàn khoá và điểm trung bình khoá học</li>
+        <li>Phân tích theo từng kỹ năng</li>
+        <li>Trạng thái hoàn thành từng Unit</li>
+        <li>Lịch sử đề thi đã làm</li>
+      </ul>
+      <p class="lead">Kèm kho <strong>đề luyện VSTEP</strong> toàn phần và theo kỹ năng Reading, Listening, Writing.</p>
+    </div>
+    <div class="col-media" data-shots="17-tien-trinh.jpg::Tiến trình khoá học||10x-luyen-de-vstep.jpg::Luyện đề VSTEP"></div>
+  </div>
+  <aside class="notes"><p>Ở mục Tiến trình, học viên xem tiến độ toàn khoá, điểm trung bình, phân tích kỹ năng và tình trạng từng Unit. Mục Luyện đề FSEL cung cấp đề VSTEP toàn phần và theo kỹ năng.</p></aside>
+</section>
+
+<!-- A13 MARKETPLACE -->
+<section class="slide" data-title="Marketplace">
+  <img class="sticker tr" src="assets/stickers/cuoi-lon.png" alt="Techie cười lớn">
+  <span class="kicker"><span class="num">A13</span>Marketplace</span>
+  <h2>Học chăm, đổi quà thật</h2>
+  <div class="body">
+    <div class="col-text">
+      <p class="lead">FSEL Coin tích luỹ từ việc học, hoàn thành bài tập và nhiệm vụ hằng ngày được đổi thành quà.</p>
+      <ul class="pts">
+        <li>Voucher từ đối tác: AVAKids, Điện Máy Xanh, TopZone, FPT Shop…</li>
+        <li>Nhóm quà: làm đẹp, tiện ích, giải trí, mua sắm, đồ uống, đồ ăn</li>
+        <li>Kho quà FSEL và gói FSEL Premium</li>
+      </ul>
+      <div class="tagrow"><span class="tag g">Game hoá việc học</span><span class="tag">40 voucher</span></div>
+    </div>
+    <div class="col-media" data-shots="18b-marketplace-voucher.jpg::Danh sách voucher đổi bằng xu||18a-marketplace-banner.jpg::Marketplace"></div>
+  </div>
+  <aside class="notes">
+    <p>Cuối cùng là FSEL Marketplace. Xu học viên tích luỹ khi học chăm, hoàn thành bài tập và nhiệm vụ hằng ngày có thể đổi thành quà ảo dùng trong nền tảng, hoặc quà hiện vật như voucher mua sắm, đồ dùng học tập từ các đối tác.</p>
+    <p>Đây là cách FSEL kết hợp việc học với động lực và phần thưởng để học viên duy trì thói quen học đều đặn mỗi ngày.</p>
+  </aside>
+</section>
+
+<!-- DIVIDER B -->
+<section class="slide divider" data-title="Phần B · LMS Admin">
+  <img class="sticker big" src="assets/stickers/tu-tin.png" alt="Techie tự tin">
+  <div class="big">B</div>
+  <h2>LMS Admin dành cho nhà trường</h2>
+  <p class="lead">Giáo viên chủ nhiệm, Mentor và Ban giám hiệu nắm được học sinh nào đang học, học đến đâu, kết quả ra sao, và ai cần được nhắc.</p>
+  <div class="flow">
+    <span>Tiến độ học sinh</span><span>Tiến độ theo tuần</span><span>Dashboard Campus</span><span>Báo cáo kết quả</span>
+  </div>
+  <aside class="notes"><p>Phần tiếp theo dành cho nhà trường: hệ thống LMS Admin giúp giáo viên, Mentor và Ban giám hiệu theo dõi học sinh theo dữ liệu thật, thay vì phải hỏi từng em.</p></aside>
+</section>
+
+<!-- B1 MENTOR -->
+<section class="slide" data-title="Mentor: tiến độ học sinh">
+  <span class="kicker"><span class="num">B1</span>Dành cho Mentor / GVCN</span>
+  <h2>Biết từng học sinh đang ở bài nào, đúng hay chậm tiến độ</h2>
+  <div class="body">
+    <div class="col-text">
+      <ul class="pts">
+        <li>Nội dung hoàn thành, Unit và Lesson hiện tại của từng học sinh</li>
+        <li>Mục tiêu tiến độ tổng và mục tiêu tuần theo thời gian thực</li>
+        <li><b>Số tuần chậm liên tiếp</b>, lần truy cập gần nhất, thời lượng học trong tuần</li>
+        <li>Lọc theo trường, lớp chính khoá, chương trình, trạng thái</li>
+      </ul>
+      <div class="tagrow"><span class="tag" style="color:#7cb4ff">Đúng tiến độ</span><span class="tag" style="color:var(--red)">Chậm tiến độ</span><span class="tag" style="color:var(--green)">Vượt tiến độ</span></div>
+    </div>
+    <div class="col-media" data-shots="19b-mentor-tien-do-tuan.jpg::Quản lý tiến độ học sinh theo tuần||19a-mentor-tien-do-hoc-sinh.jpg::Quản lý tiến độ học sinh"></div>
+  </div>
+  <aside class="notes">
+    <p>Với Mentor và giáo viên chủ nhiệm, LMS Admin cho biết từng học sinh đang học tới Unit nào, Lesson nào, hoàn thành bao nhiêu nội dung.</p>
+    <p>Màn Tiến độ theo tuần cho thấy mục tiêu tuần, số tuần chậm liên tiếp, lần truy cập gần nhất và thời lượng học. Giáo viên lọc theo lớp để biết ngay em nào cần nhắc.</p>
+  </aside>
+</section>
+
+<!-- B2 CAMPUS DASHBOARD -->
+<section class="slide" data-title="Dashboard Ban giám hiệu">
+  <span class="kicker"><span class="num">B2</span>Dành cho Ban giám hiệu</span>
+  <h2>Dashboard Campus: bức tranh cả lớp trong một màn hình</h2>
+  <div class="body">
+    <div class="col-text">
+      <ul class="pts">
+        <li>Tổng học sinh và phân loại kết quả: Tốt, Khá, Trung bình, Cần cải thiện</li>
+        <li>Điểm trung bình lớp, so sánh với tuần trước</li>
+        <li>Số học sinh <b>chậm tiến độ theo từng tuần</b></li>
+        <li>Tỷ lệ đôn đốc, số email nhắc nhở đã gửi theo nhóm</li>
+        <li>Danh sách học sinh theo nhóm kết quả, xem chi tiết từng em</li>
+      </ul>
+    </div>
+    <div class="col-media" data-shots="20a-dashboard-campus-tong-quan.jpg::Chỉ số tổng quan theo tuần và theo lớp||20b-dashboard-campus-tien-do-diem.jpg::Chậm tiến độ theo tuần và điểm TB lớp||20c-dashboard-campus-ds-hoc-sinh.jpg::Danh sách học sinh theo nhóm kết quả"></div>
+  </div>
+  <aside class="notes">
+    <p>Với Ban giám hiệu, Dashboard Campus tổng hợp theo tuần và theo lớp: tổng số học sinh, phân loại kết quả học tập, điểm trung bình lớp và biến động so với tuần trước.</p>
+    <p>Biểu đồ chậm tiến độ theo mốc tuần cho thấy xu hướng. Nhà trường cũng theo dõi được tỷ lệ đôn đốc và email nhắc nhở đã gửi, rồi đi vào danh sách từng nhóm học sinh.</p>
+  </aside>
+</section>
+
+<!-- B3 REPORT -->
+<section class="slide" data-title="Báo cáo kết quả học tập">
+  <span class="kicker"><span class="num">B3</span>Báo cáo</span>
+  <h2>Báo cáo kết quả học tập, xuất Excel một chạm</h2>
+  <div class="body">
+    <div class="col-text">
+      <ul class="pts">
+        <li>Số học sinh theo từng khoá (EFA1, EFA2, EFB1…)</li>
+        <li>Điểm tổng kết trung bình và điểm theo <b>từng Unit</b></li>
+        <li>Trạng thái học tập và số email cảnh báo đã gửi cho từng học sinh</li>
+        <li>Lọc theo trường, lớp, khoá, khoảng điểm, ngày; nút <b>Export</b></li>
+      </ul>
+      <p class="lead">Dữ liệu sẵn sàng cho họp tổ chuyên môn và báo cáo cấp trên.</p>
+    </div>
+    <div class="col-media" data-shots="20d-bao-cao-ket-qua-hoc-tap.jpg::Báo cáo kết quả học tập"></div>
+  </div>
+  <aside class="notes"><p>Báo cáo kết quả học tập cho thấy điểm trung bình theo từng Unit, trạng thái từng học sinh và số email cảnh báo đã gửi. Nhà trường lọc và xuất Excel để dùng trong họp tổ hoặc báo cáo cấp trên.</p></aside>
+</section>
+
+<!-- CLOSING -->
+<section class="slide cover" data-title="Tổng kết và Q&A">
+  <img class="sticker end" src="assets/stickers/ngai-ngung.png" alt="Techie ngại ngùng">
+  <div class="logo"><img src="assets/fsel-logo-white.svg" alt="FSEL"></div>
+  <h1 style="font-size:72px">Một trung tâm tiếng Anh bỏ túi:<br><span class="blue">linh hoạt, hiệu quả, đồng hành mỗi ngày</span></h1>
+  <div class="grid" style="grid-template-columns:repeat(4,1fr);margin-top:48px;max-width:1160px">
+    <div class="card"><h3 class="blue" style="font-size:20px">Đầu vào chính xác</h3><p style="font-size:17px">PT thích ứng 30–45 phút, kết quả CEFR tức thì</p></div>
+    <div class="card"><h3 class="blue" style="font-size:20px">Học tương tác</h3><p style="font-size:17px">Video có câu hỏi, Diễn đàn, Bài tập về nhà</p></div>
+    <div class="card"><h3 class="blue" style="font-size:20px">AI cá nhân hoá</h3><p style="font-size:17px">Chấm Viết/Nói tức thì, AI Practice Gym</p></div>
+    <div class="card"><h3 class="gold" style="font-size:20px">Quản lý minh bạch</h3><p style="font-size:17px">Dashboard cho giáo viên và Ban giám hiệu</p></div>
+  </div>
+  <p class="lead" style="margin-top:48px;font-size:30px;color:var(--text)">Xin chân thành cảm ơn. Rất mong nhận được câu hỏi và góp ý của thầy cô!</p>
+  <aside class="notes">
+    <p>Vừa rồi là phần demo tổng quan nền tảng FSEL: từ bài kiểm tra đầu vào, hệ thống học tương tác, phản hồi bằng AI, các tính năng cá nhân hoá và phần thưởng, đến dashboard quản lý cho nhà trường.</p>
+    <p>Với FSEL, chúng em mong mang đến cho người học một trung tâm tiếng Anh bỏ túi, linh hoạt, hiệu quả và đồng hành mỗi ngày dù ở bất cứ đâu.</p>
+    <p>Rất mong nhận được ý kiến đóng góp và câu hỏi từ các thầy cô và quý đối tác. Em xin chân thành cảm ơn và xin phép được lắng nghe phần Q&amp;A.</p>
+  </aside>
+</section>
+
+</div></div>
+
+<div id="notes"><h5>Ghi chú người trình bày</h5><div class="txt"></div></div>
+<div id="lightbox"><img alt=""></div>
+<div id="overview"><h5>Mục lục · bấm để chuyển slide</h5><ol></ol></div>
+<div id="hud">
+  <button id="prev" title="Slide trước (←)">←</button>
+  <span class="count" id="count"></span>
+  <button id="next" title="Slide sau (→)">→</button>
+  <button id="btnNotes" title="Ghi chú (N)">N</button>
+  <button id="btnOv" title="Mục lục (O)">☰</button>
+  <button id="btnFs" title="Toàn màn hình (F)">⛶</button>
+</div>
+<div id="help">← → slide · ↑ ↓ ảnh · N ghi chú · O mục lục · F toàn màn hình</div>
+
+<script>
+(function(){
+  var DIR = 'demo-screenshots/';
+  var deck = document.getElementById('deck');
+  var slides = [].slice.call(document.querySelectorAll('.slide'));
+  var cur = 0;
+  var notes = document.getElementById('notes'), notesTxt = notes.querySelector('.txt');
+  var lb = document.getElementById('lightbox'), lbImg = lb.querySelector('img');
+  var ov = document.getElementById('overview'), ovList = ov.querySelector('ol');
+
+  // build media blocks
+  document.querySelectorAll('.col-media[data-shots]').forEach(function(m){
+    var shots = m.getAttribute('data-shots').split('||').map(function(s){
+      var p = s.split('::'); return {src: DIR + p[0], cap: p[1] || ''};
+    });
+    m._shots = shots; m._i = 0;
+    var fig = document.createElement('figure'); fig.className = 'shot';
+    var img = document.createElement('img'); img.alt = shots[0].cap; img.loading = 'lazy';
+    var z = document.createElement('span'); z.className = 'zoom'; z.textContent = 'Bấm để phóng to';
+    fig.appendChild(img); fig.appendChild(z);
+    var cap = document.createElement('div'); cap.className = 'cap';
+    m.appendChild(fig); m.appendChild(cap);
+    var th;
+    if (shots.length > 1) {
+      th = document.createElement('div'); th.className = 'thumbs';
+      shots.forEach(function(s, i){
+        var b = document.createElement('button'); b.title = s.cap;
+        var ti = document.createElement('img'); ti.src = s.src; ti.alt = ''; ti.loading = 'lazy';
+        b.appendChild(ti); b.onclick = function(e){ e.stopPropagation(); show(m, i); };
+        th.appendChild(b);
+      });
+      m.appendChild(th);
+    }
+    m._img = img; m._cap = cap; m._th = th;
+    fig.onclick = function(){ lbImg.src = img.src; lb.classList.add('on'); };
+    show(m, 0);
+  });
+  function show(m, i){
+    var n = m._shots.length; i = (i + n) % n; m._i = i;
+    m._img.src = m._shots[i].src; m._img.alt = m._shots[i].cap;
+    m._cap.innerHTML = '<b>' + m._shots[i].cap + '</b>' + (n > 1 ? '<span>' + (i+1) + ' / ' + n + '</span>' : '');
+    if (m._th) [].forEach.call(m._th.children, function(b, k){ b.classList.toggle('on', k === i); });
+  }
+
+  // footers
+  slides.forEach(function(s, i){
+    if (i === 0) return;
+    var f = document.createElement('div'); f.className = 'foot';
+    f.innerHTML = '<span><img class="flogo" src="assets/fsel-logo-white.svg" alt="FSEL">Demo sản phẩm</span><span>' + (s.getAttribute('data-title') || '') + ' · ' + (i+1) + '/' + slides.length + '</span>';
+    s.appendChild(f);
+  });
+
+  // overview
+  slides.forEach(function(s, i){
+    var li = document.createElement('li'), b = document.createElement('button');
+    b.innerHTML = '<span>' + (i+1) + '</span>' + (s.getAttribute('data-title') || 'Slide');
+    b.onclick = function(){ go(i); ov.classList.remove('on'); };
+    li.appendChild(b); ovList.appendChild(li);
+  });
+
+  function go(i){
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach(function(s, k){ s.classList.toggle('active', k === cur); });
+    document.getElementById('count').textContent = (cur+1) + ' / ' + slides.length;
+    document.getElementById('bar').style.width = ((cur+1) / slides.length * 100) + '%';
+    var n = slides[cur].querySelector('.notes');
+    notesTxt.innerHTML = n ? n.innerHTML : '<p>Không có ghi chú.</p>';
+    [].forEach.call(ovList.querySelectorAll('button'), function(b, k){ b.classList.toggle('cur', k === cur); });
+    try { history.replaceState(null, '', '#' + (cur+1)); } catch(e){}
+  }
+  function media(){ return slides[cur].querySelector('.col-media[data-shots]'); }
+
+  function fit(){
+    var s = Math.min(window.innerWidth / 1600, window.innerHeight / 900);
+    deck.style.transform = 'scale(' + s + ')';
+  }
+  window.addEventListener('resize', fit); fit();
+
+  document.addEventListener('keydown', function(e){
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var k = e.key;
+    if (lb.classList.contains('on')) {
+      if (k === 'Escape' || k === ' ' || k === 'Enter') { lb.classList.remove('on'); e.preventDefault(); }
+      else if (k === 'ArrowDown' || k === 'ArrowUp' || k === 'ArrowRight' || k === 'ArrowLeft') {
+        var m = media(); if (m) { show(m, m._i + ((k === 'ArrowDown' || k === 'ArrowRight') ? 1 : -1)); lbImg.src = m._img.src; } e.preventDefault();
+      }
+      return;
+    }
+    if (k === 'ArrowRight' || k === 'PageDown' || k === ' ') { go(cur+1); e.preventDefault(); }
+    else if (k === 'ArrowLeft' || k === 'PageUp') { go(cur-1); e.preventDefault(); }
+    else if (k === 'Home') go(0);
+    else if (k === 'End') go(slides.length - 1);
+    else if (k === 'ArrowDown' || k === 'ArrowUp') { var m = media(); if (m) { show(m, m._i + (k === 'ArrowDown' ? 1 : -1)); e.preventDefault(); } }
+    else if (k === 'n' || k === 'N') notes.classList.toggle('on');
+    else if (k === 'o' || k === 'O') ov.classList.toggle('on');
+    else if (k === 'f' || k === 'F') toggleFs();
+    else if (k === 'Escape') { ov.classList.remove('on'); notes.classList.remove('on'); }
+    else if (k === 'Enter') { var mm = media(); if (mm) { lbImg.src = mm._img.src; lb.classList.add('on'); } }
+  });
+  function toggleFs(){
+    try {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+      else document.exitFullscreen();
+    } catch(e){}
+  }
+  lb.onclick = function(){ lb.classList.remove('on'); };
+  document.getElementById('prev').onclick = function(){ go(cur-1); };
+  document.getElementById('next').onclick = function(){ go(cur+1); };
+  document.getElementById('btnNotes').onclick = function(){ notes.classList.toggle('on'); };
+  document.getElementById('btnOv').onclick = function(){ ov.classList.toggle('on'); };
+  document.getElementById('btnFs').onclick = toggleFs;
+
+  // touch swipe
+  var sx = null;
+  document.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; }, {passive:true});
+  document.addEventListener('touchend', function(e){
+    if (sx === null) return; var dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1)); sx = null;
+  });
+
+  window.addEventListener('hashchange', function(){
+    var h = parseInt((location.hash || '').slice(1), 10);
+    if (!isNaN(h) && h - 1 !== cur) go(h - 1);
+  });
+  var start = parseInt((location.hash || '').slice(1), 10);
+  go(isNaN(start) ? 0 : start - 1);
+})();
+</script>
+</body>
+</html>
