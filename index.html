@@ -48,6 +48,21 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--f
 .lvs{display:flex;flex-direction:column;gap:4px}
 .lv{display:flex;justify-content:space-between;font-size:15px;padding:4px 10px;border-radius:8px;background:var(--panel-2);color:#cdd3ea}
 .lv b{font-variant-numeric:tabular-nums;color:var(--text)}
+.kpi4 .card{padding:20px 22px}
+.kpi4 .stat .n{font-size:46px}
+.kpi4 .stat .l{font-size:17px;margin-top:8px}
+.rtab{width:100%;border-collapse:separate;border-spacing:0;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;font-size:17px}
+.rtab th{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;text-align:right;padding:12px 16px;background:var(--panel-2)}
+.rtab td{text-align:right;padding:11px 16px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums;color:#dfe3f2}
+.rtab th:first-child,.rtab td:first-child{text-align:left}
+.rtab tr.t td{font-weight:700;color:var(--text);background:rgba(97,114,243,.08)}
+.rtab td.gold{color:var(--gold)}
+.pron{display:flex;align-items:center;gap:14px;border-radius:14px;padding:14px 18px;border:1px solid rgba(97,114,243,.35);background:var(--brand-soft)}
+.pron .w{font-size:26px;font-weight:700}
+.pron .sc{font-size:15px;color:var(--muted);line-height:1.5}
+.pron .sc b{font-size:20px}
+.hl-r{background:#c0392b;color:#fff;padding:0 4px;border-radius:4px}
+.hl-o{background:#e8742c;color:#fff;padding:0 4px;border-radius:4px}
 
 .cover .logo img{height:64px;display:block}
 .foot .flogo{height:22px;vertical-align:middle;margin-right:10px;opacity:.85}
@@ -206,7 +221,7 @@ ul.pts li::before{content:"";position:absolute;left:4px;top:.6em;width:7px;heigh
   </div>
   <aside class="notes">
     <p>Xin kính chào các thầy cô / quý đối tác.</p>
-    <p>Hôm nay em xin giới thiệu FSEL: một trung tâm Anh ngữ bỏ túi tích hợp AI, với lộ trình toàn diện 6 kỹ năng Nghe, Nói, Đọc, Viết, Từ vựng, Ngữ pháp.</p>
+    <p>Hôm nay em xin giới thiệu FSEL: một trung tâm Anh ngữ bỏ túi tích hợp AI, với lộ trình toàn diện 7 kỹ năng Nghe, Nói, Đọc, Viết, Từ vựng, Ngữ pháp và Phát âm.</p>
     <p><em>Phím tắt:</em> ← → chuyển slide · ↑ ↓ đổi ảnh trong slide · N ghi chú · O mục lục · F toàn màn hình.</p>
   </aside>
 </section>
@@ -248,9 +263,9 @@ ul.pts li::before{content:"";position:absolute;left:4px;top:.6em;width:7px;heigh
       </div>
     </div>
     <div class="card">
-      <h3>6 kỹ năng, 5 ngôn ngữ</h3>
+      <h3>7 kỹ năng, 5 ngôn ngữ</h3>
       <div class="tagrow" style="margin-top:16px">
-        <span class="tag">Nghe</span><span class="tag">Nói</span><span class="tag">Đọc</span><span class="tag">Viết</span><span class="tag">Từ vựng</span><span class="tag">Ngữ pháp</span>
+        <span class="tag">Nghe</span><span class="tag">Nói</span><span class="tag">Đọc</span><span class="tag">Viết</span><span class="tag">Từ vựng</span><span class="tag">Ngữ pháp</span><span class="tag" style="background:var(--brand-soft);color:#b7c0ff;border-color:rgba(97,114,243,.45)">Phát âm · AI chấm</span>
       </div>
       <div class="tagrow" style="margin-top:12px">
         <span class="tag g">Tiếng Anh</span><span class="tag g">Tiếng Nhật</span><span class="tag g">Tiếng Trung</span><span class="tag g">Tiếng Hàn</span><span class="tag g">Tiếng Việt</span>
@@ -261,6 +276,7 @@ ul.pts li::before{content:"";position:absolute;left:4px;top:.6em;width:7px;heigh
   <aside class="notes">
     <p>FSEL là nền tảng học ngoại ngữ tích hợp AI, thay thế mô hình học tại trung tâm truyền thống với chi phí chỉ khoảng 10.000đ/ngày.</p>
     <p>Học sinh học qua tiến trình 3 phần: video bài giảng tương tác, diễn đàn học tập có AI chấm chữa, và bài tập về nhà. Giáo trình bản quyền từ NXB Đại học Cambridge.</p>
+    <p>Lộ trình rèn 7 kỹ năng: Nghe, Nói, Đọc, Viết, Từ vựng, Ngữ pháp và Phát âm. Phát âm được AI chấm đến từng từ, từng âm, em sẽ demo ở phần Diễn đàn.</p>
   </aside>
 </section>
 
@@ -320,7 +336,7 @@ ul.pts li::before{content:"";position:absolute;left:4px;top:.6em;width:7px;heigh
   </div>
   <div class="grid" style="grid-template-columns:repeat(2,1fr);margin-top:20px">
     <div class="card stat"><div class="n">626.905</div><div class="l">học sinh &amp; giáo viên Hà Nội đăng ký Tháng tự học ngoại ngữ (68,29% toàn thành phố)</div><div class="s">Phối hợp Sở GDĐT Hà Nội, T2–T3/2025</div></div>
-    <div class="card stat"><div class="n">731.129</div><div class="l">tài khoản đăng ký Tháng tự học tiếng Anh toàn quốc dành cho giáo viên</div><div class="s">Đồng hành cùng Bộ GDĐT, T7–T8/2026</div></div>
+    <div class="card stat"><div class="n">83.000+</div><div class="l">giáo viên phổ thông tại 11 tỉnh/thành khảo sát năng lực tiếng Anh 4 kỹ năng trên FSEL</div><div class="s">Theo Công văn 816/NGCBQLGD-PTNGCB của Cục Nhà giáo &amp; CBQLGD, T6–T7/2026</div></div>
   </div>
   <div class="badge-row" style="margin-top:24px">
     <span class="badge"><i>📘</i>Giáo trình bản quyền NXB ĐH Cambridge</span>
@@ -332,7 +348,69 @@ ul.pts li::before{content:"";position:absolute;left:4px;top:.6em;width:7px;heigh
   <aside class="notes">
     <p>Kết quả học kỳ thực nghiệm 2024: 100% học viên đạt mục tiêu đầu ra kỳ thi Cambridge B1 Preliminary, trong đó 80% vượt 1 trình độ và 20% vượt 2 trình độ. Với IELTS, 90% học viên tăng band so với bài đánh giá đầu vào.</p>
     <p>Về quy mô: hơn 1,06 triệu tài khoản đăng ký tính đến 7/2025. Riêng Tháng tự học Hà Nội có 626.905 học sinh và giáo viên đăng ký, tương đương 68,29% toàn thành phố.</p>
+    <p>Tháng 6–7/2026, hơn 83.000 giáo viên phổ thông tại 11 tỉnh/thành (Hà Nội, Hải Phòng, Cà Mau, Quảng Ninh, An Giang, Hà Tĩnh, Khánh Hòa, Lâm Đồng, Hưng Yên, Sơn La, Nghệ An) đã khảo sát năng lực tiếng Anh trên FSEL, triển khai theo Công văn 816 của Cục Nhà giáo và Cán bộ quản lý giáo dục.</p>
     <p>Những cột mốc này cho thấy FSEL định vị là nền tảng học ngôn ngữ AI hướng tới chất lượng 5 sao, nhưng ở quy mô đại chúng.</p>
+  </aside>
+</section>
+
+<!-- 6. MOET TEACHER ASSESSMENT -->
+<section class="slide" data-title="Đồng hành cùng Bộ GD&amp;ĐT">
+  <span class="kicker"><span class="num">06</span>Đồng hành cùng Bộ Giáo dục và Đào tạo</span>
+  <h2>Công cụ đánh giá năng lực tiếng Anh giáo viên toàn quốc</h2>
+  <div class="grid kpi4" style="grid-template-columns:repeat(4,1fr);margin-top:24px;gap:16px">
+    <div class="card stat"><div class="n gold">715.925</div><div class="l">giáo viên đăng ký</div><div class="s">3 miền Bắc · Trung · Nam</div></div>
+    <div class="card stat"><div class="n">677.876</div><div class="l">vào làm bài đánh giá đầu vào</div><div class="s">94,7% số đăng ký</div></div>
+    <div class="card stat"><div class="n">627.245</div><div class="l">hoàn thành bài đánh giá</div><div class="s">92,5% số vào làm</div></div>
+    <div class="card stat"><div class="n blue">594.211</div><div class="l">vào học lộ trình bồi dưỡng</div><div class="s">83,0% số đăng ký</div></div>
+  </div>
+  <div class="body" style="grid-template-columns:minmax(0,1fr) 560px;gap:28px;margin-top:18px">
+    <div class="col-text" style="gap:14px">
+      <table class="rtab">
+        <thead><tr><th>Miền</th><th>Đăng ký</th><th>Hoàn thành đánh giá</th><th>Vào học</th><th>Hoàn thành khoá</th></tr></thead>
+        <tbody>
+          <tr><td>Miền Bắc</td><td>255.447</td><td>218.339</td><td>204.364</td><td>9.943</td></tr>
+          <tr><td>Miền Trung</td><td>211.701</td><td>182.792</td><td>172.707</td><td>7.532</td></tr>
+          <tr><td>Miền Nam</td><td>248.777</td><td>226.114</td><td>217.140</td><td>8.941</td></tr>
+          <tr class="t"><td>Tổng</td><td>715.925</td><td>627.245</td><td>594.211</td><td class="gold">26.416</td></tr>
+        </tbody>
+      </table>
+      <div class="tagrow">
+        <span class="tag g">Cao điểm ~360.000 truy cập đồng thời</span>
+        <span class="tag">Khảo sát 4 kỹ năng · 11 tỉnh/thành · 83.000+ GV</span>
+        <span class="tag">AI hỗ trợ chấm phát âm, độ trôi chảy</span>
+      </div>
+    </div>
+    <div class="col-media" data-shots="../assets/press/bo-phat-dong-thang-tu-hoc-gv.jpg::Lễ phát động Tháng tự học tiếng Anh toàn quốc dành cho giáo viên 2026, Bộ GD&amp;ĐT||../assets/press/bo-kich-hoat-thang-tu-hoc-gv.jpg::Nghi thức kích hoạt chương trình||30-bao-cao-pt-3-mien.jpg::Báo cáo PT 3 miền trên hệ thống FSEL||../assets/press/khao-sat-gv-1.jpg::Giáo viên làm bài khảo sát năng lực tiếng Anh||../assets/press/khao-sat-gv-3.jpg::Khảo sát tập trung tại điểm trường"></div>
+  </div>
+  <aside class="notes">
+    <p>Năm 2026, Bộ Giáo dục và Đào tạo lần đầu tiên khảo sát năng lực tiếng Anh của đội ngũ giáo viên, phục vụ Đề án đưa tiếng Anh thành ngôn ngữ thứ hai trong trường học giai đoạn 2025–2035. Mục đích là nắm thực trạng và nhu cầu bồi dưỡng, không dùng để xếp loại thi đua.</p>
+    <p>FSEL là nền tảng được lựa chọn. Tháng 6–7/2026, theo Công văn 816 của Cục Nhà giáo và Cán bộ quản lý giáo dục, hơn 83.000 giáo viên phổ thông tại 11 tỉnh/thành đã khảo sát đủ 4 kỹ năng Nghe, Nói, Đọc, Viết trực tuyến trên FSEL, có AI hỗ trợ đánh giá phát âm và độ trôi chảy.</p>
+    <p>Tiếp đó, FSEL cùng Bộ triển khai Tháng tự học tiếng Anh toàn quốc dành cho giáo viên. Theo báo cáo 3 miền: 715.925 giáo viên đăng ký, 677.876 vào làm bài đánh giá đầu vào, 627.245 hoàn thành, 594.211 vào học, và đã có 26.416 thầy cô hoàn thành trọn khoá. Hệ thống duy trì trên 300.000 người truy cập đồng thời, cao điểm gần 360.000.</p>
+    <p>Điều này cho thấy hạ tầng FSEL chịu được quy mô toàn quốc, nên nhà trường hoàn toàn yên tâm khi triển khai cho toàn bộ học sinh.</p>
+  </aside>
+</section>
+
+<!-- 7. RECOGNITION GALLERY -->
+<section class="slide" data-title="Ghi nhận và hợp tác">
+  <span class="kicker"><span class="num">07</span>Ghi nhận và hợp tác</span>
+  <h2>Được kiểm định, cấp phép và tin dùng</h2>
+  <div class="body">
+    <div class="col-text">
+      <ul class="pts">
+        <li><b>Hội đồng đánh giá chất lượng</b> của Ban Quản lý Đề án Ngoại ngữ Quốc gia, Bộ GD&amp;ĐT (7/2024): FSEL đáp ứng chất lượng</li>
+        <li>Giáo trình <b>bản quyền NXB Đại học Cambridge</b>: Think, Mindset for IELTS, Face2Face</li>
+        <li><b>Giải thưởng Sao Khuê 2024</b>, hạng mục Đổi mới sáng tạo</li>
+        <li>Hợp tác <b>Trường ĐH Ngoại ngữ, ĐHQG Hà Nội</b> (ULIS)</li>
+        <li><b>Tháng tự học ngoại ngữ Hà Nội</b> cùng Sở GD&amp;ĐT: 626.905 học sinh, giáo viên đăng ký</li>
+      </ul>
+      <div class="tagrow"><span class="tag">↑ ↓ để xem từng hình</span></div>
+    </div>
+    <div class="col-media" data-shots="../assets/press/bien-ban-ket-luan-hoi-dong.jpg::Biên bản kết luận của Hội đồng đánh giá, Ban QL Đề án Ngoại ngữ Quốc gia||../assets/press/bien-ban-hoi-dong-ky.jpg::Hội đồng đánh giá ký xác nhận||../assets/press/cambridge-giao-trinh.jpg::Giáo trình bản quyền Cambridge: Think, Mindset for IELTS||../assets/press/sao-khue-2024.jpg::Thư chúc mừng Giải thưởng Sao Khuê 2024||../assets/press/ky-ket-ulis.jpg::Ký kết hợp tác với Trường ĐH Ngoại ngữ, ĐHQG Hà Nội||../assets/press/thang-tu-hoc-ha-noi-phat-dong.jpg::Phát động Tháng tự học ngoại ngữ Hà Nội||../assets/press/thang-tu-hoc-ha-noi-tong-ket.jpg::Tổng kết, trao thưởng Tháng tự học ngoại ngữ Hà Nội"></div>
+  </div>
+  <aside class="notes">
+    <p>Trước khi ra mắt, FSEL đã trải qua quy trình nghiên cứu, phát triển và kiểm định nghiêm ngặt. Tháng 7/2024, Hội đồng đánh giá chất lượng do Ban Quản lý Đề án Ngoại ngữ Quốc gia, Bộ GD&amp;ĐT tổ chức đã kết luận FSEL đáp ứng chất lượng. Đây là biên bản và chữ ký của Hội đồng.</p>
+    <p>Toàn bộ chương trình tiếng Anh dùng giáo trình bản quyền của NXB Đại học Cambridge. FSEL nhận Giải thưởng Sao Khuê 2024 và hợp tác với Trường Đại học Ngoại ngữ, ĐHQG Hà Nội.</p>
+    <p>Cùng Sở GD&amp;ĐT Hà Nội, FSEL tổ chức Tháng tự học ngoại ngữ với 626.905 học sinh và giáo viên đăng ký. Đây là hình ảnh lễ phát động và lễ tổng kết.</p>
   </aside>
 </section>
 
@@ -343,7 +421,7 @@ ul.pts li::before{content:"";position:absolute;left:4px;top:.6em;width:7px;heigh
   <h2>LMS FSEL dành cho học viên</h2>
   <p class="lead">Hành trình của một học viên mới, từ lúc đăng nhập đến khi đổi quà bằng xu học tập.</p>
   <div class="flow">
-    <span>Đăng nhập</span><span>Kiểm tra đầu vào</span><span>Chọn trình độ</span><span>Home</span><span>Học</span><span>Video &amp; timecode</span><span>Diễn đàn</span><span>AI feedback</span><span>Bài tập về nhà</span><span>AI Practice Gym</span><span>Tiến trình</span><span>Marketplace</span>
+    <span>Đăng nhập</span><span>Kiểm tra đầu vào</span><span>Chọn trình độ</span><span>Home</span><span>Học</span><span>Video &amp; timecode</span><span>Diễn đàn</span><span>AI feedback</span><span>AI chấm Nói</span><span>Bài tập về nhà</span><span>AI Practice Gym</span><span>Tiến trình</span><span>Marketplace</span>
   </div>
   <aside class="notes"><p>Sau phần giới thiệu, em xin phép bắt đầu demo sản phẩm FSEL. Mời mọi người cùng xem quá trình đăng nhập và làm bài kiểm tra xếp lớp.</p></aside>
 </section>
@@ -474,7 +552,7 @@ ul.pts li::before{content:"";position:absolute;left:4px;top:.6em;width:7px;heigh
       <ul class="pts">
         <li>Lộ trình chia theo Unit, hiển thị dạng bản đồ hành tinh</li>
         <li>Mỗi Unit gồm nhiều bài học, bài kiểm tra và Mock Test định kỳ</li>
-        <li>Mỗi bài rèn đủ Nghe, Nói, Đọc, Viết, Từ vựng, Ngữ pháp</li>
+        <li>Mỗi bài rèn đủ Nghe, Nói, Đọc, Viết, Từ vựng, Ngữ pháp, Phát âm</li>
       </ul>
     </div>
     <div class="col-media" data-shots="09a-learn-ban-do-unit.jpg::Bản đồ Unit||09b-learn-tong-quan-khoa.jpg::Tổng quan khoá học"></div>
@@ -562,9 +640,39 @@ ul.pts li::before{content:"";position:absolute;left:4px;top:.6em;width:7px;heigh
   </aside>
 </section>
 
-<!-- A10 HOMEWORK -->
+<!-- A10 AI SPEAKING -->
+<section class="slide" data-title="AI chấm Nói và Phát âm">
+  <span class="kicker"><span class="num">A10</span>AI chấm kỹ năng Nói</span>
+  <h2>Chấm phát âm đến từng từ, từng âm</h2>
+  <div class="body">
+    <div class="col-text" style="gap:14px">
+      <p class="lead">Học viên ghi âm bài nói, AI chuyển thành văn bản và chấm <strong>đồng thời phát âm lẫn nội dung</strong>.</p>
+      <ul class="pts">
+        <li><b>Phát âm</b> (Azure AI): điểm Chính xác, Trôi chảy, Ngữ điệu</li>
+        <li><b>Speech to text</b> tô màu từng từ phát âm chưa chuẩn</li>
+        <li>Bấm vào từ để xem điểm <b>từng âm vị</b> (IPA)</li>
+        <li><b>Nội dung</b> (ChatGPT): chấm theo tiêu chí đề bài, gợi ý cải thiện, nhận xét Anh / Việt</li>
+      </ul>
+      <div class="pron">
+        <div class="w"><span class="hl-o">you</span></div>
+        <div class="sc">Điểm phát âm <b class="gold">94</b><br>/j/ <b style="font-size:16px;color:var(--gold)">69</b> · /ʊ/ <b style="font-size:16px;color:var(--text)">80</b></div>
+      </div>
+      <div class="tagrow"><span class="tag g">Tổng điểm 10/11</span><span class="tag">Phát âm 5/5</span><span class="tag">Nội dung 2/2</span></div>
+    </div>
+    <div class="col-media" data-shots="14d-noi-ai-cham-phat-am.jpg::Bài nói: điểm phát âm, speech to text và chấm nội dung||14e-noi-diem-tung-tu.jpg::Bấm vào từ để xem điểm từng âm vị||14f-noi-nhan-xet-tieng-viet.jpg::Nhận xét nội dung bằng tiếng Việt"></div>
+  </div>
+  <aside class="notes">
+    <p>Với kỹ năng Nói, học viên ghi âm bài nói ngay trong Diễn đàn. Ví dụ ở đây là bài hội thoại hỏi và chỉ đường, dài khoảng 1 phút.</p>
+    <p>AI chấm hai phần. Phần phát âm do Azure AI chấm theo độ chính xác, độ trôi chảy và ngữ điệu; bài demo đạt 5/5. Toàn bộ bài nói được chuyển thành văn bản, những từ phát âm chưa chuẩn được tô màu đỏ, cam để học viên thấy ngay mình sai ở đâu.</p>
+    <p>Bấm vào một từ, ví dụ “you”, học viên thấy điểm của từng âm: âm /j/ mới được 69, âm /ʊ/ được 80. Đây là mức chi tiết mà giáo viên trên lớp rất khó làm cho từng học sinh.</p>
+    <p>Phần nội dung do ChatGPT chấm theo tiêu chí của đề, kèm gợi ý cải thiện và nhận xét tổng quát, có thể chuyển sang tiếng Việt.</p>
+    <p><em>Thao tác:</em> ↓ để xem điểm từng âm và nhận xét tiếng Việt.</p>
+  </aside>
+</section>
+
+<!-- A11 HOMEWORK -->
 <section class="slide" data-title="Bài tập về nhà">
-  <span class="kicker"><span class="num">A10</span>Bước 3 · Bài tập về nhà</span>
+  <span class="kicker"><span class="num">A11</span>Bước 3 · Bài tập về nhà</span>
   <h2>Củng cố đủ từ vựng, ngữ pháp, kỹ năng trước khi sang bài mới</h2>
   <div class="body">
     <div class="col-text">
@@ -585,7 +693,7 @@ ul.pts li::before{content:"";position:absolute;left:4px;top:.6em;width:7px;heigh
 
 <!-- A11 AI GYM -->
 <section class="slide" data-title="AI Practice Gym">
-  <span class="kicker"><span class="num">A11</span>AI Practice Gym</span>
+  <span class="kicker"><span class="num">A12</span>AI Practice Gym</span>
   <h2>Luyện đúng điểm yếu của từng học viên</h2>
   <div class="body">
     <div class="col-text">
@@ -612,7 +720,7 @@ ul.pts li::before{content:"";position:absolute;left:4px;top:.6em;width:7px;heigh
 
 <!-- A12 PROGRESS -->
 <section class="slide" data-title="Tiến trình học tập">
-  <span class="kicker"><span class="num">A12</span>Tiến trình</span>
+  <span class="kicker"><span class="num">A13</span>Tiến trình</span>
   <h2>Học viên biết rõ mình mạnh, yếu ở đâu</h2>
   <div class="body">
     <div class="col-text">
@@ -635,7 +743,7 @@ ul.pts li::before{content:"";position:absolute;left:4px;top:.6em;width:7px;heigh
 <!-- A13 MARKETPLACE -->
 <section class="slide" data-title="Marketplace">
   <img class="sticker tr" src="assets/stickers/cuoi-lon.png" alt="Techie cười lớn">
-  <span class="kicker"><span class="num">A13</span>Marketplace</span>
+  <span class="kicker"><span class="num">A14</span>Marketplace</span>
   <h2>Học chăm, đổi quà thật</h2>
   <div class="body">
     <div class="col-text">
