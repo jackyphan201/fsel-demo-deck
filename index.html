@@ -32,6 +32,23 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--f
              radial-gradient(700px 400px at 0% 100%,rgba(253,176,34,.05),transparent 60%)}
 .slide>*{position:relative}
 .slide>aside.notes{display:none}
+.progrow{display:grid;grid-template-columns:200px repeat(3,1fr);gap:16px;margin-top:22px}
+.progrow.o{grid-template-columns:200px repeat(4,1fr);margin-top:16px}
+.glabel{font-size:20px;font-weight:700;line-height:1.3;padding-top:6px}
+.glabel span{display:block;font-size:15px;font-weight:500;color:var(--muted);margin-top:8px;line-height:1.45}
+.card.prog{padding:18px 20px}
+.prog .ph{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:12px}
+.prog h3{font-size:21px;margin:0}
+.prog .book{font-size:15px;color:#b7c0ff;margin-top:6px;font-weight:600}
+.prog .sub{font-size:13px;color:var(--dim);margin-top:4px}
+.prog .tot{text-align:right;flex:none}
+.prog .tot b{display:block;font-size:34px;font-weight:800;color:var(--gold);line-height:1}
+.prog .tot span{font-size:13px;color:var(--muted)}
+.prog.sm .tot b{font-size:28px;color:#9aa6ff}
+.lvs{display:flex;flex-direction:column;gap:4px}
+.lv{display:flex;justify-content:space-between;font-size:15px;padding:4px 10px;border-radius:8px;background:var(--panel-2);color:#cdd3ea}
+.lv b{font-variant-numeric:tabular-nums;color:var(--text)}
+
 .cover .logo img{height:64px;display:block}
 .foot .flogo{height:22px;vertical-align:middle;margin-right:10px;opacity:.85}
 .sticker{position:absolute;z-index:2;pointer-events:none;filter:drop-shadow(0 14px 24px rgba(0,0,0,.45));animation:bob 4s ease-in-out infinite}
@@ -229,14 +246,14 @@ ul.pts li::before{content:"";position:absolute;left:4px;top:.6em;width:7px;heigh
       </div>
     </div>
     <div class="card">
-      <h3>6 kỹ năng, 4 ngôn ngữ</h3>
+      <h3>6 kỹ năng, 5 ngôn ngữ</h3>
       <div class="tagrow" style="margin-top:16px">
         <span class="tag">Nghe</span><span class="tag">Nói</span><span class="tag">Đọc</span><span class="tag">Viết</span><span class="tag">Từ vựng</span><span class="tag">Ngữ pháp</span>
       </div>
       <div class="tagrow" style="margin-top:12px">
-        <span class="tag g">Tiếng Anh</span><span class="tag g">Tiếng Nhật</span><span class="tag g">Tiếng Trung</span><span class="tag g">Tiếng Việt</span>
+        <span class="tag g">Tiếng Anh</span><span class="tag g">Tiếng Nhật</span><span class="tag g">Tiếng Trung</span><span class="tag g">Tiếng Hàn</span><span class="tag g">Tiếng Việt</span>
       </div>
-      <p style="margin-top:18px">Lộ trình tiếng Anh: <b style="color:var(--text)">Academic (A1–C1)</b>, <b style="color:var(--text)">English Foundation (A1–B1)</b>, <b style="color:var(--text)">IELTS (5.0–7.0+)</b>. Động lực học bằng FSEL Coin và Marketplace đổi quà.</p>
+      <p style="margin-top:18px">Lộ trình tiếng Anh theo giáo trình Cambridge: <b style="color:var(--text)">Academic · Think (A1–C1)</b>, <b style="color:var(--text)">English Foundation · Face2Face (A1–B1)</b>, <b style="color:var(--text)">IELTS · Mindset (5.0–7.0+)</b>. Động lực học bằng FSEL Coin và Marketplace đổi quà.</p>
     </div>
   </div>
   <aside class="notes">
@@ -245,9 +262,28 @@ ul.pts li::before{content:"";position:absolute;left:4px;top:.6em;width:7px;heigh
   </aside>
 </section>
 
+<!-- 3b. PROGRAMS -->
+<section class="slide" data-title="Chương trình học">
+  <span class="kicker"><span class="num">03</span>Chương trình học</span>
+  <h2>1.325 bài học, 7 chương trình, 5 ngôn ngữ</h2>
+  <div class="progrow">
+    <div class="glabel">Tiếng Anh · 698 bài<br><span>Giáo trình bản quyền NXB Đại học Cambridge</span></div>
+    <div class="card prog"><div class="ph"><div><h3>Academic English</h3><div class="book">📘 Cambridge Think</div><div class="sub">A1 → C1 · học sinh 11–15 tuổi</div></div><div class="tot"><b>432</b><span>bài học</span></div></div><div class="lvs"><div class="lv"><span>Level 1 · A1</span><b>72</b></div><div class="lv"><span>Level 2 · A2</span><b>72</b></div><div class="lv"><span>Level 3 · B1</span><b>72</b></div><div class="lv"><span>Level 4 · B1+</span><b>72</b></div><div class="lv"><span>Level 5 · B2</span><b>72</b></div><div class="lv"><span>Level 6 · C1</span><b>72</b></div></div></div><div class="card prog"><div class="ph"><div><h3>IELTS</h3><div class="book">📘 Cambridge Mindset for IELTS</div><div class="sub">Target 5.0 → 7.0+</div></div><div class="tot"><b>96</b><span>bài học</span></div></div><div class="lvs"><div class="lv"><span>Level 1 · 5.0+ / B1+</span><b>32</b></div><div class="lv"><span>Level 2 · 6.0+ / B2</span><b>32</b></div><div class="lv"><span>Level 3 · 7.0+ / C1</span><b>32</b></div></div></div><div class="card prog"><div class="ph"><div><h3>English Foundation</h3><div class="book">📘 Cambridge Face2Face</div><div class="sub">A1 → B1 · từ 14 tuổi, người lớn</div></div><div class="tot"><b>170</b><span>bài học</span></div></div><div class="lvs"><div class="lv"><span>Level 1 · A1</span><b>50</b></div><div class="lv"><span>Level 2 · A2</span><b>60</b></div><div class="lv"><span>Level 3 · B1</span><b>60</b></div></div></div>
+  </div>
+  <div class="progrow o">
+    <div class="glabel">Ngoại ngữ khác<br><span>Lộ trình theo chuẩn JLPT, TOPIK, HSK, khung năng lực tiếng Việt</span></div>
+    <div class="card prog sm"><div class="ph"><h3>Tiếng Nhật</h3><div class="tot"><b>161</b><span>bài học</span></div></div><div class="lvs"><div class="lv"><span>Level 1 · N5</span><b>62</b></div><div class="lv"><span>Level 2 · N4</span><b>51</b></div><div class="lv"><span>Level 3 · N3</span><b>48</b></div></div></div><div class="card prog sm"><div class="ph"><h3>Tiếng Hàn</h3><div class="tot"><b>163</b><span>bài học</span></div></div><div class="lvs"><div class="lv"><span>Level 1 · TOPIK I.1</span><b>57</b></div><div class="lv"><span>Level 2 · TOPIK I.2</span><b>47</b></div><div class="lv"><span>Level 3 · TOPIK II.1</span><b>59</b></div></div></div><div class="card prog sm"><div class="ph"><h3>Tiếng Trung</h3><div class="tot"><b>159</b><span>bài học</span></div></div><div class="lvs"><div class="lv"><span>Level 1 · HSK1</span><b>35</b></div><div class="lv"><span>Level 2 · HSK2</span><b>32</b></div><div class="lv"><span>Level 3 · HSK3</span><b>36</b></div><div class="lv"><span>Level 4 · HSK4</span><b>56</b></div></div></div><div class="card prog sm"><div class="ph"><h3>Tiếng Việt</h3><div class="tot"><b>144</b><span>bài học</span></div></div><div class="lvs"><div class="lv"><span>Level 1 · Bậc I</span><b>48</b></div><div class="lv"><span>Level 2 · Bậc II</span><b>48</b></div><div class="lv"><span>Level 3 · Bậc III</span><b>48</b></div></div></div>
+  </div>
+  <aside class="notes">
+    <p>FSEL hiện có 1.325 bài học trên 7 chương trình và 5 ngôn ngữ.</p>
+    <p>Riêng tiếng Anh có 698 bài học, cả ba lộ trình đều dùng giáo trình bản quyền của NXB Đại học Cambridge: Academic English theo bộ Think, từ A1 đến C1, 432 bài; IELTS theo bộ Mindset for IELTS, 3 cấp từ 5.0+ đến 7.0+, 96 bài; English Foundation theo bộ Face2Face, từ A1 đến B1, 170 bài.</p>
+    <p>Ngoài tiếng Anh còn có tiếng Nhật đến N3, tiếng Hàn đến TOPIK II, tiếng Trung đến HSK4, và tiếng Việt 3 bậc dành cho người nước ngoài.</p>
+  </aside>
+</section>
+
 <!-- 4. TIMELINE -->
 <section class="slide" data-title="Hành trình phát triển">
-  <span class="kicker"><span class="num">03</span>Không phải sản phẩm một sớm một chiều</span>
+  <span class="kicker"><span class="num">04</span>Không phải sản phẩm một sớm một chiều</span>
   <h2>Từ 2020 đến nay: nghiên cứu, kiểm định, rồi mở rộng</h2>
   <div class="tl">
     <div class="it"><div class="d">2020</div><div class="t">Atlantic Group chuyển đổi số mô hình trung tâm Anh ngữ 5 sao, bắt đầu phát triển FSEL</div></div>
@@ -272,7 +308,7 @@ ul.pts li::before{content:"";position:absolute;left:4px;top:.6em;width:7px;heigh
 
 <!-- 5. PROOF -->
 <section class="slide" data-title="Con số và bằng chứng">
-  <span class="kicker"><span class="num">04</span>Kết quả đã kiểm chứng</span>
+  <span class="kicker"><span class="num">05</span>Kết quả đã kiểm chứng</span>
   <h2>Chất lượng 5 sao, ở quy mô đại chúng</h2>
   <div class="grid" style="grid-template-columns:repeat(4,1fr);margin-top:36px">
     <div class="card stat"><div class="n gold">1,06 tr</div><div class="l">tài khoản đăng ký học trên hệ thống</div><div class="s">Tính đến 7/2025</div></div>
@@ -319,7 +355,7 @@ ul.pts li::before{content:"";position:absolute;left:4px;top:.6em;width:7px;heigh
       <p class="lead">Học viên đăng nhập bằng tài khoản FSEL hoặc <strong>Google, Apple, Zalo, VnEdu</strong>, rồi chọn ngôn ngữ muốn học.</p>
       <ul class="pts">
         <li>Đánh giá năng lực ngoại ngữ miễn phí ngay từ trang đăng nhập</li>
-        <li>4 ngôn ngữ: Anh, Nhật, Trung, Việt</li>
+        <li>5 ngôn ngữ: Anh, Nhật, Trung, Hàn, Việt</li>
         <li>Học trên web, iOS và Android</li>
       </ul>
     </div>
