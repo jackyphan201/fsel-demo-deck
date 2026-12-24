@@ -73,7 +73,7 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--f
 .sticker.end{right:110px;bottom:70px;width:230px}
 @keyframes bob{0%,100%{translate:0 0}50%{translate:0 -10px}}
 @media (prefers-reduced-motion:reduce){.sticker{animation:none}}
-.foot{position:absolute;left:72px;right:340px;bottom:22px;display:flex;justify-content:space-between;
+.foot{position:absolute;left:72px;right:520px;bottom:22px;display:flex;justify-content:space-between;
   font-size:15px;color:var(--dim);letter-spacing:.02em}
 .foot b{color:var(--muted);font-weight:600}
 
@@ -202,7 +202,97 @@ ul.pts li::before{content:"";position:absolute;left:4px;top:.6em;width:7px;heigh
 #overview li button span{color:var(--dim);font-variant-numeric:tabular-nums;min-width:24px}
 #overview li button.cur{border-color:var(--brand)}
 #help{position:fixed;left:18px;bottom:14px;font-size:13px;color:var(--dim);z-index:20;opacity:.5}
-@media (max-width:700px){#help{display:none}}
+@media (max-width:1100px){#help{display:none}}
+body.rec #help{display:none}
+
+/* cover: school + presenters */
+.for{margin-top:34px}
+.for span{display:block;font-size:20px;color:var(--muted)}
+.for b{display:block;font-size:42px;line-height:1.2;color:var(--gold);max-width:1080px;margin-top:4px}
+.for+h1{margin-top:26px}
+.who{display:flex;flex-wrap:wrap;gap:18px 44px;margin-top:44px;max-width:1180px}
+.person{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.person .role{background:var(--gold);color:#1b1503;font-size:20px;font-weight:700;padding:7px 16px;border-radius:10px}
+.person b{font-size:28px}
+.who.sm .role{font-size:17px;padding:5px 13px}.who.sm b{font-size:23px}
+/* tên trường dài hoặc nhiều người trình bày */
+.cover.long .for{margin-top:22px}.cover.long .for b{font-size:32px}.cover.long .for+h1{margin-top:18px}
+.cover.long .who{gap:14px 32px;margin-top:28px}.cover.long .role{font-size:16px;padding:4px 12px}.cover.long .person{gap:6px}.cover.long .person b{font-size:22px}
+.cover.long[data-part] h1{font-size:46px!important}.cover.long[data-part] .grid{margin-top:24px!important}.cover.long[data-part] .who{margin-top:24px!important}
+.when{margin-top:22px;font-size:18px;color:var(--muted)}
+/* director flow slides */
+.pain{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:32px}
+.pain .card{padding:24px 26px}.pain p{font-size:20px}
+.ans{margin-top:16px;padding:12px 16px;border-radius:12px;background:var(--brand-soft);font-size:19px;font-weight:600;color:#cfd5ff}
+.road{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:32px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px}
+.step .lvl{font-size:40px;font-weight:800;color:#9aa6ff;display:block;line-height:1.1;white-space:nowrap}
+.step b{display:block;font-size:22px;margin-top:8px}.step small{display:block;font-size:16px;line-height:1.45;color:var(--muted);margin-top:6px}
+.step.hl{border-color:var(--gold)}.step.hl .lvl{color:var(--gold)}.step.nx{background:none;border-style:dashed}
+.pace td{font-size:20px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.two>div{font-size:18px;line-height:1.45;color:#dfe3f2;padding:12px 18px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
+.two b{display:block;font-size:20px;color:#b7c0ff}.two .g{border-color:rgba(253,176,34,.4)}.two .g b{color:var(--gold)}
+.plist{display:flex;flex-direction:column}
+.plist div{padding:13px 0;border-bottom:1px solid var(--line)}.plist div:last-child{border:0}
+.plist b{display:block;font-size:20px}.plist span{font-size:17px;color:var(--muted)}
+.cmp{width:100%;border-collapse:separate;border-spacing:0;margin-top:28px;font-size:21px;line-height:1.4}
+.cmp th{text-align:left;padding:12px 22px;font-size:19px;color:var(--muted);font-weight:600}
+.cmp th:last-child{color:#b7c0ff;background:var(--brand-soft);border-radius:14px 14px 0 0}
+.cmp td{padding:16px 22px;border-top:1px solid var(--line);color:var(--muted)}
+.cmp td:first-child{font-weight:700;color:var(--text);width:210px}.cmp td:nth-child(2){width:470px}
+.cmp td:last-child{background:var(--brand-soft);color:var(--text);font-weight:500}
+.cmp tr:last-child td:last-child{border-radius:0 0 14px 14px}
+.opt{border-radius:14px;padding:13px 18px;background:var(--gold-soft);font-size:17px;line-height:1.45;color:#f3dfb8}
+.opt b{display:block;color:var(--gold);margin-bottom:2px}
+.loop{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.loop span{font-size:15px;font-weight:600;padding:8px 9px;border-radius:10px;background:var(--panel-2)}
+.loop span:not(:last-child)::after{content:"→";margin-left:7px;color:var(--gold)}
+.loop span:last-child{background:var(--gold);color:#1b1503}
+.cond .tag{display:inline-block;margin-bottom:16px}.cond h3{font-size:26px}.cond p{font-size:20px}
+.commit{margin-top:22px;border-radius:var(--radius);padding:26px 30px;background:linear-gradient(100deg,var(--brand-2),#3538a8)}
+.commit h3{font-size:28px}.commit p{font-size:20px;line-height:1.5;color:#e2e5ff;margin-top:8px;max-width:1240px}
+.next3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:34px}
+.next3 .no{font-size:54px;font-weight:800;line-height:1;color:var(--gold);display:block;margin-bottom:14px}
+.next3 h3{font-size:27px}.next3 p{font-size:20px}
+.ask{margin-top:30px;display:flex;flex-direction:column;gap:9px;font-size:22px;color:#dfe3f2}
+.ask b{color:var(--gold);font-size:22px;margin-bottom:2px}
+/* setup + note-taking panels */
+.ui input[type=text],.ui input[type=date],.ui textarea{width:100%;background:var(--stage);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:500 16px/1.4 var(--font);color-scheme:dark}
+.ui button{font:600 15px var(--font);color:var(--text);background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:9px 14px;cursor:pointer}
+.ui button.pri{background:var(--brand-2);border-color:var(--brand)}
+.ui button:hover{border-color:var(--brand)}.ui button:disabled{opacity:.4;cursor:default}
+.ui :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.ui .fl{display:block;font-size:15px;font-weight:600;margin-bottom:6px}
+#setup{position:fixed;inset:0;background:rgba(8,11,21,.86);display:none;z-index:60;overflow:auto;padding:4vh 16px}
+#setup.on{display:block}
+#setup form{max-width:680px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:28px 30px;display:flex;flex-direction:column;gap:20px}
+#setup h4{font-size:24px}#setup .hint{font-size:14px;line-height:1.5;color:var(--muted)}
+#setup .row2{display:grid;grid-template-columns:1fr 190px;gap:14px}
+#setup .rad{display:flex;gap:10px;flex-wrap:wrap}
+#setup .rad label{display:flex;gap:8px;align-items:center;font-size:16px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+#setup .rad label:has(:checked){border-color:var(--brand);background:var(--brand-soft)}
+#setup input[type=radio],#rec input[type=checkbox]{accent-color:var(--brand)}
+.prow{display:grid;grid-template-columns:1fr 1fr 42px;gap:8px;margin-bottom:8px}.prow .pr{border-color:rgba(253,176,34,.5)}.prow .x{padding:0;font-size:20px}
+#setup .end{display:flex;gap:10px;justify-content:flex-end}
+#rec{position:fixed;top:0;right:0;bottom:0;width:400px;max-width:100vw;background:var(--panel);border-left:1px solid var(--line);z-index:32;display:none;flex-direction:column;gap:12px;padding:18px}
+body.rec #rec{display:flex}
+#rec .top{display:flex;gap:8px;align-items:center}#rec .top b{flex:1;font-size:19px}
+#rNow,#rTotal,#rMsg,#rec .meta{font-size:14px;color:var(--muted)}#rMsg{min-height:1.4em}
+#rTypes{display:flex;gap:6px}#rTypes button{flex:1;padding:8px 4px;font-size:14px}#rTypes button.on{background:var(--brand-2);border-color:var(--brand)}
+#rText{min-height:92px;resize:vertical}
+#rList{list-style:none;flex:1;overflow:auto;display:flex;flex-direction:column;gap:10px;min-height:0}
+#rList li{background:var(--stage);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+#rList .h{display:flex;justify-content:space-between;gap:8px}#rList .kt{font-size:14px;font-weight:700;color:#b7c0ff}
+#rList .k-c .kt{color:var(--gold)}#rList .k-t .kt{color:var(--green)}
+#rList p{font-size:16px;line-height:1.5;margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere}#rList .done p{color:var(--muted)}
+#rList .act{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:14px}#rList .act label{flex:1;cursor:pointer}
+#rList .act button{padding:4px 10px;font-size:13px;margin-left:auto}#rList .act button+button{margin-left:0}
+#rec .dl{display:grid;grid-template-columns:1fr 1fr;gap:8px}#rec .dl .w{grid-column:1/3}#rClear.sure{background:#7a271a;border-color:var(--red)}
+@media (min-width:1001px){body.rec:not(.notesonly) #viewport,body.rec:not(.notesonly) #hud{right:400px}body.rec #hud{margin-right:18px}body.rec #notes{left:calc(50% - 200px);width:min(1100px,calc(94vw - 400px))}}
+body.notesonly #viewport,body.notesonly #hud,body.notesonly #help,body.notesonly #bar,body.notesonly #rPop,body.notesonly #rClose{display:none}
+body.notesonly #rec{width:100vw;border:0}
+@media (max-width:560px){#setup form{padding:20px 16px}#setup .row2{grid-template-columns:1fr}.prow{grid-template-columns:1fr 42px}.prow .pn{grid-row:2}}
 </style>
 </head>
 <body>
@@ -213,16 +303,34 @@ ul.pts li::before{content:"";position:absolute;left:4px;top:.6em;width:7px;heigh
 <section class="slide cover" data-title="Mở đầu">
   <img class="sticker cov" src="assets/stickers/cute.png" alt="Techie chào">
   <div class="logo"><img src="assets/fsel-logo-white.svg" alt="FSEL"></div>
+  <div class="for" data-if="school"><span>Buổi giới thiệu dành cho</span><b data-f="school"></b></div>
   <h1>Trung tâm Anh ngữ 5 sao<br><span class="blue">trong túi của bạn</span></h1>
   <p class="lead">Demo nền tảng học ngoại ngữ tích hợp AI: từ kiểm tra đầu vào, học tập cá nhân hoá đến dashboard quản lý cho nhà trường.</p>
-  <div class="meta">
-    <div>Trình bày<b>Phan Huy Thành Long</b></div>
-    <div>Vai trò<b>Phát triển sản phẩm, FSEL</b></div>
-  </div>
+  <div class="who" data-who></div>
+  <div class="when" data-if="date" data-f="date"></div>
   <aside class="notes">
-    <p>Xin kính chào các thầy cô / quý đối tác.</p>
+    <p>Xin kính chào các thầy cô<span data-if="school"> <span data-f="school"></span></span>. Bên em rất vui được gặp các thầy cô hôm nay.</p>
     <p>Hôm nay em xin giới thiệu FSEL: một trung tâm Anh ngữ bỏ túi tích hợp AI, với lộ trình toàn diện 7 kỹ năng Nghe, Nói, Đọc, Viết, Từ vựng, Ngữ pháp và Phát âm.</p>
-    <p><em>Phím tắt:</em> ← → chuyển slide · ↑ ↓ đổi ảnh trong slide · N ghi chú · O mục lục · F toàn màn hình.</p>
+    <p><em>Phím tắt:</em> ← → chuyển slide · ↑ ↓ đổi ảnh · N lời dẫn · G ghi chép · S thiết lập · O mục lục · F toàn màn hình.</p>
+  </aside>
+</section>
+
+<!-- SCHOOL PROBLEMS -->
+<section class="slide" data-title="Bài toán của nhà trường">
+  <span class="kicker"><span class="num"></span>Bài toán của nhà trường</span>
+  <h2>Yêu cầu tiếng Anh tăng lên, số tiết trên lớp thì không</h2>
+  <div class="pain">
+    <div class="card"><h3>Một lớp, nhiều trình độ</h3><p>Lớp khoảng 40 học sinh, đầu vào chênh lệch nhưng cùng học một bài giảng cố định.</p><div class="ans">Kiểm tra đầu vào, mỗi em học đúng trình độ của mình</div></div>
+    <div class="card"><h3>Không gọi hết được cả lớp</h3><p>Mỗi tiết giáo viên chỉ kịp hỏi vài em giỏi và vài em yếu.</p><div class="ans">Video dừng lại hỏi, em nào cũng phải trả lời</div></div>
+    <div class="card"><h3>Nói và Viết ít được chấm</h3><p>Thiếu môi trường luyện, thiếu giáo viên bản ngữ, nhất là ở vùng xa.</p><div class="ans">AI chấm và sửa từng bài, làm lại được nhiều lần</div></div>
+    <div class="card"><h3>Khó biết em nào đang tụt lại</h3><p>Thường đến lúc thi mới thấy em nào học chưa đủ.</p><div class="ans">Báo cáo tiến độ theo tuần cho giáo viên và Ban giám hiệu</div></div>
+  </div>
+  <p class="lead" style="margin-top:30px">Giải pháp cần <strong>phù hợp với người học</strong>, <strong>áp dụng được thật</strong> và <strong>có kết quả đo được</strong>.</p>
+  <aside class="notes">
+    <p>Trước khi nói về sản phẩm, em xin bắt đầu từ bài toán mà nhiều trường đang chia sẻ với bên em: yêu cầu đầu ra ngày càng cao, trong khi số tiết trên lớp gần như không đổi.</p>
+    <p>Trong một lớp 40 em, trình độ khác nhau nhưng thầy cô chỉ dạy được một bài chung. Một tiết học cũng không đủ thời gian để gọi hết cả lớp, và càng khó chấm chữa bài Nói, bài Viết cho từng em.</p>
+    <p>Những phần demo sau đây sẽ lần lượt trả lời bốn khó khăn này.</p>
+    <p><em>Gợi ý:</em> hỏi thầy cô "Trường mình đang vướng nhất ở điểm nào?" rồi bấm G để ghi lại câu trả lời.</p>
   </aside>
 </section>
 
@@ -230,7 +338,7 @@ ul.pts li::before{content:"";position:absolute;left:4px;top:.6em;width:7px;heigh
 <section class="slide" data-title="Giới thiệu chung FSEL">
   <span class="kicker"><span class="num">01</span>Giới thiệu chung</span>
   <h2>FSEL · Five-Star E-Learning</h2>
-  <p class="lead" style="margin-top:16px;max-width:1300px">Nền tảng học ngoại ngữ tích hợp AI của <strong>Atlantic Group</strong>, đưa chương trình đào tạo của hệ thống Anh ngữ 5 sao lên môi trường số để mọi học sinh, ở bất cứ đâu, đều học được tiếng Anh chất lượng cao.</p>
+  <p class="lead" style="margin-top:16px;max-width:1300px">Nền tảng học ngoại ngữ tích hợp AI của <strong>Atlantic Group</strong>, đưa chương trình đào tạo của hệ thống Anh ngữ 5 sao lên môi trường số để mọi người học, ở bất cứ đâu, đều học được tiếng Anh chất lượng cao.</p>
   <div class="grid" style="grid-template-columns:repeat(4,1fr);margin-top:40px">
     <div class="card stat"><div class="n blue">2003</div><div class="l">Atlantic Group thành lập, hơn 20 năm trong giáo dục &amp; đào tạo tiếng Anh</div></div>
     <div class="card stat"><div class="n blue">2020</div><div class="l">Chuyển đổi số trung tâm Anh ngữ 5 sao, bắt đầu phát triển FSEL</div></div>
@@ -286,7 +394,7 @@ ul.pts li::before{content:"";position:absolute;left:4px;top:.6em;width:7px;heigh
   <h2>1.325 bài học, 7 chương trình, 5 ngôn ngữ</h2>
   <div class="progrow">
     <div class="glabel">Tiếng Anh · 698 bài<br><span>Giáo trình bản quyền NXB Đại học Cambridge</span></div>
-    <div class="card prog"><div class="ph"><div><h3>Academic English</h3><div class="book">📘 Cambridge Think</div><div class="sub">A1 → C1 · học sinh 11–15 tuổi</div></div><div class="tot"><b>432</b><span>bài học</span></div></div><div class="lvs"><div class="lv"><span>Level 1 · A1</span><b>72</b></div><div class="lv"><span>Level 2 · A2</span><b>72</b></div><div class="lv"><span>Level 3 · B1</span><b>72</b></div><div class="lv"><span>Level 4 · B1+</span><b>72</b></div><div class="lv"><span>Level 5 · B2</span><b>72</b></div><div class="lv"><span>Level 6 · C1</span><b>72</b></div></div></div><div class="card prog"><div class="ph"><div><h3>IELTS</h3><div class="book">📘 Cambridge Mindset for IELTS</div><div class="sub">Target 5.0 → 7.0+</div></div><div class="tot"><b>96</b><span>bài học</span></div></div><div class="lvs"><div class="lv"><span>Level 1 · 5.0+ / B1+</span><b>32</b></div><div class="lv"><span>Level 2 · 6.0+ / B2</span><b>32</b></div><div class="lv"><span>Level 3 · 7.0+ / C1</span><b>32</b></div></div></div><div class="card prog"><div class="ph"><div><h3>English Foundation</h3><div class="book">📘 Cambridge Face2Face</div><div class="sub">A1 → B1 · từ 14 tuổi, người lớn</div></div><div class="tot"><b>170</b><span>bài học</span></div></div><div class="lvs"><div class="lv"><span>Level 1 · A1</span><b>50</b></div><div class="lv"><span>Level 2 · A2</span><b>60</b></div><div class="lv"><span>Level 3 · B1</span><b>60</b></div></div></div>
+    <div class="card prog"><div class="ph"><div><h3>Academic English</h3><div class="book">📘 Cambridge Think</div><div class="sub">A1 → C1 · học&#8288; sinh 11–15 tuổi</div></div><div class="tot"><b>432</b><span>bài học</span></div></div><div class="lvs"><div class="lv"><span>Level 1 · A1</span><b>72</b></div><div class="lv"><span>Level 2 · A2</span><b>72</b></div><div class="lv"><span>Level 3 · B1</span><b>72</b></div><div class="lv"><span>Level 4 · B1+</span><b>72</b></div><div class="lv"><span>Level 5 · B2</span><b>72</b></div><div class="lv"><span>Level 6 · C1</span><b>72</b></div></div></div><div class="card prog"><div class="ph"><div><h3>IELTS</h3><div class="book">📘 Cambridge Mindset for IELTS</div><div class="sub">Target 5.0 → 7.0+</div></div><div class="tot"><b>96</b><span>bài học</span></div></div><div class="lvs"><div class="lv"><span>Level 1 · 5.0+ / B1+</span><b>32</b></div><div class="lv"><span>Level 2 · 6.0+ / B2</span><b>32</b></div><div class="lv"><span>Level 3 · 7.0+ / C1</span><b>32</b></div></div></div><div class="card prog"><div class="ph"><div><h3>English Foundation</h3><div class="book">📘 Cambridge Face2Face</div><div class="sub">A1 → B1 · từ 14 tuổi, người lớn</div></div><div class="tot"><b>170</b><span>bài học</span></div></div><div class="lvs"><div class="lv"><span>Level 1 · A1</span><b>50</b></div><div class="lv"><span>Level 2 · A2</span><b>60</b></div><div class="lv"><span>Level 3 · B1</span><b>60</b></div></div></div>
   </div>
   <div class="progrow o">
     <div class="glabel">Ngoại ngữ khác<br><span>Lộ trình theo chuẩn JLPT, TOPIK, HSK, khung năng lực tiếng Việt</span></div>
@@ -296,6 +404,43 @@ ul.pts li::before{content:"";position:absolute;left:4px;top:.6em;width:7px;heigh
     <p>FSEL hiện có 1.325 bài học trên 7 chương trình và 5 ngôn ngữ.</p>
     <p>Riêng tiếng Anh có 698 bài học, cả ba lộ trình đều dùng giáo trình bản quyền của NXB Đại học Cambridge: Academic English theo bộ Think, từ A1 đến C1, 432 bài; IELTS theo bộ Mindset for IELTS, 3 cấp từ 5.0+ đến 7.0+, 96 bài; English Foundation theo bộ Face2Face, từ A1 đến B1, 170 bài.</p>
     <p>Ngoài tiếng Anh còn có tiếng Nhật đến N3, tiếng Hàn đến TOPIK II, tiếng Trung đến HSK4, và tiếng Việt 3 bậc dành cho người nước ngoài.</p>
+  </aside>
+</section>
+
+<!-- ROADMAP A1-B1 -->
+<section class="slide" data-title="Lộ trình A1 đến B1" data-aud="cd">
+  <span class="kicker"><span class="num"></span>Lộ trình cho sinh viên</span>
+  <h2>Từ A1 đến B1: 170 bài, học theo nhịp của từng trường</h2>
+  <div class="road">
+    <div class="step"><span class="lvl">A1</span><b>50 bài</b><small>Nền tảng cho sinh viên mới bắt đầu</small></div>
+    <div class="step"><span class="lvl">A2</span><b>60 bài</b><small>Giao tiếp trong tình huống quen thuộc</small></div>
+    <div class="step hl"><span class="lvl">B1</span><b>60 bài</b><small>Dùng tiếng Anh độc lập</small></div>
+    <div class="step nx"><span class="lvl">Sau B1</span><b>IELTS hoặc Academic</b><small>IELTS 5.0+ đến 7.0+, Academic đến C1. Giảng viên cũng học được</small></div>
+  </div>
+  <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:30px;gap:24px">
+    <div>
+      <table class="rtab pace">
+        <thead><tr><th>Nhịp học</th><th>Từ A1</th><th>Từ A2</th><th>Từ B1</th></tr></thead>
+        <tbody>
+          <tr><td>2 bài / tuần</td><td>85 tuần</td><td>60 tuần</td><td>30 tuần</td></tr>
+          <tr><td>3 bài / tuần</td><td>57 tuần</td><td>40 tuần</td><td>20 tuần</td></tr>
+          <tr><td>4 bài / tuần</td><td>43 tuần</td><td>30 tuần</td><td>15 tuần</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:15px;color:var(--dim);margin-top:12px">Số tuần để học hết lộ trình đến B1, tính bằng số bài còn lại chia cho số bài mỗi tuần.</p>
+    </div>
+    <div class="card"><h3>Vì sao hợp với trường cao đẳng, đại học</h3>
+      <ul class="pts">
+        <li>Giáo trình bản quyền Cambridge Face2Face, dành cho người từ 14 tuổi</li>
+        <li>Vào học đúng trình độ sau bài kiểm tra, không phải học lại từ đầu</li>
+        <li>Học lúc nào cũng được, hợp với ngành có nhiều giờ thực hành</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Với sinh viên cao đẳng, đại học, bên em dùng chương trình English Foundation, theo giáo trình Face2Face của Cambridge, gồm ba trình độ A1, A2, B1, tổng cộng 170 bài.</p>
+    <p>Nếu nhà trường yêu cầu 2 bài mỗi tuần, sinh viên bắt đầu từ A1 cần khoảng 85 tuần, còn sinh viên đã ở A2 cần khoảng 60 tuần. Nhà trường chọn nhịp học cho khớp với kế hoạch đào tạo.</p>
+    <p>Sau B1, bạn nào học tốt có thể học tiếp IELTS hoặc Academic English đến C1. Giảng viên muốn nâng trình độ cũng học được trên cùng hệ thống.</p>
   </aside>
 </section>
 
@@ -335,7 +480,7 @@ ul.pts li::before{content:"";position:absolute;left:4px;top:.6em;width:7px;heigh
     <div class="card stat"><div class="n blue">Top 1</div><div class="l">ứng dụng lĩnh vực Giáo dục trên App Store</div><div class="s">Số liệu 5/2025</div></div>
   </div>
   <div class="grid" style="grid-template-columns:repeat(2,1fr);margin-top:20px">
-    <div class="card stat"><div class="n">626.905</div><div class="l">học sinh &amp; giáo viên Hà Nội đăng ký Tháng tự học ngoại ngữ (68,29% toàn thành phố)</div><div class="s">Phối hợp Sở GDĐT Hà Nội, T2–T3/2025</div></div>
+    <div class="card stat"><div class="n">626.905</div><div class="l">học&#8288; sinh &amp; giáo viên Hà Nội đăng ký Tháng tự học ngoại ngữ (68,29% toàn thành phố)</div><div class="s">Phối hợp Sở GDĐT Hà Nội, T2–T3/2025</div></div>
     <div class="card stat"><div class="n">83.000+</div><div class="l">giáo viên phổ thông tại 11 tỉnh/thành khảo sát năng lực tiếng Anh 4 kỹ năng trên FSEL</div><div class="s">Theo Công văn 816/NGCBQLGD-PTNGCB của Cục Nhà giáo &amp; CBQLGD, T6–T7/2026</div></div>
   </div>
   <div class="badge-row" style="margin-top:24px">
@@ -347,7 +492,7 @@ ul.pts li::before{content:"";position:absolute;left:4px;top:.6em;width:7px;heigh
   </div>
   <aside class="notes">
     <p>Kết quả học kỳ thực nghiệm 2024: 100% học viên đạt mục tiêu đầu ra kỳ thi Cambridge B1 Preliminary, trong đó 80% vượt 1 trình độ và 20% vượt 2 trình độ. Với IELTS, 90% học viên tăng band so với bài đánh giá đầu vào.</p>
-    <p>Về quy mô: hơn 1,06 triệu tài khoản đăng ký tính đến 7/2025. Riêng Tháng tự học Hà Nội có 626.905 học sinh và giáo viên đăng ký, tương đương 68,29% toàn thành phố.</p>
+    <p>Về quy mô: hơn 2,20 triệu tài khoản đăng ký tính đến 9/2026. Riêng Tháng tự học Hà Nội có 626.905 học&#8288; sinh và giáo viên đăng ký, tương đương 68,29% toàn thành phố.</p>
     <p>Tháng 6–7/2026, hơn 83.000 giáo viên phổ thông tại 11 tỉnh/thành (Hà Nội, Hải Phòng, Cà Mau, Quảng Ninh, An Giang, Hà Tĩnh, Khánh Hòa, Lâm Đồng, Hưng Yên, Sơn La, Nghệ An) đã khảo sát năng lực tiếng Anh trên FSEL, triển khai theo Công văn 816 của Cục Nhà giáo và Cán bộ quản lý giáo dục.</p>
     <p>Những cột mốc này cho thấy FSEL định vị là nền tảng học ngôn ngữ AI hướng tới chất lượng 5 sao, nhưng ở quy mô đại chúng.</p>
   </aside>
@@ -356,9 +501,13 @@ ul.pts li::before{content:"";position:absolute;left:4px;top:.6em;width:7px;heigh
 <!-- 6. MOET TEACHER ASSESSMENT -->
 <section class="slide" data-title="Đồng hành cùng Bộ GD&amp;ĐT">
   <span class="kicker"><span class="num">06</span>Đồng hành cùng Bộ Giáo dục và Đào tạo</span>
-  <h2>Công cụ đánh giá năng lực tiếng Anh giáo viên toàn quốc</h2>
-  <div class="grid kpi4" style="grid-template-columns:repeat(4,1fr);margin-top:24px;gap:16px">
-    <div class="card stat"><div class="n gold">715.925</div><div class="l">giáo viên đăng ký</div><div class="s">3 miền Bắc · Trung · Nam</div></div>
+  <h2>FSEL trong hai chương trình lớn cho giáo viên</h2>
+  <div class="two">
+    <div><b>1 · Khảo sát năng lực</b> FSEL phụ trách 11/34 tỉnh thành, hơn 83.000 giáo viên phổ thông, <span style="white-space:nowrap">tháng 6–7/2026</span></div>
+    <div class="g"><b>2 · Tháng tự học toàn quốc</b> Phát động cùng Bộ GD&amp;ĐT, 13/7–22/8/2026. Số liệu bên dưới</div>
+  </div>
+  <div class="grid kpi4" style="grid-template-columns:repeat(4,1fr);margin-top:16px;gap:16px">
+    <div class="card stat"><div class="n gold">715.925</div><div class="l">tài khoản đăng ký</div><div class="s">3 miền Bắc · Trung · Nam</div></div>
     <div class="card stat"><div class="n">677.876</div><div class="l">vào làm bài đánh giá đầu vào</div><div class="s">94,7% số đăng ký</div></div>
     <div class="card stat"><div class="n">627.245</div><div class="l">hoàn thành bài đánh giá</div><div class="s">92,5% số vào làm</div></div>
     <div class="card stat"><div class="n blue">594.211</div><div class="l">vào học lộ trình bồi dưỡng</div><div class="s">83,0% số đăng ký</div></div>
@@ -376,7 +525,6 @@ ul.pts li::before{content:"";position:absolute;left:4px;top:.6em;width:7px;heigh
       </table>
       <div class="tagrow">
         <span class="tag g">Cao điểm ~360.000 truy cập đồng thời</span>
-        <span class="tag">Khảo sát 4 kỹ năng · 11 tỉnh/thành · 83.000+ GV</span>
         <span class="tag">AI hỗ trợ chấm phát âm, độ trôi chảy</span>
       </div>
     </div>
@@ -384,9 +532,33 @@ ul.pts li::before{content:"";position:absolute;left:4px;top:.6em;width:7px;heigh
   </div>
   <aside class="notes">
     <p>Năm 2026, Bộ Giáo dục và Đào tạo lần đầu tiên khảo sát năng lực tiếng Anh của đội ngũ giáo viên, phục vụ Đề án đưa tiếng Anh thành ngôn ngữ thứ hai trong trường học giai đoạn 2025–2035. Mục đích là nắm thực trạng và nhu cầu bồi dưỡng, không dùng để xếp loại thi đua.</p>
-    <p>FSEL là nền tảng được lựa chọn. Tháng 6–7/2026, theo Công văn 816 của Cục Nhà giáo và Cán bộ quản lý giáo dục, hơn 83.000 giáo viên phổ thông tại 11 tỉnh/thành đã khảo sát đủ 4 kỹ năng Nghe, Nói, Đọc, Viết trực tuyến trên FSEL, có AI hỗ trợ đánh giá phát âm và độ trôi chảy.</p>
-    <p>Tiếp đó, FSEL cùng Bộ triển khai Tháng tự học tiếng Anh toàn quốc dành cho giáo viên. Theo báo cáo 3 miền: 715.925 giáo viên đăng ký, 677.876 vào làm bài đánh giá đầu vào, 627.245 hoàn thành, 594.211 vào học, và đã có 26.416 thầy cô hoàn thành trọn khoá. Hệ thống duy trì trên 300.000 người truy cập đồng thời, cao điểm gần 360.000.</p>
-    <p>Điều này cho thấy hạ tầng FSEL chịu được quy mô toàn quốc, nên nhà trường hoàn toàn yên tâm khi triển khai cho toàn bộ học sinh.</p>
+    <p>Bên em phụ trách 11 trên 34 tỉnh thành. Tháng 6–7/2026, theo Công văn 816 của Cục Nhà giáo và Cán bộ quản lý giáo dục, hơn 83.000 giáo viên phổ thông tại 11 tỉnh/thành đã khảo sát đủ 4 kỹ năng Nghe, Nói, Đọc, Viết trực tuyến trên FSEL, có AI hỗ trợ đánh giá phát âm và độ trôi chảy.</p>
+    <p>Tiếp đó, FSEL cùng Bộ triển khai Tháng tự học tiếng Anh toàn quốc dành cho giáo viên. Theo báo cáo 3 miền: 715.925 tài khoản đăng ký, 677.876 vào làm bài đánh giá đầu vào, 627.245 hoàn thành, 594.211 vào học, và đã có 26.416 thầy cô hoàn thành trọn khoá. Hệ thống duy trì trên 300.000 người truy cập đồng thời, cao điểm gần 360.000.</p>
+    <p>Điều này cho thấy hạ tầng FSEL chịu được quy mô toàn quốc, nên nhà trường có thể yên tâm về tải khi triển khai cho cả trường.</p>
+  </aside>
+</section>
+
+<!-- COLLEGE PARTNERS -->
+<section class="slide" data-title="Các trường đang đồng hành" data-aud="cd">
+  <span class="kicker"><span class="num"></span>Các trường đang đồng hành</span>
+  <h2>Đã vào các trường cao đẳng, đại học và khối lực lượng vũ trang</h2>
+  <div class="body" style="grid-template-columns:600px minmax(0,1fr)">
+    <div class="col-text">
+      <div class="plist">
+        <div><b>ĐH Xây dựng Hà Nội</b><span>Sinh viên năm nhất, 11/2025–3/2026</span></div>
+        <div><b>ĐH Tài chính - Marketing TP.HCM</b><span>Sinh viên A2, mục tiêu lên B1 trong 3 tháng</span></div>
+        <div><b>ĐH Cảnh sát Nhân dân TP.HCM</b><span>Đào tạo cho sinh viên sĩ quan, từ 5/2026</span></div>
+        <div><b>Trường Sĩ quan Phòng hoá</b><span>Ký kết hợp tác đào tạo, 12/2025</span></div>
+        <div><b>CĐ Công nghệ cao Hà Nội</b><span>Đánh giá tiếng Anh cho viên chức, 2/2026</span></div>
+        <div><b>CĐ Kỹ thuật Công nghệ Bà Rịa - Vũng Tàu</b><span>Ghi nhớ hợp tác, 6/2026</span></div>
+        <div><b>CĐ Viễn Đông, TP.HCM</b><span>Chương trình tích hợp, ghi nhớ hợp tác 6/2026</span></div>
+      </div>
+    </div>
+    <div class="col-media" data-shots="../assets/press/dh-csnd-hcm-lop-hoc.jpg::Lớp học tại Trường ĐH Cảnh sát Nhân dân TP.HCM||../assets/press/cd-ktcn-ba-ria-vung-tau.jpg::Ký kết với Trường CĐ Kỹ thuật Công nghệ Bà Rịa - Vũng Tàu||../assets/press/cd-vien-dong.jpg::Ký kết với Trường CĐ Viễn Đông||../assets/press/si-quan-phong-hoa.jpg::Ký kết với Trường Sĩ quan Phòng hoá"></div>
+  </div>
+  <aside class="notes">
+    <p>Hai năm gần đây, nhiều trường cao đẳng, đại học và các trường trong khối quân đội, công an đã làm việc với bên em.</p>
+    <p>Qua các trường này, bên em rút ra một điều: kết quả tốt ở nơi lãnh đạo quyết tâm từ trên xuống, và thầy cô tiếng Anh sẵn sàng dùng công nghệ làm công cụ hỗ trợ mình. Cuối buổi em xin nói kỹ hơn về các điều kiện này.</p>
   </aside>
 </section>
 
@@ -401,7 +573,7 @@ ul.pts li::before{content:"";position:absolute;left:4px;top:.6em;width:7px;heigh
         <li>Giáo trình <b>bản quyền NXB Đại học Cambridge</b>: Think, Mindset for IELTS, Face2Face</li>
         <li><b>Giải thưởng Sao Khuê 2024</b>, hạng mục Đổi mới sáng tạo</li>
         <li>Hợp tác <b>Trường ĐH Ngoại ngữ, ĐHQG Hà Nội</b> (ULIS)</li>
-        <li><b>Tháng tự học ngoại ngữ Hà Nội</b> cùng Sở GD&amp;ĐT: 626.905 học sinh, giáo viên đăng ký</li>
+        <li><b>Tháng tự học ngoại ngữ Hà Nội</b> cùng Sở GD&amp;ĐT: 626.905 học&#8288; sinh, giáo viên đăng ký</li>
       </ul>
       <div class="tagrow"><span class="tag">↑ ↓ để xem từng hình</span></div>
     </div>
@@ -410,7 +582,7 @@ ul.pts li::before{content:"";position:absolute;left:4px;top:.6em;width:7px;heigh
   <aside class="notes">
     <p>Trước khi ra mắt, FSEL đã trải qua quy trình nghiên cứu, phát triển và kiểm định nghiêm ngặt. Tháng 7/2024, Hội đồng đánh giá chất lượng do Ban Quản lý Đề án Ngoại ngữ Quốc gia, Bộ GD&amp;ĐT tổ chức đã kết luận FSEL đáp ứng chất lượng. Đây là biên bản và chữ ký của Hội đồng.</p>
     <p>Toàn bộ chương trình tiếng Anh dùng giáo trình bản quyền của NXB Đại học Cambridge. FSEL nhận Giải thưởng Sao Khuê 2024 và hợp tác với Trường Đại học Ngoại ngữ, ĐHQG Hà Nội.</p>
-    <p>Cùng Sở GD&amp;ĐT Hà Nội, FSEL tổ chức Tháng tự học ngoại ngữ với 626.905 học sinh và giáo viên đăng ký. Đây là hình ảnh lễ phát động và lễ tổng kết.</p>
+    <p>Cùng Sở GD&amp;ĐT Hà Nội, FSEL tổ chức Tháng tự học ngoại ngữ với 626.905 học&#8288; sinh và giáo viên đăng ký. Đây là hình ảnh lễ phát động và lễ tổng kết.</p>
   </aside>
 </section>
 
@@ -424,6 +596,29 @@ ul.pts li::before{content:"";position:absolute;left:4px;top:.6em;width:7px;heigh
     <span>Đăng nhập</span><span>Kiểm tra đầu vào</span><span>Chọn trình độ</span><span>Home</span><span>Học</span><span>Video &amp; timecode</span><span>Diễn đàn</span><span>AI feedback</span><span>AI chấm Nói</span><span>Bài tập về nhà</span><span>AI Practice Gym</span><span>Tiến trình</span><span>Marketplace</span>
   </div>
   <aside class="notes"><p>Sau phần giới thiệu, em xin phép bắt đầu demo sản phẩm FSEL. Mời mọi người cùng xem quá trình đăng nhập và làm bài kiểm tra xếp lớp.</p></aside>
+</section>
+
+<!-- CLASSROOM COMPARE -->
+<section class="slide" data-title="Lớp học trên FSEL khác gì">
+  <span class="kicker"><span class="num"></span>Nhìn từ lớp học</span>
+  <h2>Vẫn là một lớp học, nhưng mỗi em có lộ trình riêng</h2>
+  <table class="cmp">
+    <thead><tr><th></th><th>Lớp học thông thường</th><th>Trên FSEL</th></tr></thead>
+    <tbody>
+      <tr><td>Xếp lớp</td><td>Nhiều trình độ học chung một bài</td><td>Trình độ nào học đúng lớp đó</td></tr>
+      <tr><td>Hỏi bài</td><td>Mỗi tiết chỉ kịp gọi vài em</td><td>Video khoảng 7 phút dừng hỏi 8–15 lần, em nào cũng phải trả lời</td></tr>
+      <tr><td>Nói và Viết</td><td>Ít khi được chấm riêng từng em</td><td>AI chấm phát âm, bố cục, nội dung, từ vựng ngay khi nộp</td></tr>
+      <tr><td>Sửa bài</td><td>Thường dừng ở lần chấm đầu tiên</td><td>Sửa, nộp lại, AI chấm lần 2 để biết đã tiến bộ chưa</td></tr>
+      <tr><td>Bài luyện thêm</td><td>Cả lớp làm giống nhau</td><td>Yếu kỹ năng nào thì luyện kỹ năng đó</td></tr>
+      <tr><td>Theo dõi</td><td>Giáo viên tự tổng hợp</td><td>Hệ thống báo em nào chậm, đúng hay vượt tiến độ</td></tr>
+    </tbody>
+  </table>
+  <aside class="notes">
+    <p>Bên em xây dựng bài học dựa trên đúng những gì thầy cô đang làm trên lớp: có giáo viên giảng, có hỏi bài, có thực hành, có bài tập về nhà.</p>
+    <p>Khác biệt là mỗi em được học đúng trình độ. Em A1 học lớp A1, em A2 học lớp A2, không ngồi chung một bài.</p>
+    <p>Một video chỉ khoảng 7 phút, nhưng dừng lại hỏi từ 8 đến 15 lần, nên thời gian học thật có thể tới khoảng 20 phút. Phần Nói và Viết được chấm, sửa rồi chấm lại. Đó là việc rất khó làm cho từng em trong lớp 40 người.</p>
+    <p><em>Chuyển ý:</em> bây giờ em xin mở hệ thống để thầy cô thấy từng bước.</p>
+  </aside>
 </section>
 
 <!-- A1 LOGIN -->
@@ -462,13 +657,14 @@ ul.pts li::before{content:"";position:absolute;left:4px;top:.6em;width:7px;heigh
           <li>Làm tốt → bài rút ngắn; làm sai nhiều → thêm câu để đánh giá chính xác</li>
         </ul></div>
       </div>
-      <div class="tagrow"><span class="tag">Đọc</span><span class="tag">Nghe</span><span class="tag">Từ vựng</span><span class="tag">Ngữ pháp</span></div>
+      <div class="opt"><b>Trường có thể chọn bài 4 kỹ năng</b>Đọc, Nghe, Nói, Viết. Nói và Viết do AI chấm, đội ngũ học thuật rà lại.</div>
     </div>
     <div class="col-media" data-shots="06c-pt-bat-dau.jpg::Màn bắt đầu bài kiểm tra||06b-pt-onboarding-mascot.jpg::Robot Techie hướng dẫn||06d-pt-huong-dan-doc.jpg::Hướng dẫn từng kỹ năng, có giới hạn giờ||06e-pt-cau-hoi-doc.jpg::Đọc hiểu: nối ý||06f-pt-cau-hoi-nghe.jpg::Nghe: điền từ||06g-pt-cau-hoi-tu-vung.jpg::Từ vựng: chọn từ||06j-pt-noi-tu-phan-2.jpg::Từ vựng: nối định nghĩa||06k-pt-keo-tha-tu-vung.jpg::Từ vựng: kéo thả||06h-pt-cau-hoi-ngu-phap.jpg::Ngữ pháp: trắc nghiệm"></div>
   </div>
   <aside class="notes">
     <p>Ở các trung tâm truyền thống, kiểm tra đầu vào khá bất tiện: học viên phải đến tận nơi, bài có thể mất tới 3 tiếng, không phải lúc nào cũng có giám thị, chấm thủ công nên dễ sai và có khi chờ cả tuần.</p>
     <p>FSEL xây dựng bài kiểm tra xếp lớp thích ứng. Bài chia thành các module tương ứng với trình độ, theo chuẩn CEFR và tài liệu Cambridge. Nếu học viên làm đúng nhiều, hệ thống rút ngắn bài; nếu sai nhiều, hệ thống bổ sung câu hỏi để đánh giá chính xác hơn. Thông thường chỉ mất 30–45 phút.</p>
+    <p>Ngoài bài thích ứng gồm Đọc, Nghe, Từ vựng, Ngữ pháp, nhà trường có thể chọn bài kiểm tra 4 kỹ năng Đọc, Nghe, Nói, Viết. Phần Nói và Viết do AI chấm, sau đó đội ngũ học thuật của FSEL rà lại kết quả.</p>
     <p><em>Thao tác:</em> dùng ↑ ↓ để lật qua các dạng câu hỏi.</p>
   </aside>
 </section>
@@ -572,16 +768,18 @@ ul.pts li::before{content:"";position:absolute;left:4px;top:.6em;width:7px;heigh
       <ul class="pts">
         <li>Danh sách bài học bên trái: <b>Video → Diễn đàn → Bài tập về nhà</b></li>
         <li>Thanh <b>timecode</b> đánh dấu từng câu hỏi theo mốc thời gian (00:58, 01:29…)</li>
-        <li>Đến mốc, video dừng và bật câu hỏi; làm xong video phát tiếp</li>
+        <li>Video khoảng <b>7 phút</b> dừng hỏi <b>8–15 lần</b>, em nào cũng phải trả lời</li>
+        <li>Sai thì làm lại; sai tiếp thì xem lời giải</li>
         <li>Phần giải thích đáp án do AI tạo: vì sao đúng, vì sao sai</li>
       </ul>
-      <div class="tagrow"><span class="tag">21 câu hỏi trong 1 video</span><span class="tag">Giải thích bằng AI</span></div>
+      <div class="tagrow"><span class="tag">Video mẫu: 21 câu hỏi</span><span class="tag">Giải thích bằng AI</span></div>
     </div>
     <div class="col-media" data-shots="11-video-timecode.jpg::Video tương tác với thanh timecode||12a-cau-hoi-trong-video.jpg::Câu hỏi bật ra trong video"></div>
   </div>
   <aside class="notes">
     <p>Mỗi bài học trên FSEL chia 3 phần: video bài giảng, diễn đàn lớp học và bài tập về nhà. Cấu trúc này mô phỏng trải nghiệm học trực tiếp tại trung tâm.</p>
     <p>Video bài giảng là nội dung tương tác. Thanh timecode bên dưới đánh dấu các mốc có câu hỏi. Khi tới mốc, video dừng để học viên làm bài, sau đó học viên xem phản hồi và giải thích do AI tạo, không chỉ đưa đáp án đúng mà còn giải thích vì sao đúng, vì sao sai.</p>
+    <p>Trên lớp, thầy cô chỉ kịp gọi vài em mỗi tiết. Ở đây, em nào cũng phải trả lời, và hệ thống ghi lại em hay sai ở đâu để gợi ý bài luyện sau.</p>
     <p>Cuối mỗi video luôn có một hoạt động áp dụng vào kỹ năng thực hành, thường là viết hoặc nói. Đó là phần tiếp theo: Diễn đàn lớp học.</p>
     <p><em>Demo:</em> phát một đoạn, dừng ở câu hỏi đầu, cố tình chọn sai vài đáp án để cho thấy phản hồi.</p>
   </aside>
@@ -657,7 +855,7 @@ ul.pts li::before{content:"";position:absolute;left:4px;top:.6em;width:7px;heigh
         <div class="w"><span class="hl-o">you</span></div>
         <div class="sc">Điểm phát âm <b class="gold">94</b><br>/j/ <b style="font-size:16px;color:var(--gold)">69</b> · /ʊ/ <b style="font-size:16px;color:var(--text)">80</b></div>
       </div>
-      <div class="tagrow"><span class="tag g">Tổng điểm 10/11</span><span class="tag">Phát âm 5/5</span><span class="tag">Nội dung 2/2</span></div>
+      <div class="loop"><span>Nói</span><span>AI sửa</span><span>Nói lại</span><span>Chấm lần 2</span></div>
     </div>
     <div class="col-media" data-shots="14d-noi-ai-cham-phat-am.jpg::Bài nói: điểm phát âm, speech to text và chấm nội dung||14e-noi-diem-tung-tu.jpg::Bấm vào từ để xem điểm từng âm vị||14f-noi-nhan-xet-tieng-viet.jpg::Nhận xét nội dung bằng tiếng Việt"></div>
   </div>
@@ -666,6 +864,7 @@ ul.pts li::before{content:"";position:absolute;left:4px;top:.6em;width:7px;heigh
     <p>AI chấm hai phần. Phần phát âm do Azure AI chấm theo độ chính xác, độ trôi chảy và ngữ điệu; bài demo đạt 5/5. Toàn bộ bài nói được chuyển thành văn bản, những từ phát âm chưa chuẩn được tô màu đỏ, cam để học viên thấy ngay mình sai ở đâu.</p>
     <p>Bấm vào một từ, ví dụ “you”, học viên thấy điểm của từng âm: âm /j/ mới được 69, âm /ʊ/ được 80. Đây là mức chi tiết mà giáo viên trên lớp rất khó làm cho từng học sinh.</p>
     <p>Phần nội dung do ChatGPT chấm theo tiêu chí của đề, kèm gợi ý cải thiện và nhận xét tổng quát, có thể chuyển sang tiếng Việt.</p>
+    <p>Điểm quan trọng nhất là vòng lặp: đọc nhận xét, sửa, nói lại, nộp lại và được chấm lần 2 để biết mình đã sửa được chưa. Thuê người nước ngoài chấm hai lần cho cả lớp thì chi phí rất lớn.</p>
     <p><em>Thao tác:</em> ↓ để xem điểm từng âm và nhận xét tiếng Việt.</p>
   </aside>
 </section>
@@ -713,7 +912,7 @@ ul.pts li::before{content:"";position:absolute;left:4px;top:.6em;width:7px;heigh
   </div>
   <aside class="notes">
     <p>Sau mỗi Unit, FSEL cung cấp AI Practice Gym. Vấn đề lớn của giáo viên là làm sao hỗ trợ học viên đang yếu ở một kỹ năng hay chủ đề cụ thể. Mô hình truyền thống gần như không làm được việc đó cho từng người.</p>
-    <p>Học viên xem điểm theo từng kỹ năng, chọn 2 kỹ năng yếu nhất. Hệ thống liệt kê các chủ đề nhỏ, và AI tạo bài luyện cá nhân hoá hoàn toàn mới.</p>
+    <p>Học viên xem điểm theo từng kỹ năng, chọn 2 kỹ năng yếu nhất. Em nào yếu Nghe thì luyện Nghe, em nào yếu Ngữ pháp thì luyện Ngữ pháp, không giao cùng một bài cho cả lớp. Hệ thống liệt kê các chủ đề nhỏ, và AI tạo bài luyện cá nhân hoá hoàn toàn mới.</p>
     <p><em>Demo:</em> chọn Từ vựng và Ngữ pháp. Nếu trả lời sai, học viên có thể yêu cầu giải thích từ hoặc câu bằng tiếng Việt.</p>
   </aside>
 </section>
@@ -777,7 +976,7 @@ ul.pts li::before{content:"";position:absolute;left:4px;top:.6em;width:7px;heigh
 
 <!-- B1 MENTOR -->
 <section class="slide" data-title="Mentor: tiến độ học sinh">
-  <span class="kicker"><span class="num">B1</span>Dành cho Mentor / GVCN</span>
+  <span class="kicker"><span class="num">B1</span>Dành cho Mentor và giáo viên</span>
   <h2>Biết từng học sinh đang ở bài nào, đúng hay chậm tiến độ</h2>
   <div class="body">
     <div class="col-text">
@@ -838,40 +1037,112 @@ ul.pts li::before{content:"";position:absolute;left:4px;top:.6em;width:7px;heigh
   <aside class="notes"><p>Báo cáo kết quả học tập cho thấy điểm trung bình theo từng Unit, trạng thái từng học sinh và số email cảnh báo đã gửi. Nhà trường lọc và xuất Excel để dùng trong họp tổ hoặc báo cáo cấp trên.</p></aside>
 </section>
 
+<!-- CONDITIONS -->
+<section class="slide" data-title="Điều kiện để thành công" data-part="C">
+  <span class="kicker"><span class="num"></span>Điều kiện để thành công</span>
+  <h2>Công nghệ chỉ hiệu quả khi người học thật sự lên học</h2>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);margin-top:32px">
+    <div class="card cond"><span class="tag g">Nhà trường</span><h3>Đưa FSEL vào chương trình</h3><p>Tích hợp vào môn tiếng Anh, tính vào điểm. Lãnh đạo thống nhất từ trên xuống.</p></div>
+    <div class="card cond"><span class="tag g">Giáo viên</span><h3>Đổi vai trò, không mất vai trò</h3><p>Dùng công nghệ làm công cụ: theo dõi, nhắc nhở, kèm những em cần giúp.</p></div>
+    <div class="card cond"><span class="tag g">Người học</span><h3>Học đều, đủ số bài</h3><p>Hoàn thành số bài mỗi tuần theo yêu cầu của nhà trường.</p></div>
+  </div>
+  <div class="commit">
+    <div><h3>FSEL cam kết đầu ra theo chuẩn quốc tế Cambridge</h3><p>Áp dụng khi người học hoàn thành đủ số lượng bài học theo yêu cầu. Atlantic Five-Star English là trung tâm khảo thí ủy quyền Cambridge, có thể tổ chức thi ngay tại trường.</p></div>
+  </div>
+  <p class="lead" data-aud="cd" style="margin-top:22px;font-size:20px">Thông tư 82/2026/TT-BGDĐT cho phép cơ sở giáo dục nghề nghiệp <strong>chủ động biên soạn hoặc lựa chọn</strong> giáo trình môn Ngoại ngữ.</p>
+  <aside class="notes">
+    <p>Em xin nói thẳng: hệ thống tốt đến đâu mà người học không lên học thì cũng không có kết quả. Vì vậy vai trò của nhà trường và thầy cô là quan trọng nhất.</p>
+    <p>Người học thường chỉ học khi việc học gắn với điểm số. Coin và quà tặng giúp có thêm động lực, nhưng chưa đủ. Mô hình hiệu quả nhất mà bên em thấy là tích hợp FSEL vào môn tiếng Anh và lấy một phần điểm.</p>
+    <p>Nếu để tự nguyện hoàn toàn, theo kinh nghiệm của bên em, chỉ một phần nhỏ người học duy trì được.</p>
+    <p>Về đầu ra, FSEL cam kết theo chuẩn Cambridge khi người học hoàn thành đủ số lượng bài học theo yêu cầu. Bên em có thể tổ chức thi ngay tại trường.</p>
+  </aside>
+</section>
+
+<!-- NEXT STEPS -->
+<section class="slide" data-title="Bước tiếp theo" data-part="C">
+  <span class="kicker"><span class="num"></span>Bước tiếp theo</span>
+  <h2>Mời thầy cô dùng thử trước khi quyết định</h2>
+  <div class="next3">
+    <div class="card"><span class="no">1</span><h3>Dùng thử 2 tuần</h3><p>FSEL cấp tài khoản cho Ban giám hiệu và các tổ chuyên môn. Thầy cô học như học sinh, mở được mọi trình độ.</p></div>
+    <div class="card"><span class="no">2</span><h3>Họp góp ý</h3><p>Làm việc trực tiếp với tổ chuyên môn và bộ phận đào tạo: nhận xét, yêu cầu, điểm cần điều chỉnh.</p></div>
+    <div class="card"><span class="no">3</span><h3>Thống nhất cách triển khai</h3><p>Kiểm tra đầu vào, số bài mỗi tuần, cách tính điểm và báo cáo cho nhà trường.</p></div>
+  </div>
+  <div class="ask"><b>Chúng em muốn nghe thầy cô</b><span>Chương trình đã hợp với người học của trường chưa?</span><span>Đưa vào môn tiếng Anh có vướng gì?</span><span>Ai sẽ dùng thử trong 2 tuần đầu?</span></div>
+  <aside class="notes">
+    <p>Giải pháp đã được nhiều nơi sử dụng, nhưng có hợp với trường mình hay không thì thầy cô là người đánh giá. Vì vậy bên em xin cấp tài khoản cho Ban giám hiệu và các tổ chuyên môn dùng thử trong 2 tuần.</p>
+    <p>Sau 2 tuần, bên em xin một buổi làm việc với tổ chuyên môn và bộ phận đào tạo để nghe góp ý. Mỗi trường góp ý một điểm khác nhau, và công nghệ điều chỉnh được.</p>
+    <p>Khi thầy cô thấy ổn, hai bên mới bàn cách triển khai cụ thể.</p>
+    <p><em>Ghi chép:</em> bấm G để ghi câu hỏi, nhận xét và người phụ trách dùng thử.</p>
+  </aside>
+</section>
+
 <!-- CLOSING -->
-<section class="slide cover" data-title="Tổng kết và Q&A">
+<section class="slide cover" data-title="Tổng kết và Q&A" data-part="C">
   <img class="sticker end" src="assets/stickers/ngai-ngung.png" alt="Techie ngại ngùng">
   <div class="logo"><img src="assets/fsel-logo-white.svg" alt="FSEL"></div>
-  <h1 style="font-size:72px">Một trung tâm tiếng Anh bỏ túi:<br><span class="blue">linh hoạt, hiệu quả, đồng hành mỗi ngày</span></h1>
-  <div class="grid" style="grid-template-columns:repeat(4,1fr);margin-top:48px;max-width:1160px">
-    <div class="card"><h3 class="blue" style="font-size:20px">Đầu vào chính xác</h3><p style="font-size:17px">PT thích ứng 30–45 phút, kết quả CEFR tức thì</p></div>
-    <div class="card"><h3 class="blue" style="font-size:20px">Học tương tác</h3><p style="font-size:17px">Video có câu hỏi, Diễn đàn, Bài tập về nhà</p></div>
-    <div class="card"><h3 class="blue" style="font-size:20px">AI cá nhân hoá</h3><p style="font-size:17px">Chấm Viết/Nói tức thì, AI Practice Gym</p></div>
-    <div class="card"><h3 class="gold" style="font-size:20px">Quản lý minh bạch</h3><p style="font-size:17px">Dashboard cho giáo viên và Ban giám hiệu</p></div>
+  <h1 style="font-size:68px"><span data-if="!school">Xin chân thành cảm ơn thầy cô</span><span data-if="school">Trân trọng cảm ơn<br><span class="gold" data-f="school"></span></span></h1>
+  <p class="lead" style="margin-top:22px;font-size:26px;max-width:1160px">Một trung tâm tiếng Anh bỏ túi: <strong>linh hoạt, hiệu quả, đồng hành mỗi ngày</strong></p>
+  <div class="grid" style="grid-template-columns:repeat(4,1fr);margin-top:34px;max-width:1160px;gap:16px">
+    <div class="card" style="padding:20px"><h3 class="blue" style="font-size:20px">Đúng trình độ</h3><p style="font-size:17px">Kiểm tra đầu vào, xếp đúng lộ trình CEFR</p></div>
+    <div class="card" style="padding:20px"><h3 class="blue" style="font-size:20px">Em nào cũng được hỏi</h3><p style="font-size:17px">Video tương tác, Diễn đàn, Bài tập về nhà</p></div>
+    <div class="card" style="padding:20px"><h3 class="blue" style="font-size:20px">Chấm, sửa, chấm lại</h3><p style="font-size:17px">AI chấm Nói, Viết và phát âm từng từ</p></div>
+    <div class="card" style="padding:20px"><h3 class="gold" style="font-size:20px">Nhà trường nắm rõ</h3><p style="font-size:17px">Báo cáo cho giáo viên và Ban giám hiệu</p></div>
   </div>
-  <p class="lead" style="margin-top:48px;font-size:30px;color:var(--text)">Xin chân thành cảm ơn. Rất mong nhận được câu hỏi và góp ý của thầy cô!</p>
+  <div class="who sm" data-who style="margin-top:34px"></div>
+  <p class="lead" style="margin-top:26px;color:var(--text)">Rất mong nhận được câu hỏi và góp ý của thầy cô!</p>
   <aside class="notes">
     <p>Vừa rồi là phần demo tổng quan nền tảng FSEL: từ bài kiểm tra đầu vào, hệ thống học tương tác, phản hồi bằng AI, các tính năng cá nhân hoá và phần thưởng, đến dashboard quản lý cho nhà trường.</p>
     <p>Với FSEL, chúng em mong mang đến cho người học một trung tâm tiếng Anh bỏ túi, linh hoạt, hiệu quả và đồng hành mỗi ngày dù ở bất cứ đâu.</p>
-    <p>Rất mong nhận được ý kiến đóng góp và câu hỏi từ các thầy cô và quý đối tác. Em xin chân thành cảm ơn và xin phép được lắng nghe phần Q&amp;A.</p>
+    <p>Rất mong nhận được ý kiến đóng góp và câu hỏi từ các thầy cô và quý đối tác. Em xin chân thành cảm ơn thầy cô<span data-if="school"> <span data-f="school"></span></span> và xin phép được lắng nghe phần Q&amp;A.</p>
   </aside>
 </section>
 
 </div></div>
 
-<div id="notes"><h5>Ghi chú người trình bày</h5><div class="txt"></div></div>
+<div id="notes"><h5>Lời dẫn</h5><div class="txt"></div></div>
 <div id="lightbox"><img alt=""></div>
 <div id="overview"><h5>Mục lục · bấm để chuyển slide</h5><ol></ol></div>
 <div id="hud">
   <button id="prev" title="Slide trước (←)">←</button>
   <span class="count" id="count"></span>
   <button id="next" title="Slide sau (→)">→</button>
-  <button id="btnNotes" title="Ghi chú (N)">N</button>
+  <button id="btnNotes" title="Lời dẫn (N)">N</button>
   <button id="btnOv" title="Mục lục (O)">☰</button>
+  <button id="btnRec" title="Ghi chép (G)">Ghi chép<span id="recCount"></span></button>
+  <button id="btnSet" title="Thiết lập buổi demo (S)">Thiết lập</button>
   <button id="btnFs" title="Toàn màn hình (F)">⛶</button>
 </div>
-<div id="help">← → slide · ↑ ↓ ảnh · N ghi chú · O mục lục · F toàn màn hình</div>
+<div id="help">← → slide · ↑ ↓ ảnh · N lời dẫn · G ghi chép · S thiết lập · O mục lục · F toàn màn hình</div>
 
+<div id="setup" class="ui" role="dialog" aria-modal="true" aria-labelledby="sTitle">
+  <form autocomplete="off">
+    <div><h4 id="sTitle">Thiết lập buổi demo</h4><p class="hint" style="margin-top:6px">Chỉ lưu trên trình duyệt này, người khác mở link sẽ không thấy.</p></div>
+    <div class="row2">
+      <div><label class="fl" for="sSchool">Tên trường</label><input type="text" id="sSchool" maxlength="120" placeholder="Hiện ở slide đầu và slide cuối"></div>
+      <div><label class="fl" for="sDate">Ngày demo</label><input type="date" id="sDate"></div>
+    </div>
+    <div><span class="fl">Đối tượng</span>
+      <div class="rad"><label><input type="radio" name="aud" value="cd">Cao đẳng, đại học</label><label><input type="radio" name="aud" value="pt">Trường phổ thông</label></div>
+      <p class="hint" style="margin-top:8px">Bản cao đẳng, đại học gọi người học là sinh viên, có thêm lộ trình A1 đến B1 và các trường đang đồng hành.</p></div>
+    <div><span class="fl">Người trình bày (vị trí, họ tên)</span><div id="sPeople"></div><button type="button" id="sAdd">+ Thêm người</button></div>
+    <p id="sWarn" role="alert" style="font-size:15px;line-height:1.5;color:var(--gold)" hidden></p>
+    <div class="end"><button type="button" id="sCancel">Đóng</button><button type="submit" class="pri">Lưu và bắt đầu</button></div>
+  </form>
+</div>
+
+<aside id="rec" class="ui" aria-label="Ghi chép buổi demo">
+  <div class="top"><b>Ghi chép</b><button type="button" id="rPop" title="Để người xem không thấy phần ghi chép trên màn chiếu">Cửa sổ riêng</button><button type="button" id="rClose" aria-label="Đóng ghi chép">×</button></div>
+  <div id="rNow"></div>
+  <div id="rTypes"><button type="button" data-k="q">Câu hỏi</button><button type="button" data-k="c">Nhận xét</button><button type="button" data-k="t">Việc cần làm</button></div>
+  <textarea id="rText" aria-label="Nội dung ghi chép" placeholder="Thầy cô nói gì? (Ctrl/⌘ + Enter để lưu)"></textarea>
+  <input type="text" id="rWho" aria-label="Người nêu" placeholder="Người nêu (không bắt buộc)" maxlength="80">
+  <button type="button" id="rAdd" class="pri">Lưu ghi chép</button>
+  <div style="display:flex;justify-content:space-between;gap:10px"><span id="rTotal"></span><span id="rMsg" role="status"></span></div>
+  <ul id="rList"></ul>
+  <div class="dl"><button type="button" id="rDoc">Tải file Word</button><button type="button" id="rCsv">Tải file Excel (CSV)</button><button type="button" id="rClear" class="w">Xoá để ghi buổi mới</button></div>
+</aside>
+
+<script src="assets/demo-tools.js"></script>
 <script>
 (function(){
   var DIR = 'demo-screenshots/';
@@ -940,19 +1211,24 @@ ul.pts li::before{content:"";position:absolute;left:4px;top:.6em;width:7px;heigh
     var n = slides[cur].querySelector('.notes');
     notesTxt.innerHTML = n ? n.innerHTML : '<p>Không có ghi chú.</p>';
     [].forEach.call(ovList.querySelectorAll('button'), function(b, k){ b.classList.toggle('cur', k === cur); });
-    try { history.replaceState(null, '', '#' + (cur+1)); } catch(e){}
+    Demo.slide(cur+1, slides[cur].getAttribute('data-title') || '');
+    try { if (!Demo.notesOnly) history.replaceState(null, '', '#' + (cur+1)); } catch(e){}
   }
   function media(){ return slides[cur].querySelector('.col-media[data-shots]'); }
 
   function fit(){
-    var s = Math.min(window.innerWidth / 1600, window.innerHeight / 900);
+    var s = Math.min((window.innerWidth - Demo.inset()) / 1600, window.innerHeight / 900);
     deck.style.transform = 'scale(' + s + ')';
   }
   window.addEventListener('resize', fit); fit();
+  Demo.onLayout = fit; Demo.onChange = function(){ go(cur); };
 
   document.addEventListener('keydown', function(e){
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     var k = e.key;
+    if (Demo.setupOpen()) { if (k === 'Escape') Demo.closeSetup(); return; }
+    if (e.target.closest && e.target.closest('.ui')) { if (k === 'Escape' && !Demo.notesOnly) Demo.toggleRec(false); return; }
+    if (Demo.notesOnly) return;
     if (lb.classList.contains('on')) {
       if (k === 'Escape' || k === ' ' || k === 'Enter') { lb.classList.remove('on'); e.preventDefault(); }
       else if (k === 'ArrowDown' || k === 'ArrowUp' || k === 'ArrowRight' || k === 'ArrowLeft') {
@@ -967,6 +1243,8 @@ ul.pts li::before{content:"";position:absolute;left:4px;top:.6em;width:7px;heigh
     else if (k === 'ArrowDown' || k === 'ArrowUp') { var m = media(); if (m) { show(m, m._i + (k === 'ArrowDown' ? 1 : -1)); e.preventDefault(); } }
     else if (k === 'n' || k === 'N') notes.classList.toggle('on');
     else if (k === 'o' || k === 'O') ov.classList.toggle('on');
+    else if (k === 'g' || k === 'G') { Demo.toggleRec(); e.preventDefault(); }
+    else if (k === 's' || k === 'S') { Demo.openSetup(); e.preventDefault(); }
     else if (k === 'f' || k === 'F') toggleFs();
     else if (k === 'Escape') { ov.classList.remove('on'); notes.classList.remove('on'); }
     else if (k === 'Enter') { var mm = media(); if (mm) { lbImg.src = mm._img.src; lb.classList.add('on'); } }
@@ -983,10 +1261,12 @@ ul.pts li::before{content:"";position:absolute;left:4px;top:.6em;width:7px;heigh
   document.getElementById('btnNotes').onclick = function(){ notes.classList.toggle('on'); };
   document.getElementById('btnOv').onclick = function(){ ov.classList.toggle('on'); };
   document.getElementById('btnFs').onclick = toggleFs;
+  document.getElementById('btnRec').onclick = function(){ Demo.toggleRec(); };
+  document.getElementById('btnSet').onclick = Demo.openSetup;
 
   // touch swipe
   var sx = null;
-  document.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; }, {passive:true});
+  document.addEventListener('touchstart', function(e){ sx = e.target.closest('.ui') ? null : e.touches[0].clientX; }, {passive:true});
   document.addEventListener('touchend', function(e){
     if (sx === null) return; var dx = e.changedTouches[0].clientX - sx;
     if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1)); sx = null;
