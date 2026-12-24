@@ -23,14 +23,12 @@
 html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--font);overflow:hidden}
 #viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
 #deck{width:1600px;height:900px;position:relative;transform-origin:center center;flex:none}
-.slide{position:absolute;inset:0;background:var(--stage);border-radius:6px;overflow:hidden;
-  padding:56px 72px 64px;display:none;flex-direction:column}
+.slide{position:absolute;inset:0;background:linear-gradient(155deg,#1a223a 0%,#141a2c 55%,#111626 100%);overflow:hidden;
+  padding:52px 72px 74px;display:none;flex-direction:column}
 .slide.active{display:flex;animation:in .35s ease}
 @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.slide::before{content:"";position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(900px 500px at 100% 0%,rgba(97,114,243,.13),transparent 60%),
-             radial-gradient(700px 400px at 0% 100%,rgba(253,176,34,.05),transparent 60%)}
 .slide>*{position:relative}
+.slide>.sticker,.slide>.deco{position:absolute}
 .slide>aside.notes{display:none}
 .progrow{display:grid;grid-template-columns:200px repeat(3,1fr);gap:16px;margin-top:22px}
 .progrow.o{grid-template-columns:200px repeat(4,1fr);margin-top:16px}
@@ -38,7 +36,7 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--f
 .glabel span{display:block;font-size:15px;font-weight:500;color:var(--muted);margin-top:8px;line-height:1.45}
 .card.prog{padding:18px 20px}
 .prog .ph{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:12px}
-.prog h3{font-size:21px;margin:0}
+.prog h3{font-size:24px;margin:0}
 .prog .book{font-size:15px;color:#b7c0ff;margin-top:6px;font-weight:600}
 .prog .sub{font-size:13px;color:var(--dim);margin-top:4px}
 .prog .tot{text-align:right;flex:none}
@@ -46,7 +44,7 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--f
 .prog .tot span{font-size:13px;color:var(--muted)}
 .prog.sm .tot b{font-size:28px;color:#9aa6ff}
 .lvs{display:flex;flex-direction:column;gap:4px}
-.lv{display:flex;justify-content:space-between;font-size:15px;padding:4px 10px;border-radius:8px;background:var(--panel-2);color:#cdd3ea}
+.lv{display:flex;justify-content:space-between;font-size:17px;padding:5px 12px;border-radius:8px;background:var(--panel-2);color:#cdd3ea}
 .lv b{font-variant-numeric:tabular-nums;color:var(--text)}
 .kpi4 .card{padding:20px 22px}
 .kpi4 .stat .n{font-size:46px}
@@ -66,40 +64,40 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--f
 
 .cover .logo img{height:64px;display:block}
 .foot .flogo{height:22px;vertical-align:middle;margin-right:10px;opacity:.85}
-.sticker{position:absolute;z-index:2;pointer-events:none;filter:drop-shadow(0 14px 24px rgba(0,0,0,.45));animation:bob 4s ease-in-out infinite}
-.sticker.tr{top:22px;right:60px;width:130px;transform:rotate(6deg)}
-.sticker.big{right:80px;top:170px;width:320px}
-.sticker.cov{right:90px;top:70px;width:250px}
-.sticker.end{right:110px;bottom:70px;width:230px}
+.sticker{position:absolute;z-index:2;pointer-events:none;filter:drop-shadow(0 18px 28px rgba(0,0,0,.4));animation:bob 4s ease-in-out infinite}
+.sticker.big{right:120px;top:190px;width:430px}
+.sticker.cov{right:70px;top:225px;width:390px}
+.sticker.end{right:90px;top:250px;width:350px}
 @keyframes bob{0%,100%{translate:0 0}50%{translate:0 -10px}}
 @media (prefers-reduced-motion:reduce){.sticker{animation:none}}
-.foot{position:absolute;left:72px;right:520px;bottom:22px;display:flex;justify-content:space-between;
-  font-size:15px;color:var(--dim);letter-spacing:.02em}
+.foot{position:absolute!important;left:72px;right:520px;bottom:22px;display:flex;justify-content:space-between;
+  font-size:15px;color:#7f88a8}
 .foot b{color:var(--muted);font-weight:600}
 
 /* type */
-.kicker{display:inline-flex;align-items:center;gap:10px;font-size:17px;font-weight:600;letter-spacing:.08em;
-  text-transform:uppercase;color:var(--brand)}
-.kicker .num{background:var(--brand-soft);color:#b7c0ff;border-radius:8px;padding:3px 10px;letter-spacing:.04em}
+.kicker{display:inline-flex;align-items:center;gap:12px;font-size:20px;font-weight:600;color:#9aa6ff}
+.kicker .num{background:var(--brand-2);color:#fff;border-radius:8px;padding:3px 11px;font-size:18px}
 h1{font-size:84px;line-height:1.05;font-weight:800;letter-spacing:-.02em}
-h2{font-size:46px;line-height:1.15;font-weight:700;letter-spacing:-.01em;margin-top:10px}
+h2{font-size:52px;line-height:1.14;font-weight:700;letter-spacing:-.015em;margin-top:12px;text-wrap:balance;max-width:1400px}
 h3{font-size:24px;font-weight:700}
+.lead,.card p{text-wrap:pretty}
+.cover .lead{text-wrap:balance}
 .lead{font-size:24px;line-height:1.5;color:var(--muted)}
 .lead strong{color:var(--text)}
 .gold{color:var(--gold)} .blue{color:#9aa6ff}
 
 /* demo layout */
-.body{flex:1;display:grid;grid-template-columns:430px minmax(0,1fr);gap:44px;margin-top:28px;min-height:0}
+.body{flex:1;display:grid;grid-template-columns:450px minmax(0,1fr);gap:48px;margin-top:30px;min-height:0}
 .col-text{display:flex;flex-direction:column;gap:18px;min-height:0}
-.col-text .lead{font-size:21px}
+.col-text .lead{font-size:22px}
 .vs{display:flex;flex-direction:column;gap:12px}
 .vs .box{border-radius:14px;padding:16px 18px;border:1px solid var(--line)}
-.vs .old{background:var(--red-soft);border-color:rgba(249,112,102,.25)}
-.vs .new{background:var(--brand-soft);border-color:rgba(97,114,243,.35)}
-.vs h4{font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.vs .old{background:var(--red-soft);border-color:transparent}
+.vs .new{background:var(--brand-soft);border-color:transparent}
+.vs h4{font-size:17px;margin-bottom:9px}
 .vs .old h4{color:var(--red)} .vs .new h4{color:#b7c0ff}
-ul.pts{list-style:none;display:flex;flex-direction:column;gap:7px}
-ul.pts li{font-size:18px;line-height:1.4;padding-left:22px;position:relative;color:#dfe3f2}
+ul.pts{list-style:none;display:flex;flex-direction:column;gap:12px}
+ul.pts li{font-size:20px;line-height:1.42;padding-left:24px;position:relative;color:#dfe3f2}
 ul.pts li::before{content:"";position:absolute;left:4px;top:.6em;width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.55}
 .old ul.pts li::before{background:var(--red);opacity:1}
 .new ul.pts li::before{background:var(--brand);opacity:1}
@@ -108,15 +106,14 @@ ul.pts li::before{content:"";position:absolute;left:4px;top:.6em;width:7px;heigh
 .tag.g{background:var(--gold-soft);color:var(--gold);border-color:rgba(253,176,34,.3)}
 
 .col-media{display:flex;flex-direction:column;gap:14px;min-height:0;min-width:0}
-.shot{flex:1;min-height:0;background:#0b0f1c;border:1px solid var(--line);border-radius:var(--radius);
-  overflow:hidden;display:flex;align-items:center;justify-content:center;cursor:zoom-in;position:relative;
-  box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
-.shot img{max-width:100%;max-height:100%;display:block;object-fit:contain}
+.shot{align-self:center;max-width:100%;border-radius:14px;overflow:hidden;cursor:zoom-in;position:relative;
+  box-shadow:0 0 0 1px rgba(255,255,255,.1),0 34px 70px -24px rgba(0,0,0,.85)}
+.shot img{max-width:100%;max-height:var(--shot,520px);display:block}
 .shot .zoom{position:absolute;right:12px;top:12px;font-size:13px;color:var(--muted);background:rgba(15,20,36,.8);
   padding:4px 10px;border-radius:8px;opacity:0;transition:.2s}
 .shot:hover .zoom{opacity:1}
 .cap{font-size:17px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:12px}
-.cap b{color:var(--text);font-weight:600}
+.cap b{color:var(--text);font-weight:600;font-size:18px}
 .thumbs{display:flex;gap:10px;overflow:hidden}
 .thumbs button{flex:0 1 118px;min-width:56px;height:58px;border-radius:10px;overflow:hidden;border:2px solid transparent;
   background:#0b0f1c;cursor:pointer;opacity:.55;transition:.15s;padding:0}
@@ -131,44 +128,43 @@ ul.pts li::before{content:"";position:absolute;left:4px;top:.6em;width:7px;heigh
 .cover .logo{display:flex;align-items:center;gap:16px;font-size:30px;font-weight:800;letter-spacing:.02em}
 .cover .logo .mark{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,var(--brand),var(--brand-2));
   display:grid;place-items:center;font-size:30px}
-.cover h1{margin-top:44px;max-width:1100px}
-.cover .lead{margin-top:26px;max-width:900px;font-size:28px}
+.cover h1{margin-top:40px;font-size:76px;max-width:960px}
+.cover .lead{margin-top:24px;max-width:840px;font-size:28px}
 .cover .meta{margin-top:56px;display:flex;gap:40px;font-size:19px;color:var(--muted)}
 .cover .meta b{display:block;color:var(--text);font-size:22px;margin-top:4px}
 .cover .bigshot{position:absolute;right:-120px;bottom:-40px;width:760px;border-radius:20px;border:1px solid var(--line);
   transform:rotate(-6deg);opacity:.5;box-shadow:0 40px 80px rgba(0,0,0,.6)}
 
 /* section divider */
-.divider{justify-content:center;align-items:flex-start}
-.divider .big{font-size:220px;font-weight:800;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(97,114,243,.55)}
-.divider h2{font-size:72px;margin-top:10px}
-.divider .lead{margin-top:20px;max-width:1000px}
-.flow{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px;max-width:1300px}
-.flow span{font-size:18px;padding:10px 16px;border-radius:12px;background:var(--panel);border:1px solid var(--line);color:#cdd3ea}
-.flow span::after{content:"→";margin-left:12px;color:var(--dim)}
-.flow span:last-child::after{content:""}
+.divider{justify-content:center;align-items:flex-start;background:linear-gradient(120deg,#4a53ee 0%,#343bc4 60%,#262b96 100%)}
+.divider .let{position:absolute!important;right:40px;top:-60px;font-size:980px;font-weight:800;line-height:1;color:rgba(255,255,255,.07)}
+.divider h2{font-size:84px;margin-top:0;max-width:900px}
+.divider .lead{margin-top:24px;max-width:860px;font-size:28px;color:#dfe2ff}
+.flow{display:flex;flex-wrap:wrap;gap:12px;margin-top:48px;max-width:900px}
+.flow span{font-size:20px;font-weight:500;padding:10px 18px;border-radius:12px;background:rgba(255,255,255,.14);color:#fff}
+.flow span::after{content:none}
 
 /* cards / stats */
 .grid{display:grid;gap:20px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.card{background:rgba(255,255,255,.045);border-radius:var(--radius);padding:28px 30px}
 .card h3{margin-bottom:10px}
-.card p{font-size:19px;line-height:1.5;color:var(--muted)}
-.stat .n{font-size:58px;font-weight:800;letter-spacing:-.02em;line-height:1}
-.stat .l{font-size:18px;color:var(--muted);margin-top:10px;line-height:1.4}
-.stat .s{font-size:14px;color:var(--dim);margin-top:8px}
-.badge-row{display:flex;flex-wrap:wrap;gap:12px}
-.badge{display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:14px;background:var(--panel-2);border:1px solid var(--line);font-size:18px;font-weight:600}
-.badge i{font-style:normal;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--brand-soft);font-size:16px}
+.card p{font-size:21px;line-height:1.5;color:#b9c0d8}
+.stat{display:flex;flex-direction:column;justify-content:center}
+.stat .n{font-size:68px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.stat .l{font-size:21px;color:#b9c0d8;margin-top:14px;line-height:1.4}
+.stat .s{font-size:16px;color:#8d96b5;margin-top:10px}
+.badge-row{display:flex;flex-wrap:wrap;gap:10px}
+.badge{padding:11px 15px;border-radius:12px;background:rgba(255,255,255,.06);font-size:18px;white-space:nowrap;font-weight:600}
 
 /* timeline */
-.tl{position:relative;margin-top:44px;display:grid;grid-template-columns:repeat(5,1fr);gap:22px}
+.tl{position:relative;margin-top:48px;flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:30px}
 .tl::before{content:"";position:absolute;left:0;right:0;top:15px;height:2px;background:linear-gradient(90deg,var(--brand),var(--gold))}
 .tl .it{position:relative;padding-top:44px}
 .tl .it::before{content:"";position:absolute;top:6px;left:0;width:20px;height:20px;border-radius:50%;background:var(--stage);border:3px solid var(--brand)}
 .tl .it.hl::before{border-color:var(--gold);background:var(--gold)}
-.tl .d{font-size:16px;font-weight:700;color:#b7c0ff;letter-spacing:.04em}
+.tl .d{font-size:24px;font-weight:700;color:#b7c0ff}
 .tl .it.hl .d{color:var(--gold)}
-.tl .t{font-size:19px;line-height:1.45;margin-top:8px;color:#dfe3f2}
+.tl .t{font-size:22px;line-height:1.45;margin-top:10px;color:#dfe3f2}
 
 /* funnel */
 .funnel{display:flex;flex-direction:column;gap:14px}
@@ -208,9 +204,9 @@ body.rec #help{display:none}
 /* cover: school + presenters */
 .for{margin-top:34px}
 .for span{display:block;font-size:20px;color:var(--muted)}
-.for b{display:block;font-size:42px;line-height:1.2;color:var(--gold);max-width:1080px;margin-top:4px}
+.for b{display:block;font-size:42px;line-height:1.2;color:var(--gold);max-width:940px;margin-top:4px}
 .for+h1{margin-top:26px}
-.who{display:flex;flex-wrap:wrap;gap:18px 44px;margin-top:44px;max-width:1180px}
+.who{display:flex;flex-wrap:wrap;gap:18px 44px;margin-top:40px;max-width:960px}
 .person{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
 .person .role{background:var(--gold);color:#1b1503;font-size:20px;font-weight:700;padding:7px 16px;border-radius:10px}
 .person b{font-size:28px}
@@ -218,28 +214,29 @@ body.rec #help{display:none}
 /* tên trường dài hoặc nhiều người trình bày */
 .cover.long .for{margin-top:22px}.cover.long .for b{font-size:32px}.cover.long .for+h1{margin-top:18px}
 .cover.long .who{gap:14px 32px;margin-top:28px}.cover.long .role{font-size:16px;padding:4px 12px}.cover.long .person{gap:6px}.cover.long .person b{font-size:22px}
-.cover.long[data-part] h1{font-size:46px!important}.cover.long[data-part] .grid{margin-top:24px!important}.cover.long[data-part] .who{margin-top:24px!important}
+.cover.long[data-part] h1{font-size:44px!important}.cover.long[data-part] .grid{margin-top:24px!important}.cover.long[data-part] .who{margin-top:24px!important}
 .when{margin-top:22px;font-size:18px;color:var(--muted)}
 /* director flow slides */
-.pain{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:32px}
-.pain .card{padding:24px 26px}.pain p{font-size:20px}
-.ans{margin-top:16px;padding:12px 16px;border-radius:12px;background:var(--brand-soft);font-size:19px;font-weight:600;color:#cfd5ff}
-.road{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:32px}
-.step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px}
-.step .lvl{font-size:40px;font-weight:800;color:#9aa6ff;display:block;line-height:1.1;white-space:nowrap}
-.step b{display:block;font-size:22px;margin-top:8px}.step small{display:block;font-size:16px;line-height:1.45;color:var(--muted);margin-top:6px}
-.step.hl{border-color:var(--gold)}.step.hl .lvl{color:var(--gold)}.step.nx{background:none;border-style:dashed}
-.pace td{font-size:20px}
+.pain{flex:1;display:grid;grid-template-columns:repeat(2,1fr);grid-auto-rows:1fr;gap:20px;margin-top:32px}
+.pain .card{display:flex;flex-direction:column}.pain h3{font-size:29px}.pain p{font-size:23px}
+.ans{margin-top:auto;padding:14px 18px;border-radius:12px;background:var(--brand-2);font-size:22px;font-weight:600;color:#fff}
+.road{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px;align-items:end}
+.step{background:rgba(97,114,243,.16);border-radius:var(--radius);padding:22px 26px;height:62%}
+.step:nth-child(2){height:75%;background:rgba(97,114,243,.26)}.step:nth-child(3){height:88%}.step:nth-child(4){height:100%}
+.step .lvl{font-size:52px;font-weight:800;color:#9aa6ff;display:block;line-height:1.1;white-space:nowrap}
+.step b{display:block;font-size:25px;margin-top:6px}.step small{display:block;font-size:18px;line-height:1.45;color:var(--muted);margin-top:6px}
+.step.hl{background:var(--gold);color:#1b1503}.step.hl .lvl{color:#1b1503}.step.hl small{color:#4a3808}.step.nx{background:none;border:2px dashed #46527e}
+.pace td{font-size:22px}.pace th{font-size:16px!important;text-transform:none!important;letter-spacing:0!important}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
 .two>div{font-size:18px;line-height:1.45;color:#dfe3f2;padding:12px 18px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
 .two b{display:block;font-size:20px;color:#b7c0ff}.two .g{border-color:rgba(253,176,34,.4)}.two .g b{color:var(--gold)}
 .plist{display:flex;flex-direction:column}
-.plist div{padding:13px 0;border-bottom:1px solid var(--line)}.plist div:last-child{border:0}
-.plist b{display:block;font-size:20px}.plist span{font-size:17px;color:var(--muted)}
-.cmp{width:100%;border-collapse:separate;border-spacing:0;margin-top:28px;font-size:21px;line-height:1.4}
-.cmp th{text-align:left;padding:12px 22px;font-size:19px;color:var(--muted);font-weight:600}
-.cmp th:last-child{color:#b7c0ff;background:var(--brand-soft);border-radius:14px 14px 0 0}
-.cmp td{padding:16px 22px;border-top:1px solid var(--line);color:var(--muted)}
+.plist div{padding:12px 0;border-bottom:1px solid var(--line)}.plist div:last-child{border:0}
+.plist b{display:block;font-size:22px}.plist span{font-size:18px;color:var(--muted)}
+.cmp{width:100%;flex:1;border-collapse:separate;border-spacing:0;margin-top:26px;font-size:24px;line-height:1.4}
+.cmp th{text-align:left;padding:14px 26px;font-size:22px;color:var(--muted);font-weight:600}
+.cmp th:last-child{color:#fff;background:var(--brand-2);border-radius:16px 16px 0 0}
+.cmp td{padding:12px 26px;border-top:1px solid var(--line);color:var(--muted)}
 .cmp td:first-child{font-weight:700;color:var(--text);width:210px}.cmp td:nth-child(2){width:470px}
 .cmp td:last-child{background:var(--brand-soft);color:var(--text);font-weight:500}
 .cmp tr:last-child td:last-child{border-radius:0 0 14px 14px}
@@ -249,14 +246,42 @@ body.rec #help{display:none}
 .loop span{font-size:15px;font-weight:600;padding:8px 9px;border-radius:10px;background:var(--panel-2)}
 .loop span:not(:last-child)::after{content:"→";margin-left:7px;color:var(--gold)}
 .loop span:last-child{background:var(--gold);color:#1b1503}
-.cond .tag{display:inline-block;margin-bottom:16px}.cond h3{font-size:26px}.cond p{font-size:20px}
-.commit{margin-top:22px;border-radius:var(--radius);padding:26px 30px;background:linear-gradient(100deg,var(--brand-2),#3538a8)}
-.commit h3{font-size:28px}.commit p{font-size:20px;line-height:1.5;color:#e2e5ff;margin-top:8px;max-width:1240px}
-.next3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:34px}
-.next3 .no{font-size:54px;font-weight:800;line-height:1;color:var(--gold);display:block;margin-bottom:14px}
-.next3 h3{font-size:27px}.next3 p{font-size:20px}
-.ask{margin-top:30px;display:flex;flex-direction:column;gap:9px;font-size:22px;color:#dfe3f2}
-.ask b{color:var(--gold);font-size:22px;margin-bottom:2px}
+.cond .tag{display:inline-block;margin-bottom:20px;font-size:18px}.cond h3{font-size:30px}.cond p{font-size:24px}
+.commit{margin-top:22px;border-radius:var(--radius);padding:32px 36px;background:linear-gradient(100deg,#4a53ee,#343bc4)}
+.commit h3{font-size:34px}.commit p{font-size:23px;line-height:1.5;color:#e2e5ff;margin-top:8px;max-width:1240px}
+.next3{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:34px}
+.next3 .no{font-size:84px;font-weight:800;line-height:1;color:var(--gold);display:block;margin-bottom:14px}
+.next3 h3{font-size:30px}.next3 p{font-size:24px}
+/* Techie nói: hình + bong bóng thoại ở chỗ trống cuối cột chữ */
+.techie{margin-top:auto;display:flex;align-items:center;gap:20px}
+.techie img{width:132px;flex:none;filter:drop-shadow(0 12px 18px rgba(0,0,0,.4));animation:bob 4s ease-in-out infinite}
+.techie p{position:relative;background:#fff;color:#1a223a;font-size:20px;font-weight:600;line-height:1.38;padding:14px 20px;border-radius:18px;text-wrap:balance}
+.techie p::before{content:"";position:absolute;left:-9px;top:50%;width:20px;height:20px;margin-top:-10px;background:#fff;border-radius:4px;transform:rotate(45deg)}
+.techie.wide{margin-top:24px}.techie.wide p{font-size:24px;padding:18px 28px}
+@media (prefers-reduced-motion:reduce){.techie img{animation:none}}
+/* bầu trời: slide mở đầu và kết */
+.sky{inset:0;background:
+  radial-gradient(2px 2px at 12% 18%,#fff,transparent),radial-gradient(1.5px 1.5px at 31% 9%,#cdd3ff,transparent),radial-gradient(2px 2px at 47% 26%,#aab4ff,transparent),
+  radial-gradient(1.5px 1.5px at 58% 12%,#fff,transparent),radial-gradient(2px 2px at 66% 82%,#cdd3ff,transparent),radial-gradient(1.5px 1.5px at 22% 88%,#fff,transparent),
+  radial-gradient(2px 2px at 92% 9%,#fff,transparent),radial-gradient(1.5px 1.5px at 40% 93%,#aab4ff,transparent),radial-gradient(2px 2px at 5% 55%,#aab4ff,transparent),radial-gradient(2px 2px at 63% 40%,#fff,transparent)}
+.planet{position:absolute;right:-150px;top:110px;width:680px;height:680px;border-radius:50%;background:radial-gradient(circle at 32% 26%,#7a87ff 0%,#4a53ee 38%,#2b30a4 78%,#1f2380 100%)}
+.orbit{position:absolute;right:-245px;top:370px;width:870px;height:170px;border-radius:50%;border:3px solid rgba(253,176,34,.75);transform:rotate(-16deg);clip-path:inset(48% -10px -10px -10px)}
+/* chương trình buổi làm việc, trao đổi, phân công */
+.agenda{flex:1;display:flex;flex-direction:column;gap:12px;margin-top:30px}
+.agenda>div{flex:1;display:grid;grid-template-columns:84px 520px 1fr;gap:26px;align-items:center;padding:8px 32px;border-radius:18px;background:rgba(255,255,255,.045)}
+.agenda i{font:800 46px/1 var(--font);color:var(--gold)}.agenda b{font-size:29px;line-height:1.25}.agenda span{font-size:22px;line-height:1.4;color:#b9c0d8}
+.agenda .hl{background:var(--brand-2)}.agenda .hl span{color:#e2e5ff}
+.roles{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:18px;margin-top:30px}
+.roles .card{padding:26px 28px}.roles h3{font-size:32px}.roles p{font-size:25px}.roles .card{display:flex;flex-direction:column;justify-content:center}
+.roles .f{background:linear-gradient(150deg,#4a53ee,#2f35b4)}.roles .f p{color:#e2e5ff}
+.talk{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:20px;margin-top:30px}
+.talk .card{display:flex;flex-direction:column;padding:24px 28px}.talk h3{font-size:28px}.talk p{font-size:21px;color:#dfe3f2}.talk .q{margin-top:auto;padding-top:12px;font-size:21px;font-weight:600;line-height:1.4;color:var(--gold)}
+.cyc{display:flex;flex-direction:column}
+.cycle{flex:1;display:flex;flex-direction:column;gap:14px;margin-top:20px}
+.cycle div{flex:1;align-content:center;display:grid;grid-template-columns:76px 1fr;column-gap:22px;align-items:center;padding:20px 22px;border-radius:16px;background:rgba(97,114,243,.16)}
+.cycle i{grid-row:1/3;width:76px;height:76px;border-radius:50%;background:var(--brand-2);display:grid;place-items:center;font:800 36px var(--font)}
+.cycle b{font-size:26px;align-self:end}.cycle span{font-size:20px;color:#b9c0d8;align-self:start}
+.tagrow.lg .tag{font-size:20px;padding:9px 18px}
 /* setup + note-taking panels */
 .ui input[type=text],.ui input[type=date],.ui textarea{width:100%;background:var(--stage);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:500 16px/1.4 var(--font);color-scheme:dark}
 .ui button{font:600 15px var(--font);color:var(--text);background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:9px 14px;cursor:pointer}
@@ -301,7 +326,8 @@ body.notesonly #rec{width:100vw;border:0}
 
 <!-- 1. COVER -->
 <section class="slide cover" data-title="Mở đầu">
-  <img class="sticker cov" src="assets/stickers/cute.png" alt="Techie chào">
+  <div class="deco sky" aria-hidden="true"><i class="planet"></i><i class="orbit"></i></div>
+  <img class="sticker cov" src="assets/stickers/chao.webp" alt="Techie chào">
   <div class="logo"><img src="assets/fsel-logo-white.svg" alt="FSEL"></div>
   <div class="for" data-if="school"><span>Buổi giới thiệu dành cho</span><b data-f="school"></b></div>
   <h1>Trung tâm Anh ngữ 5 sao<br><span class="blue">trong túi của bạn</span></h1>
@@ -315,6 +341,23 @@ body.notesonly #rec{width:100vw;border:0}
   </aside>
 </section>
 
+<!-- MEETING AGENDA -->
+<section class="slide" data-title="Nội dung buổi làm việc">
+  <span class="kicker"><span class="num"></span>Buổi làm việc hôm nay</span>
+  <h2>Giới thiệu ngắn, dành nhiều thời gian để nghe thầy cô</h2>
+  <div class="agenda">
+    <div><i>1</i><b>Giới thiệu FSEL</b><span>Bài toán của nhà trường, chương trình học, kết quả đã kiểm chứng</span></div>
+    <div><i>2</i><b>Trải nghiệm trực tiếp</b><span>Học như một học sinh, rồi xem báo cáo dành cho nhà trường</span></div>
+    <div class="hl"><i>3</i><b>Thảo luận và góp ý</b><span>Chuyên môn, công nghệ thông tin, khảo thí, cơ chế phối hợp</span></div>
+    <div><i>4</i><b>Thống nhất bước tiếp theo</b><span>Tài khoản dùng thử, đầu mối hai bên, lịch họp góp ý</span></div>
+  </div>
+  <aside class="notes">
+    <p>Trước khi bắt đầu, em xin phép nói nhanh nội dung buổi làm việc: giới thiệu FSEL, trải nghiệm trực tiếp trên hệ thống, thảo luận góp ý, rồi thống nhất bước tiếp theo.</p>
+    <p>Phần quan trọng nhất là thảo luận. Rất mong thầy cô phụ trách đào tạo, ngoại ngữ, công nghệ thông tin và khảo thí cùng góp ý theo mảng của mình.</p>
+    <p><em>Gợi ý thời lượng:</em> giới thiệu khái quát khoảng 15 phút, thảo luận khoảng 60 phút, kết luận và phân công khoảng 15 phút. Nên hỏi trước nhà trường muốn dành bao lâu cho phần demo.</p>
+  </aside>
+</section>
+
 <!-- SCHOOL PROBLEMS -->
 <section class="slide" data-title="Bài toán của nhà trường">
   <span class="kicker"><span class="num"></span>Bài toán của nhà trường</span>
@@ -325,7 +368,7 @@ body.notesonly #rec{width:100vw;border:0}
     <div class="card"><h3>Nói và Viết ít được chấm</h3><p>Thiếu môi trường luyện, thiếu giáo viên bản ngữ, nhất là ở vùng xa.</p><div class="ans">AI chấm và sửa từng bài, làm lại được nhiều lần</div></div>
     <div class="card"><h3>Khó biết em nào đang tụt lại</h3><p>Thường đến lúc thi mới thấy em nào học chưa đủ.</p><div class="ans">Báo cáo tiến độ theo tuần cho giáo viên và Ban giám hiệu</div></div>
   </div>
-  <p class="lead" style="margin-top:30px">Giải pháp cần <strong>phù hợp với người học</strong>, <strong>áp dụng được thật</strong> và <strong>có kết quả đo được</strong>.</p>
+  <div class="techie wide"><img src="assets/stickers/boi-roi.webp" alt="Techie"><p>Một mình thầy cô khó lo hết cho cả lớp. Techie giúp được gì?</p></div>
   <aside class="notes">
     <p>Trước khi nói về sản phẩm, em xin bắt đầu từ bài toán mà nhiều trường đang chia sẻ với bên em: yêu cầu đầu ra ngày càng cao, trong khi số tiết trên lớp gần như không đổi.</p>
     <p>Trong một lớp 40 em, trình độ khác nhau nhưng thầy cô chỉ dạy được một bài chung. Một tiết học cũng không đủ thời gian để gọi hết cả lớp, và càng khó chấm chữa bài Nói, bài Viết cho từng em.</p>
@@ -339,13 +382,13 @@ body.notesonly #rec{width:100vw;border:0}
   <span class="kicker"><span class="num">01</span>Giới thiệu chung</span>
   <h2>FSEL · Five-Star E-Learning</h2>
   <p class="lead" style="margin-top:16px;max-width:1300px">Nền tảng học ngoại ngữ tích hợp AI của <strong>Atlantic Group</strong>, đưa chương trình đào tạo của hệ thống Anh ngữ 5 sao lên môi trường số để mọi người học, ở bất cứ đâu, đều học được tiếng Anh chất lượng cao.</p>
-  <div class="grid" style="grid-template-columns:repeat(4,1fr);margin-top:40px">
+  <div class="grid" style="flex:1;grid-template-columns:repeat(4,1fr);margin-top:32px">
     <div class="card stat"><div class="n blue">2003</div><div class="l">Atlantic Group thành lập, hơn 20 năm trong giáo dục &amp; đào tạo tiếng Anh</div></div>
     <div class="card stat"><div class="n blue">2020</div><div class="l">Chuyển đổi số trung tâm Anh ngữ 5 sao, bắt đầu phát triển FSEL</div></div>
     <div class="card stat"><div class="n gold">2,20 tr</div><div class="l">tài khoản đăng ký học trên hệ thống</div></div>
-    <div class="card stat"><div class="n blue">Cambridge</div><div class="l">giáo trình bản quyền, chuẩn đầu ra CEFR</div></div>
+    <div class="card stat"><div class="n blue" style="font-size:56px;line-height:68px">Cambridge</div><div class="l">giáo trình bản quyền, chuẩn đầu ra CEFR</div></div>
   </div>
-  <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:20px">
+  <div class="grid" style="flex:.8;grid-template-columns:1fr 1fr;margin-top:20px">
     <div class="card"><h3 class="blue">Sứ mệnh</h3><p>Giúp hàng triệu người học, bất kể điều kiện kinh tế, tiếp cận chương trình tiếng Anh chất lượng cao mọi lúc, mọi nơi.</p></div>
     <div class="card"><h3 class="gold">Đồng hành cùng nhà trường</h3><p>Trở thành công cụ hỗ trợ đắc lực trong trường học, nâng cao chất lượng dạy và học ngoại ngữ cho học sinh và giáo viên.</p></div>
   </div>
@@ -361,24 +404,24 @@ body.notesonly #rec{width:100vw;border:0}
   <span class="kicker"><span class="num">02</span>Định vị sản phẩm</span>
   <h2>An English Center In Your Pocket</h2>
   <p class="lead" style="margin-top:14px;max-width:1200px">Đưa chương trình đào tạo của trung tâm Anh ngữ 5 sao lên nền tảng số, dùng giáo trình bản quyền Cambridge, <strong>chỉ từ 10.000đ/ngày</strong>.</p>
-  <div class="grid" style="grid-template-columns:1.1fr 1fr;margin-top:36px;gap:28px">
-    <div class="card">
+  <div class="grid" style="flex:1;grid-template-columns:1.15fr 1fr;margin-top:32px;gap:24px">
+    <div class="card cyc">
       <h3>Mỗi bài học là một chu trình 3 bước</h3>
-      <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px">
-        <div class="card" style="background:var(--panel-2);padding:20px"><div class="stat"><div class="n blue" style="font-size:40px">1</div><div class="l"><b style="color:var(--text)">Video tương tác</b><br>Học lý thuyết, làm bài ngay trong video</div></div></div>
-        <div class="card" style="background:var(--panel-2);padding:20px"><div class="stat"><div class="n blue" style="font-size:40px">2</div><div class="l"><b style="color:var(--text)">Diễn đàn lớp học</b><br>Viết và Nói, AI chấm chữa tức thì</div></div></div>
-        <div class="card" style="background:var(--panel-2);padding:20px"><div class="stat"><div class="n blue" style="font-size:40px">3</div><div class="l"><b style="color:var(--text)">Bài tập về nhà</b><br>Ôn luyện, củng cố kiến thức</div></div></div>
+      <div class="cycle">
+        <div><i>1</i><b>Video tương tác</b><span>Học lý thuyết, làm bài ngay trong video</span></div>
+        <div><i>2</i><b>Diễn đàn lớp học</b><span>Viết và Nói, AI chấm chữa tức thì</span></div>
+        <div><i>3</i><b>Bài tập về nhà</b><span>Ôn luyện, củng cố kiến thức</span></div>
       </div>
     </div>
     <div class="card">
       <h3>7 kỹ năng, 5 ngôn ngữ</h3>
-      <div class="tagrow" style="margin-top:16px">
+      <div class="tagrow lg" style="margin-top:20px">
         <span class="tag">Nghe</span><span class="tag">Nói</span><span class="tag">Đọc</span><span class="tag">Viết</span><span class="tag">Từ vựng</span><span class="tag">Ngữ pháp</span><span class="tag" style="background:var(--brand-soft);color:#b7c0ff;border-color:rgba(97,114,243,.45)">Phát âm · AI chấm</span>
       </div>
-      <div class="tagrow" style="margin-top:12px">
+      <div class="tagrow lg" style="margin-top:14px">
         <span class="tag g">Tiếng Anh</span><span class="tag g">Tiếng Nhật</span><span class="tag g">Tiếng Trung</span><span class="tag g">Tiếng Hàn</span><span class="tag g">Tiếng Việt</span>
       </div>
-      <p style="margin-top:18px">Lộ trình tiếng Anh theo giáo trình Cambridge: <b style="color:var(--text)">Academic · Think (A1–C1)</b>, <b style="color:var(--text)">English Foundation · Face2Face (A1–B1)</b>, <b style="color:var(--text)">IELTS · Mindset (5.0–7.0+)</b>. Động lực học bằng FSEL Coin và Marketplace đổi quà.</p>
+      <p style="margin-top:26px">Lộ trình tiếng Anh theo giáo trình Cambridge: <b style="color:var(--text)">Academic · Think (A1–C1)</b>, <b style="color:var(--text)">English Foundation · Face2Face (A1–B1)</b>, <b style="color:var(--text)">IELTS · Mindset (5.0–7.0+)</b>. Động lực học bằng FSEL Coin và Marketplace đổi quà.</p>
     </div>
   </div>
   <aside class="notes">
@@ -394,7 +437,7 @@ body.notesonly #rec{width:100vw;border:0}
   <h2>1.325 bài học, 7 chương trình, 5 ngôn ngữ</h2>
   <div class="progrow">
     <div class="glabel">Tiếng Anh · 698 bài<br><span>Giáo trình bản quyền NXB Đại học Cambridge</span></div>
-    <div class="card prog"><div class="ph"><div><h3>Academic English</h3><div class="book">📘 Cambridge Think</div><div class="sub">A1 → C1 · học&#8288; sinh 11–15 tuổi</div></div><div class="tot"><b>432</b><span>bài học</span></div></div><div class="lvs"><div class="lv"><span>Level 1 · A1</span><b>72</b></div><div class="lv"><span>Level 2 · A2</span><b>72</b></div><div class="lv"><span>Level 3 · B1</span><b>72</b></div><div class="lv"><span>Level 4 · B1+</span><b>72</b></div><div class="lv"><span>Level 5 · B2</span><b>72</b></div><div class="lv"><span>Level 6 · C1</span><b>72</b></div></div></div><div class="card prog"><div class="ph"><div><h3>IELTS</h3><div class="book">📘 Cambridge Mindset for IELTS</div><div class="sub">Target 5.0 → 7.0+</div></div><div class="tot"><b>96</b><span>bài học</span></div></div><div class="lvs"><div class="lv"><span>Level 1 · 5.0+ / B1+</span><b>32</b></div><div class="lv"><span>Level 2 · 6.0+ / B2</span><b>32</b></div><div class="lv"><span>Level 3 · 7.0+ / C1</span><b>32</b></div></div></div><div class="card prog"><div class="ph"><div><h3>English Foundation</h3><div class="book">📘 Cambridge Face2Face</div><div class="sub">A1 → B1 · từ 14 tuổi, người lớn</div></div><div class="tot"><b>170</b><span>bài học</span></div></div><div class="lvs"><div class="lv"><span>Level 1 · A1</span><b>50</b></div><div class="lv"><span>Level 2 · A2</span><b>60</b></div><div class="lv"><span>Level 3 · B1</span><b>60</b></div></div></div>
+    <div class="card prog"><div class="ph"><div><h3>Academic English</h3><div class="book">Cambridge Think</div><div class="sub">A1 → C1 · học&#8288; sinh 11–15 tuổi</div></div><div class="tot"><b>432</b><span>bài học</span></div></div><div class="lvs"><div class="lv"><span>Level 1 · A1</span><b>72</b></div><div class="lv"><span>Level 2 · A2</span><b>72</b></div><div class="lv"><span>Level 3 · B1</span><b>72</b></div><div class="lv"><span>Level 4 · B1+</span><b>72</b></div><div class="lv"><span>Level 5 · B2</span><b>72</b></div><div class="lv"><span>Level 6 · C1</span><b>72</b></div></div></div><div class="card prog"><div class="ph"><div><h3>IELTS</h3><div class="book">Cambridge Mindset for IELTS</div><div class="sub">Target 5.0 → 7.0+</div></div><div class="tot"><b>96</b><span>bài học</span></div></div><div class="lvs"><div class="lv"><span>Level 1 · 5.0+ / B1+</span><b>32</b></div><div class="lv"><span>Level 2 · 6.0+ / B2</span><b>32</b></div><div class="lv"><span>Level 3 · 7.0+ / C1</span><b>32</b></div></div></div><div class="card prog"><div class="ph"><div><h3>English Foundation</h3><div class="book">Cambridge Face2Face</div><div class="sub">A1 → B1 · từ 14 tuổi, người lớn</div></div><div class="tot"><b>170</b><span>bài học</span></div></div><div class="lvs"><div class="lv"><span>Level 1 · A1</span><b>50</b></div><div class="lv"><span>Level 2 · A2</span><b>60</b></div><div class="lv"><span>Level 3 · B1</span><b>60</b></div></div></div>
   </div>
   <div class="progrow o">
     <div class="glabel">Ngoại ngữ khác<br><span>Lộ trình theo chuẩn JLPT, TOPIK, HSK, khung năng lực tiếng Việt</span></div>
@@ -417,7 +460,7 @@ body.notesonly #rec{width:100vw;border:0}
     <div class="step hl"><span class="lvl">B1</span><b>60 bài</b><small>Dùng tiếng Anh độc lập</small></div>
     <div class="step nx"><span class="lvl">Sau B1</span><b>IELTS hoặc Academic</b><small>IELTS 5.0+ đến 7.0+, Academic đến C1. Giảng viên cũng học được</small></div>
   </div>
-  <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:30px;gap:24px">
+  <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:24px;gap:24px">
     <div>
       <table class="rtab pace">
         <thead><tr><th>Nhịp học</th><th>Từ A1</th><th>Từ A2</th><th>Từ B1</th></tr></thead>
@@ -473,22 +516,22 @@ body.notesonly #rec{width:100vw;border:0}
 <section class="slide" data-title="Con số và bằng chứng">
   <span class="kicker"><span class="num">05</span>Kết quả đã kiểm chứng</span>
   <h2>Chất lượng 5 sao, ở quy mô đại chúng</h2>
-  <div class="grid" style="grid-template-columns:repeat(4,1fr);margin-top:36px">
+  <div class="grid" style="flex:1.2;grid-template-columns:repeat(4,1fr);margin-top:28px">
     <div class="card stat"><div class="n gold">2,20 tr</div><div class="l">tài khoản đăng ký học trên hệ thống</div><div class="s">Tính đến 9/2026</div></div>
     <div class="card stat"><div class="n">100%</div><div class="l">học viên học kỳ thực nghiệm đạt mục tiêu Cambridge B1 Preliminary</div><div class="s">80% vượt 1 trình độ · 20% vượt 2 trình độ</div></div>
     <div class="card stat"><div class="n">90%</div><div class="l">học viên tăng band IELTS so với bài đánh giá đầu vào</div><div class="s">Học kỳ thực nghiệm T2–T7/2024</div></div>
     <div class="card stat"><div class="n blue">Top 1</div><div class="l">ứng dụng lĩnh vực Giáo dục trên App Store</div><div class="s">Số liệu 5/2025</div></div>
   </div>
-  <div class="grid" style="grid-template-columns:repeat(2,1fr);margin-top:20px">
+  <div class="grid" style="flex:1;grid-template-columns:repeat(2,1fr);margin-top:20px">
     <div class="card stat"><div class="n">626.905</div><div class="l">học&#8288; sinh &amp; giáo viên Hà Nội đăng ký Tháng tự học ngoại ngữ (68,29% toàn thành phố)</div><div class="s">Phối hợp Sở GDĐT Hà Nội, T2–T3/2025</div></div>
     <div class="card stat"><div class="n">83.000+</div><div class="l">giáo viên phổ thông tại 11 tỉnh/thành khảo sát năng lực tiếng Anh 4 kỹ năng trên FSEL</div><div class="s">Theo Công văn 816/NGCBQLGD-PTNGCB của Cục Nhà giáo &amp; CBQLGD, T6–T7/2026</div></div>
   </div>
-  <div class="badge-row" style="margin-top:24px">
-    <span class="badge"><i>📘</i>Giáo trình bản quyền NXB ĐH Cambridge</span>
-    <span class="badge"><i>🎓</i>Trung tâm khảo thí ủy quyền Cambridge</span>
-    <span class="badge"><i>🔒</i>ISO/IEC 27001:2022</span>
-    <span class="badge"><i>🏆</i>Sao Khuê 2024</span>
-    <span class="badge"><i>🧪</i>Doanh nghiệp KH&amp;CN</span>
+  <div class="badge-row" style="margin-top:18px">
+    <span class="badge">Giáo trình bản quyền NXB ĐH Cambridge</span>
+    <span class="badge">Trung tâm khảo thí ủy quyền Cambridge</span>
+    <span class="badge">ISO/IEC 27001:2022</span>
+    <span class="badge">Sao Khuê 2024</span>
+    <span class="badge">Doanh nghiệp KH&amp;CN</span>
   </div>
   <aside class="notes">
     <p>Kết quả học kỳ thực nghiệm 2024: 100% học viên đạt mục tiêu đầu ra kỳ thi Cambridge B1 Preliminary, trong đó 80% vượt 1 trình độ và 20% vượt 2 trình độ. Với IELTS, 90% học viên tăng band so với bài đánh giá đầu vào.</p>
@@ -542,7 +585,7 @@ body.notesonly #rec{width:100vw;border:0}
 <section class="slide" data-title="Các trường đang đồng hành" data-aud="cd">
   <span class="kicker"><span class="num"></span>Các trường đang đồng hành</span>
   <h2>Đã vào các trường cao đẳng, đại học và khối lực lượng vũ trang</h2>
-  <div class="body" style="grid-template-columns:600px minmax(0,1fr)">
+  <div class="body" style="grid-template-columns:560px minmax(0,1fr);--shot:470px">
     <div class="col-text">
       <div class="plist">
         <div><b>ĐH Xây dựng Hà Nội</b><span>Sinh viên năm nhất, 11/2025–3/2026</span></div>
@@ -588,8 +631,8 @@ body.notesonly #rec{width:100vw;border:0}
 
 <!-- DIVIDER A -->
 <section class="slide divider" data-title="Phần A · LMS học viên">
-  <img class="sticker big" src="assets/stickers/quyet-tam.png" alt="Techie: Yes sir!">
-  <div class="big">A</div>
+  <img class="sticker big" src="assets/stickers/san-sang.webp" alt="Techie sẵn sàng">
+  <div class="let">A</div>
   <h2>LMS FSEL dành cho học viên</h2>
   <p class="lead">Hành trình của một học viên mới, từ lúc đăng nhập đến khi đổi quà bằng xu học tập.</p>
   <div class="flow">
@@ -671,7 +714,6 @@ body.notesonly #rec{width:100vw;border:0}
 
 <!-- A3 PT RESULT -->
 <section class="slide" data-title="Kết quả kiểm tra">
-  <img class="sticker tr" src="assets/stickers/number1.png" alt="Techie: Oke bạn là nhất!">
   <span class="kicker"><span class="num">A3</span>Kết quả tức thì</span>
   <h2>Có kết quả ngay sau khi nộp, quy đổi theo CEFR</h2>
   <div class="body">
@@ -682,6 +724,7 @@ body.notesonly #rec{width:100vw;border:0}
         <li>Xem lại bài làm từng câu</li>
         <li>Tổng kết trình độ CEFR, từ Pre A1 đến C1</li>
       </ul>
+      <div class="techie"><img src="assets/stickers/tuyet-voi.webp" alt="Techie"><p>Biết trình độ ngay, không phải chờ chấm bài!</p></div>
     </div>
     <div class="col-media" data-shots="07b-pt-tong-ket-B1.jpg::Tổng kết: trình độ B1||06i-pt-ket-qua-phan-1.jpg::Kết quả phần thi 1||07a-pt-ket-qua-phan-2.jpg::Kết quả sau 2 phần thi"></div>
   </div>
@@ -729,6 +772,7 @@ body.notesonly #rec{width:100vw;border:0}
         <li><b>Bảng xếp hạng</b> theo trình độ, tạo thi đua nhẹ nhàng</li>
       </ul>
       <div class="tagrow"><span class="tag g">FSEL Coin</span><span class="tag">Streak</span><span class="tag">Leaderboard</span></div>
+      <div class="techie"><img src="assets/stickers/ung-y.webp" alt="Techie"><p>Mỗi ngày một ít, giữ chuỗi học thật đều nhé!</p></div>
     </div>
     <div class="col-media" data-shots="08a-home.jpg::Trang chủ học viên||08b-home-bang-xep-hang.jpg::Bảng xếp hạng và hoạt động học tập"></div>
   </div>
@@ -773,6 +817,7 @@ body.notesonly #rec{width:100vw;border:0}
         <li>Phần giải thích đáp án do AI tạo: vì sao đúng, vì sao sai</li>
       </ul>
       <div class="tagrow"><span class="tag">Video mẫu: 21 câu hỏi</span><span class="tag">Giải thích bằng AI</span></div>
+      <div class="techie"><img src="assets/stickers/bat-ngo.webp" alt="Techie"><p>Lơ đãng một chút là bị hỏi ngay!</p></div>
     </div>
     <div class="col-media" data-shots="11-video-timecode.jpg::Video tương tác với thanh timecode||12a-cau-hoi-trong-video.jpg::Câu hỏi bật ra trong video"></div>
   </div>
@@ -814,7 +859,6 @@ body.notesonly #rec{width:100vw;border:0}
 
 <!-- A9 AI FEEDBACK -->
 <section class="slide" data-title="AI feedback">
-  <img class="sticker tr" src="assets/stickers/suy-nghi.png" alt="Techie suy nghĩ">
   <span class="kicker"><span class="num">A9</span>AI chấm chữa</span>
   <h2>Phản hồi như có giáo viên kèm riêng, chỉ sau vài giây</h2>
   <div class="body">
@@ -828,6 +872,7 @@ body.notesonly #rec{width:100vw;border:0}
       <div class="box new" style="border-radius:14px;padding:16px 18px;border:1px solid rgba(97,114,243,.35);background:var(--brand-soft)">
         <p style="font-size:17px;line-height:1.5;color:#dfe3f2">AI phát hiện lỗi chia động từ:<br><span style="color:var(--red)">students <b>has</b> time</span> → <span style="color:var(--green)">students <b>have</b> time</span></p>
       </div>
+      <div class="techie"><img src="assets/stickers/suy-nghi.webp" alt="Techie"><p>Để Techie xem câu này sai ở đâu nào.</p></div>
     </div>
     <div class="col-media" data-shots="14a-ai-feedback-tong-diem.jpg::Tổng điểm 6/8 và chấm theo tiêu chí||14b-ai-feedback-loi-ngu-phap.jpg::Chỉ ra lỗi ngữ pháp cụ thể và cách sửa||14c-ai-feedback-tieng-viet.jpg::Nhận xét bằng tiếng Việt"></div>
   </div>
@@ -881,6 +926,7 @@ body.notesonly #rec{width:100vw;border:0}
         <li>Mở khoá sau khi hoàn thành Diễn đàn, đảm bảo học theo đúng chu trình</li>
       </ul>
       <p class="lead">Học <strong>để biết</strong>, rồi luyện <strong>để dùng được</strong> trong tình huống thực tế.</p>
+      <div class="techie"><img src="assets/stickers/san-sang.webp" alt="Techie"><p>Xong Diễn đàn là mở bài tập ngay!</p></div>
     </div>
     <div class="col-media" data-shots="15a-homework-danh-sach.jpg::Danh sách bài tập về nhà||15b-homework-cau-hoi.jpg::Review 1: Present perfect"></div>
   </div>
@@ -930,6 +976,7 @@ body.notesonly #rec{width:100vw;border:0}
         <li>Nút <b>Luyện tập thêm</b> để ôn lại nội dung còn yếu của unit</li>
       </ul>
       <p class="lead">Kèm lịch sử <strong>đề thi đã làm</strong> và kho đề luyện VSTEP.</p>
+      <div class="techie"><img src="assets/stickers/tu-tin.webp" alt="Techie"><p>Viết mới 52%? Luyện thêm kỹ năng này nhé!</p></div>
     </div>
     <div class="col-media" data-shots="17a-tien-trinh-khoa-hoc.jpg::Tiến trình toàn khoá và phân tích kỹ năng||17b-tien-trinh-unit.jpg::Chi tiết Unit 1: điểm unit và kỹ năng||17c-tien-trinh-bai-hoc.jpg::Danh sách bài học, điểm và lối vào từng phần||10x-luyen-de-vstep.jpg::Luyện đề VSTEP"></div>
   </div>
@@ -941,7 +988,6 @@ body.notesonly #rec{width:100vw;border:0}
 
 <!-- A13 MARKETPLACE -->
 <section class="slide" data-title="Marketplace">
-  <img class="sticker tr" src="assets/stickers/cuoi-lon.png" alt="Techie cười lớn">
   <span class="kicker"><span class="num">A14</span>Marketplace</span>
   <h2>Học chăm, đổi quà thật</h2>
   <div class="body">
@@ -953,6 +999,7 @@ body.notesonly #rec{width:100vw;border:0}
         <li>Kho quà FSEL và gói FSEL Premium</li>
       </ul>
       <div class="tagrow"><span class="tag g">Game hoá việc học</span><span class="tag">40 voucher</span></div>
+      <div class="techie"><img src="assets/stickers/me-tit.webp" alt="Techie"><p>Học chăm thì có quà!</p></div>
     </div>
     <div class="col-media" data-shots="18b-marketplace-voucher.jpg::Danh sách voucher đổi bằng xu||18a-marketplace-banner.jpg::Marketplace"></div>
   </div>
@@ -964,8 +1011,8 @@ body.notesonly #rec{width:100vw;border:0}
 
 <!-- DIVIDER B -->
 <section class="slide divider" data-title="Phần B · LMS Admin">
-  <img class="sticker big" src="assets/stickers/tu-tin.png" alt="Techie tự tin">
-  <div class="big">B</div>
+  <img class="sticker big" src="assets/stickers/tu-tin.webp" alt="Techie tự tin">
+  <div class="let">B</div>
   <h2>LMS Admin dành cho nhà trường</h2>
   <p class="lead">Giáo viên chủ nhiệm, Mentor và Ban giám hiệu nắm được học sinh nào đang học, học đến đâu, kết quả ra sao, và ai cần được nhắc.</p>
   <div class="flow">
@@ -987,6 +1034,7 @@ body.notesonly #rec{width:100vw;border:0}
         <li>Lọc theo trường, lớp chính khoá, chương trình, trạng thái</li>
       </ul>
       <div class="tagrow"><span class="tag" style="color:#7cb4ff">Đúng tiến độ</span><span class="tag" style="color:var(--red)">Chậm tiến độ</span><span class="tag" style="color:var(--green)">Vượt tiến độ</span></div>
+      <div class="techie"><img src="assets/stickers/boi-roi.webp" alt="Techie"><p>Em nào chậm mấy tuần liền là thấy ngay.</p></div>
     </div>
     <div class="col-media" data-shots="19b-mentor-tien-do-tuan.jpg::Quản lý tiến độ học sinh theo tuần||19a-mentor-tien-do-hoc-sinh.jpg::Quản lý tiến độ học sinh"></div>
   </div>
@@ -1041,7 +1089,7 @@ body.notesonly #rec{width:100vw;border:0}
 <section class="slide" data-title="Điều kiện để thành công" data-part="C">
   <span class="kicker"><span class="num"></span>Điều kiện để thành công</span>
   <h2>Công nghệ chỉ hiệu quả khi người học thật sự lên học</h2>
-  <div class="grid" style="grid-template-columns:repeat(3,1fr);margin-top:32px">
+  <div class="grid" style="flex:1;grid-template-columns:repeat(3,1fr);margin-top:30px">
     <div class="card cond"><span class="tag g">Nhà trường</span><h3>Đưa FSEL vào chương trình</h3><p>Tích hợp vào môn tiếng Anh, tính vào điểm. Lãnh đạo thống nhất từ trên xuống.</p></div>
     <div class="card cond"><span class="tag g">Giáo viên</span><h3>Đổi vai trò, không mất vai trò</h3><p>Dùng công nghệ làm công cụ: theo dõi, nhắc nhở, kèm những em cần giúp.</p></div>
     <div class="card cond"><span class="tag g">Người học</span><h3>Học đều, đủ số bài</h3><p>Hoàn thành số bài mỗi tuần theo yêu cầu của nhà trường.</p></div>
@@ -1049,12 +1097,52 @@ body.notesonly #rec{width:100vw;border:0}
   <div class="commit">
     <div><h3>FSEL cam kết đầu ra theo chuẩn quốc tế Cambridge</h3><p>Áp dụng khi người học hoàn thành đủ số lượng bài học theo yêu cầu. Atlantic Five-Star English là trung tâm khảo thí ủy quyền Cambridge, có thể tổ chức thi ngay tại trường.</p></div>
   </div>
-  <p class="lead" data-aud="cd" style="margin-top:22px;font-size:20px">Thông tư 82/2026/TT-BGDĐT cho phép cơ sở giáo dục nghề nghiệp <strong>chủ động biên soạn hoặc lựa chọn</strong> giáo trình môn Ngoại ngữ.</p>
+  <p class="lead" data-aud="cd" style="margin-top:22px;font-size:20px">Với trường cao đẳng, trung cấp: Thông tư 82/2026/TT-BGDĐT cho phép <strong>chủ động biên soạn hoặc lựa chọn</strong> giáo trình môn Ngoại ngữ.</p>
   <aside class="notes">
     <p>Em xin nói thẳng: hệ thống tốt đến đâu mà người học không lên học thì cũng không có kết quả. Vì vậy vai trò của nhà trường và thầy cô là quan trọng nhất.</p>
     <p>Người học thường chỉ học khi việc học gắn với điểm số. Coin và quà tặng giúp có thêm động lực, nhưng chưa đủ. Mô hình hiệu quả nhất mà bên em thấy là tích hợp FSEL vào môn tiếng Anh và lấy một phần điểm.</p>
     <p>Nếu để tự nguyện hoàn toàn, theo kinh nghiệm của bên em, chỉ một phần nhỏ người học duy trì được.</p>
     <p>Về đầu ra, FSEL cam kết theo chuẩn Cambridge khi người học hoàn thành đủ số lượng bài học theo yêu cầu. Bên em có thể tổ chức thi ngay tại trường.</p>
+  </aside>
+</section>
+
+<!-- DISCUSSION -->
+<section class="slide" data-title="Nội dung cần trao đổi" data-part="C">
+  <span class="kicker"><span class="num"></span>Thảo luận</span>
+  <h2>Bốn nhóm vấn đề nhà trường thường quan tâm</h2>
+  <div class="talk">
+    <div class="card"><h3>Chuyên môn</h3><p>Giáo trình Cambridge, vào học đúng trình độ sau bài kiểm tra đầu vào.</p><div class="q">Chương trình nào hợp với học sinh của trường? Tính điểm thế nào?</div></div>
+    <div class="card"><h3>Hạ tầng công nghệ thông tin</h3><p>Học trên web, iOS, Android. Đã đạt chứng nhận an toàn thông tin ISO/IEC 27001.</p><div class="q">Phòng máy, đường truyền và thiết bị của học sinh hiện ra sao?</div></div>
+    <div class="card"><h3>Khảo thí, đảm bảo chất lượng</h3><p>Kiểm tra đầu vào theo CEFR, báo cáo theo lớp và từng Unit, xuất được Excel.</p><div class="q">Trường cần chuẩn đầu ra nào, báo cáo gì và bao lâu một lần?</div></div>
+    <div class="card"><h3>Cơ chế phối hợp</h3><p>Dùng thử 2 tuần, họp góp ý, điều chỉnh rồi mới triển khai.</p><div class="q">Ai là đầu mối của trường? Khoa, khối nào tham gia trước?</div></div>
+  </div>
+  <div class="techie wide"><img src="assets/stickers/suy-nghi.webp" alt="Techie"><p>Thầy cô cứ hỏi, chúng em ghi lại đầy đủ!</p></div>
+  <aside class="notes">
+    <p>Qua các buổi làm việc, bên em thấy nhà trường thường quan tâm bốn nhóm vấn đề. Em xin trả lời ngắn từng nhóm rồi nghe ý kiến thầy cô.</p>
+    <p><em>Chuyên môn:</em> giáo trình bản quyền Cambridge. Người học làm bài đầu vào rồi học đúng trình độ. FSEL hiệu quả nhất khi được đưa vào môn tiếng Anh và tính vào điểm.</p>
+    <p><em>Công nghệ thông tin:</em> học trên trình duyệt web, iOS, Android; đăng nhập bằng tài khoản FSEL, Google, Apple, Zalo hoặc VnEdu. Hệ thống từng phục vụ khoảng 360.000 lượt truy cập đồng thời lúc cao điểm. Hỏi thêm về phòng máy, đường truyền, danh sách lớp để cấp tài khoản.</p>
+    <p><em>Khảo thí:</em> có bài đầu vào thích ứng hoặc bài 4 kỹ năng. Báo cáo lọc theo lớp, khoá, khoảng điểm và xuất Excel. Atlantic Five-Star English là trung tâm khảo thí ủy quyền Cambridge.</p>
+    <p><em>Phối hợp:</em> đề nghị mỗi bên cử một đầu mối, chốt nhóm dùng thử và ngày họp góp ý ngay trong buổi hôm nay.</p>
+    <p><em>Ghi chép:</em> bấm G để ghi câu hỏi, nhận xét, việc cần làm. Câu nào chưa trả lời được thì ghi lại và hẹn ngày phản hồi.</p>
+  </aside>
+</section>
+
+<!-- ROLES -->
+<section class="slide" data-title="Ai phụ trách việc gì" data-part="C">
+  <span class="kicker"><span class="num"></span>Phân công phối hợp</span>
+  <h2>Mỗi bộ phận một việc rõ ràng, FSEL đi cùng từ đầu</h2>
+  <div class="roles">
+    <div class="card"><h3>Ban giám hiệu</h3><p>Định hướng, chốt mục tiêu đầu ra và phạm vi triển khai.</p></div>
+    <div class="card"><h3>Bộ phận đào tạo</h3><p>Đưa vào kế hoạch học, quy định số bài mỗi tuần và cách tính điểm.</p></div>
+    <div class="card"><h3>Giáo viên ngoại ngữ</h3><p>Góp ý chuyên môn, theo dõi tiến độ, kèm em nào đang chậm.</p></div>
+    <div class="card"><h3>Công nghệ thông tin</h3><p>Danh sách lớp, tài khoản, phòng máy và đường truyền.</p></div>
+    <div class="card"><h3>Khảo thí, chất lượng</h3><p>Thống nhất kiểm tra đầu vào, đầu ra và mẫu báo cáo.</p></div>
+    <div class="card f"><h3>FSEL</h3><p>Cấp tài khoản, hướng dẫn sử dụng, báo cáo tiến độ, hỗ trợ kỹ thuật.</p></div>
+  </div>
+  <aside class="notes">
+    <p>Để triển khai trơn tru, mỗi bộ phận chỉ cần lo đúng phần việc của mình. Ban giám hiệu chốt mục tiêu, bộ phận đào tạo đưa vào kế hoạch học, giáo viên ngoại ngữ theo sát người học.</p>
+    <p>Bộ phận công nghệ thông tin hỗ trợ danh sách và tài khoản, bộ phận khảo thí thống nhất cách kiểm tra và báo cáo. FSEL đi cùng nhà trường trong suốt quá trình.</p>
+    <p><em>Gợi ý:</em> trường nhỏ có thể một người lo nhiều phần. Hãy hỏi và ghi tên đầu mối từng phần bằng phím G.</p>
   </aside>
 </section>
 
@@ -1064,12 +1152,14 @@ body.notesonly #rec{width:100vw;border:0}
   <h2>Mời thầy cô dùng thử trước khi quyết định</h2>
   <div class="next3">
     <div class="card"><span class="no">1</span><h3>Dùng thử 2 tuần</h3><p>FSEL cấp tài khoản cho Ban giám hiệu và các tổ chuyên môn. Thầy cô học như học sinh, mở được mọi trình độ.</p></div>
-    <div class="card"><span class="no">2</span><h3>Họp góp ý</h3><p>Làm việc trực tiếp với tổ chuyên môn và bộ phận đào tạo: nhận xét, yêu cầu, điểm cần điều chỉnh.</p></div>
-    <div class="card"><span class="no">3</span><h3>Thống nhất cách triển khai</h3><p>Kiểm tra đầu vào, số bài mỗi tuần, cách tính điểm và báo cáo cho nhà trường.</p></div>
+    <div class="card"><span class="no">2</span><h3>Báo cáo bước đầu</h3><p>FSEL tổng hợp kết quả dùng thử: ai đã học, học đến đâu, vướng ở đâu.</p></div>
+    <div class="card"><span class="no">3</span><h3>Họp góp ý</h3><p>Nghe tổ chuyên môn và bộ phận đào tạo nhận xét, rồi điều chỉnh.</p></div>
+    <div class="card"><span class="no">4</span><h3>Thống nhất triển khai</h3><p>Chốt lộ trình, số bài mỗi tuần, cách tính điểm và phân công.</p></div>
   </div>
-  <div class="ask"><b>Chúng em muốn nghe thầy cô</b><span>Chương trình đã hợp với người học của trường chưa?</span><span>Đưa vào môn tiếng Anh có vướng gì?</span><span>Ai sẽ dùng thử trong 2 tuần đầu?</span></div>
+  <div class="techie wide"><img src="assets/stickers/ung-y.webp" alt="Techie"><p>Trường mình cử ai dùng thử trong 2 tuần đầu ạ?</p></div>
   <aside class="notes">
     <p>Giải pháp đã được nhiều nơi sử dụng, nhưng có hợp với trường mình hay không thì thầy cô là người đánh giá. Vì vậy bên em xin cấp tài khoản cho Ban giám hiệu và các tổ chuyên môn dùng thử trong 2 tuần.</p>
+    <p>Trong thời gian đó, bên em tổng hợp báo cáo bước đầu để hai bên có số liệu cùng xem.</p>
     <p>Sau 2 tuần, bên em xin một buổi làm việc với tổ chuyên môn và bộ phận đào tạo để nghe góp ý. Mỗi trường góp ý một điểm khác nhau, và công nghệ điều chỉnh được.</p>
     <p>Khi thầy cô thấy ổn, hai bên mới bàn cách triển khai cụ thể.</p>
     <p><em>Ghi chép:</em> bấm G để ghi câu hỏi, nhận xét và người phụ trách dùng thử.</p>
@@ -1078,15 +1168,16 @@ body.notesonly #rec{width:100vw;border:0}
 
 <!-- CLOSING -->
 <section class="slide cover" data-title="Tổng kết và Q&A" data-part="C">
-  <img class="sticker end" src="assets/stickers/ngai-ngung.png" alt="Techie ngại ngùng">
+  <div class="deco sky" aria-hidden="true"><i class="planet"></i><i class="orbit"></i></div>
+  <img class="sticker end" src="assets/stickers/cam-on.webp" alt="Techie cảm ơn">
   <div class="logo"><img src="assets/fsel-logo-white.svg" alt="FSEL"></div>
   <h1 style="font-size:68px"><span data-if="!school">Xin chân thành cảm ơn thầy cô</span><span data-if="school">Trân trọng cảm ơn<br><span class="gold" data-f="school"></span></span></h1>
-  <p class="lead" style="margin-top:22px;font-size:26px;max-width:1160px">Một trung tâm tiếng Anh bỏ túi: <strong>linh hoạt, hiệu quả, đồng hành mỗi ngày</strong></p>
-  <div class="grid" style="grid-template-columns:repeat(4,1fr);margin-top:34px;max-width:1160px;gap:16px">
-    <div class="card" style="padding:20px"><h3 class="blue" style="font-size:20px">Đúng trình độ</h3><p style="font-size:17px">Kiểm tra đầu vào, xếp đúng lộ trình CEFR</p></div>
-    <div class="card" style="padding:20px"><h3 class="blue" style="font-size:20px">Em nào cũng được hỏi</h3><p style="font-size:17px">Video tương tác, Diễn đàn, Bài tập về nhà</p></div>
-    <div class="card" style="padding:20px"><h3 class="blue" style="font-size:20px">Chấm, sửa, chấm lại</h3><p style="font-size:17px">AI chấm Nói, Viết và phát âm từng từ</p></div>
-    <div class="card" style="padding:20px"><h3 class="gold" style="font-size:20px">Nhà trường nắm rõ</h3><p style="font-size:17px">Báo cáo cho giáo viên và Ban giám hiệu</p></div>
+  <p class="lead" style="margin-top:22px;font-size:26px;max-width:900px">Một trung tâm tiếng Anh bỏ túi: <strong>linh hoạt, hiệu quả, đồng hành mỗi ngày</strong></p>
+  <div class="grid" style="grid-template-columns:repeat(2,1fr);margin-top:30px;max-width:900px;gap:14px">
+    <div class="card" style="padding:18px 22px"><h3 class="blue" style="font-size:23px;margin-bottom:4px">Đúng trình độ</h3><p style="font-size:19px">Kiểm tra đầu vào, xếp đúng lộ trình CEFR</p></div>
+    <div class="card" style="padding:18px 22px"><h3 class="blue" style="font-size:23px;margin-bottom:4px">Em nào cũng được hỏi</h3><p style="font-size:19px">Video tương tác, Diễn đàn, Bài tập về nhà</p></div>
+    <div class="card" style="padding:18px 22px"><h3 class="blue" style="font-size:23px;margin-bottom:4px">Chấm, sửa, chấm lại</h3><p style="font-size:19px">AI chấm Nói, Viết và phát âm từng từ</p></div>
+    <div class="card" style="padding:18px 22px"><h3 class="gold" style="font-size:23px;margin-bottom:4px">Nhà trường nắm rõ</h3><p style="font-size:19px">Báo cáo cho giáo viên và Ban giám hiệu</p></div>
   </div>
   <div class="who sm" data-who style="margin-top:34px"></div>
   <p class="lead" style="margin-top:26px;color:var(--text)">Rất mong nhận được câu hỏi và góp ý của thầy cô!</p>
